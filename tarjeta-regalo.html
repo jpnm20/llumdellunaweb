@@ -93,22 +93,30 @@
             flex-shrink: 0;
         }
 
-        /* Selector Radio de Modalidad (Tratamiento vs Importe) */
+        /* Selector Radio de Modalidad (Tratamiento vs Pack vs Importe) */
         .gift-type-radios {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--spacing-md);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--spacing-sm);
             margin-bottom: var(--spacing-md);
+        }
+
+        .gift-type-option:last-child {
+            grid-column: 1 / -1;
         }
 
         @media (max-width: 560px) {
             .gift-type-radios {
                 grid-template-columns: 1fr;
             }
+            .gift-type-option:last-child {
+                grid-column: auto;
+            }
         }
 
         .gift-type-option {
             position: relative;
+            min-width: 0;
         }
 
         .gift-type-option input[type="radio"] {
@@ -121,14 +129,15 @@
         .gift-type-label {
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            padding: 1rem 1.1rem;
+            gap: 6px;
+            padding: 0.95rem 1.05rem;
             border-radius: var(--border-radius-md);
             border: 1.5px solid var(--color-border-card);
             background-color: var(--color-bg-primary);
             cursor: pointer;
             transition: var(--transition-fast);
             height: 100%;
+            box-sizing: border-box;
         }
 
         .gift-type-option input[type="radio"]:focus-visible + .gift-type-label {
@@ -148,16 +157,17 @@
             font-weight: 700;
             color: var(--color-text-dark);
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
             gap: 6px;
         }
 
         .gift-type-title > span:first-child {
-            white-space: nowrap;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            min-width: 0;
         }
 
         .gift-type-validity {
@@ -208,6 +218,312 @@
             background-color: var(--color-primary);
             color: #FFFFFF;
             border-color: var(--color-primary);
+        }
+
+        /* Lista dinámica de tratamientos (Añade más) */
+        .treatments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .treatment-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .treatment-row .form-select {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn-remove-treatment {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: var(--border-radius-md);
+            border: 1.5px solid rgba(194, 64, 56, 0.35);
+            background-color: rgba(194, 64, 56, 0.06);
+            color: #c24038;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-remove-treatment:hover {
+            background-color: #c24038;
+            color: #FFFFFF;
+            border-color: #c24038;
+        }
+
+        [data-theme="dark"] .btn-remove-treatment {
+            color: #f28b82;
+            border-color: rgba(242, 139, 130, 0.4);
+        }
+
+        [data-theme="dark"] .btn-remove-treatment:hover {
+            background-color: #c24038;
+            color: #FFFFFF;
+        }
+
+        .btn-add-treatment {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.55rem 1.05rem;
+            margin-top: 4px;
+            border-radius: var(--border-radius-full);
+            border: 1.5px dashed var(--color-primary);
+            background-color: rgba(139, 153, 134, 0.08);
+            color: var(--color-primary-hover);
+            font-family: var(--font-subtitle);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-add-treatment:hover {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            border-style: solid;
+        }
+
+        [data-theme="dark"] .btn-add-treatment {
+            color: var(--color-accent);
+        }
+
+        /* Selector de Packs Regalo */
+        .pack-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .pack-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pack-option-card {
+            position: relative;
+            min-width: 0;
+        }
+
+        .pack-option-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .pack-option-label {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 0.9rem 1rem;
+            border-radius: var(--border-radius-md);
+            border: 1.5px solid var(--color-border-card);
+            background-color: var(--color-bg-primary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .pack-option-card input[type="radio"]:focus-visible + .pack-option-label {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .pack-option-card input[type="radio"]:checked + .pack-option-label {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pack-option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .pack-option-title {
+            font-family: var(--font-subtitle);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            line-height: 1.25;
+        }
+
+        .pack-price-badge {
+            font-family: var(--font-subtitle);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--border-radius-full);
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pack-price-badge.is-custom {
+            background-color: rgba(139, 153, 134, 0.22);
+            color: var(--color-primary-hover);
+        }
+
+        [data-theme="dark"] .pack-price-badge.is-custom {
+            color: var(--color-accent);
+        }
+
+        .pack-option-desc {
+            font-size: 0.77rem;
+            color: var(--color-text-muted);
+            line-height: 1.4;
+        }
+
+        /* Sub-opción para Pack Uñas (sin/con semipermanente) */
+        .pack-suboption-box {
+            background-color: var(--color-bg-primary);
+            border: 1.5px solid rgba(139, 153, 134, 0.4);
+            border-radius: var(--border-radius-md);
+            padding: 0.9rem 1rem;
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pack-suboption-radios {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media (max-width: 500px) {
+            .pack-suboption-radios {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pack-sub-radio {
+            position: relative;
+        }
+
+        .pack-sub-radio input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .pack-sub-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0.65rem 0.85rem;
+            border-radius: var(--border-radius-sm);
+            border: 1.5px solid var(--color-border-card);
+            background-color: var(--color-bg-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .pack-sub-radio input[type="radio"]:focus-visible + .pack-sub-label {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .pack-sub-radio input[type="radio"]:checked + .pack-sub-label {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+        }
+
+        /* Caja de consulta para Pack Personalizado (Pack 4) */
+        .custom-pack-cta-box {
+            background-color: var(--color-bg-primary);
+            border: 1.5px solid var(--color-primary);
+            border-radius: var(--border-radius-md);
+            padding: 1.1rem 1.2rem;
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .custom-pack-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .btn-whatsapp-pack {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.75rem 1.2rem;
+            border-radius: var(--border-radius-full);
+            background-color: #25D366;
+            color: #FFFFFF;
+            font-family: var(--font-subtitle);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition-fast);
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .btn-whatsapp-pack:hover {
+            background-color: #1ebe5d;
+            color: #FFFFFF;
+        }
+
+        .btn-call-pack {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.75rem 1.2rem;
+            border-radius: var(--border-radius-full);
+            border: 1.5px solid var(--color-primary);
+            background-color: transparent;
+            color: var(--color-primary-hover);
+            font-family: var(--font-subtitle);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition-fast);
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .btn-call-pack:hover {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+        }
+
+        [data-theme="dark"] .btn-call-pack {
+            color: var(--color-accent);
         }
 
         /* Campos Compensados y Alineados en el Formulario */
@@ -567,11 +883,22 @@
 
         .gv-val-gift {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.16rem;
+            font-size: 1.14rem;
             font-weight: 700;
             color: #FFFFFF;
-            line-height: 1.25;
-            white-space: nowrap;
+            line-height: 1.22;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        .gv-val-gift.is-long {
+            font-size: 0.98rem;
+            line-height: 1.2;
+        }
+
+        .gv-val-gift.is-very-long {
+            font-size: 0.88rem;
+            line-height: 1.18;
         }
 
         /* Fila 3: Dedicatoria compensada en altura fija */
@@ -767,6 +1094,10 @@
                 gap: 0.75rem;
             }
 
+            .gift-type-option:last-child {
+                grid-column: auto;
+            }
+
             .gift-type-label {
                 padding: 0.85rem 0.95rem;
             }
@@ -914,7 +1245,18 @@
                                             <span data-i18n="giftcard.modeTreatmentTitle">🌸 Tratamiento</span>
                                             <span class="gift-type-validity" data-i18n="giftcard.validity3m">Validez 3 meses</span>
                                         </span>
-                                        <span class="gift-type-desc" data-i18n="giftcard.modeTreatmentDesc">Elige un ritual o servicio concreto. En la tarjeta solo aparecerá el nombre del tratamiento (sin mostrar el precio).</span>
+                                        <span class="gift-type-desc" data-i18n="giftcard.modeTreatmentDesc">Elige uno o varios rituales concretos. En la tarjeta solo aparecerá el nombre (sin mostrar el precio).</span>
+                                    </label>
+                                </div>
+
+                                <div class="gift-type-option">
+                                    <input type="radio" id="modePack" name="giftMode" value="pack">
+                                    <label for="modePack" class="gift-type-label">
+                                        <span class="gift-type-title">
+                                            <span data-i18n="giftcard.modePackTitle">🎁 Packs Regalo</span>
+                                            <span class="gift-type-validity" data-i18n="giftcard.validity3m">Validez 3 meses</span>
+                                        </span>
+                                        <span class="gift-type-desc" data-i18n="giftcard.modePackDesc">Experiencias completas con cesta de productos incluida o diseño a medida.</span>
                                     </label>
                                 </div>
 
@@ -930,54 +1272,155 @@
                                 </div>
                             </div>
 
-                            <!-- Selector de Tratamiento -->
+                            <!-- Selector de Tratamientos (con botón Añadir más) -->
                             <div class="form-group" id="treatmentSelectorGroup">
                                 <label class="form-label" for="treatmentSelect" data-i18n="giftcard.selectTreatmentLabel">Selecciona el Tratamiento a Regalar *</label>
-                                <select class="form-select" id="treatmentSelect" required aria-describedby="treatmentHelp">
-                                    <optgroup label="✨ Faciales & Rituales">
-                                        <option value="Ritual Facial Renovador (60 min)" data-price="65" selected>Ritual Facial Renovador (60 min) — 65€</option>
-                                        <option value="Ritual Facial Mantenimiento (50 min)" data-price="55">Ritual Facial Mantenimiento (50 min) — 55€</option>
-                                        <option value="Tratamiento Facial Hidratante (60 min)" data-price="60">Tratamiento Facial Hidratante (60 min) — 60€</option>
-                                        <option value="Tratamiento Facial Calmante Piel Sensible (60 min)" data-price="60">Tratamiento Facial Calmante Piel Sensible (60 min) — 60€</option>
-                                        <option value="Tratamiento Facial Purificante (60 min)" data-price="60">Tratamiento Facial Purificante (60 min) — 60€</option>
-                                        <option value="Tratamiento Facial Antiedad (60 min)" data-price="60">Tratamiento Facial Antiedad (60 min) — 60€</option>
-                                        <option value="Dermapen con Principio Activo (60 min)" data-price="70">Dermapen con Principio Activo (60 min) — 70€</option>
-                                        <option value="Ritual Facial + Spa Capilar (2h 25 min)" data-price="110">Ritual Facial + Spa Capilar (2h 25 min) — 110€</option>
-                                    </optgroup>
-                                    <optgroup label="💆‍♀️ Spa Capilar">
-                                        <option value="Ritual Capilar para Cabello Graso (1h 10 min)" data-price="60">Ritual Capilar para Cabello Graso (1h 10 min) — 60€</option>
-                                        <option value="Ritual Capilar para Cabello Seco (1h 10 min)" data-price="60">Ritual Capilar para Cabello Seco (1h 10 min) — 60€</option>
-                                        <option value="Ritual Facial + Spa Capilar (2h 25 min)" data-price="110">Ritual Facial + Spa Capilar (2h 25 min) — 110€</option>
-                                    </optgroup>
-                                    <optgroup label="💅 Manicura & Cuidado de Manos">
-                                        <option value="Manicura Natural Básica" data-price="15">Manicura Natural Básica (30 min) — 15€</option>
-                                        <option value="Manicura Natural con Esmaltado Tradicional" data-price="18">Manicura Natural con Esmaltado Tradicional (40 min) — 18€</option>
-                                        <option value="Manicura Semipermanente" data-price="22">Manicura Semipermanente (60 min) — 22€</option>
-                                        <option value="Manicura Semipermanente con Refuerzo de Grafeno" data-price="25">Manicura Semipermanente con Refuerzo de Grafeno (75 min) — 25€</option>
-                                        <option value="Manicura Esculpida en Gel (Talla S)" data-price="30">Manicura Esculpida en Gel - Talla S (90 min) — 30€</option>
-                                        <option value="Manicura Esculpida en Gel (Talla M)" data-price="35">Manicura Esculpida en Gel - Talla M (105 min) — 35€</option>
-                                        <option value="Manicura Esculpida en Gel (Talla L)" data-price="40">Manicura Esculpida en Gel - Talla L (120 min) — 40€</option>
-                                        <option value="Tratamiento de Parafina en Manos" data-price="12">Tratamiento de Parafina en Manos — 12€</option>
-                                    </optgroup>
-                                    <optgroup label="🦶 Pedicura & Spa Podal">
-                                        <option value="Pedicura Spa Completa (75 min)" data-price="30">Pedicura Spa Completa (75 min) — 30€</option>
-                                        <option value="Pedicura Nutritiva con Remojo y Exfoliación (60 min)" data-price="25">Pedicura Nutritiva con Remojo y Exfoliación (60 min) — 25€</option>
-                                        <option value="Pedicura en Seco (60 min)" data-price="22">Pedicura en Seco (60 min) — 22€</option>
-                                        <option value="Tratamiento de Parafina en Pies" data-price="15">Tratamiento de Parafina en Pies — 15€</option>
-                                    </optgroup>
-                                    <optgroup label="🌿 Packs Combinados">
-                                        <option value="Pack Manicura Semipermanente + Pedicura Spa Completa" data-price="52">Pack Manicura Semipermanente + Pedicura Spa Completa — 52€</option>
-                                        <option value="Pack Ritual Facial Renovador + Pedicura Spa Completa" data-price="95">Pack Ritual Facial Renovador + Pedicura Spa Completa — 95€</option>
-                                    </optgroup>
-                                    <optgroup label="☀️ Fotodepilación IPL">
-                                        <option value="Pack IPL Mujer: Zona Barba / Mandíbula (25 min)" data-price="25">Pack IPL Mujer: Zona Barba / Mandíbula (25 min) — 25€</option>
-                                        <option value="Pack IPL Mujer: Axilas + Ingles + Piernas Enteras" data-price="70">Pack IPL Mujer: Axilas + Ingles + Piernas Enteras — 70€</option>
-                                        <option value="Pack IPL Mujer: Axilas + Ingles + Brazos" data-price="60">Pack IPL Mujer: Axilas + Ingles + Brazos — 60€</option>
-                                        <option value="Pack IPL Mujer: Cuerpo Entero" data-price="90">Pack IPL Mujer: Cuerpo Entero — 90€</option>
-                                        <option value="Pack IPL Hombre: Cuerpo Entero" data-price="120">Pack IPL Hombre: Cuerpo Entero — 120€</option>
-                                    </optgroup>
-                                </select>
+                                <div class="treatments-list" id="treatmentsList">
+                                    <div class="treatment-row" data-treatment-row>
+                                        <select class="form-select treatment-select-item" id="treatmentSelect" required aria-describedby="treatmentHelp">
+                                            <optgroup label="✨ Faciales & Rituales">
+                                                <option value="Ritual Facial Renovador (60 min)" data-price="65" selected>Ritual Facial Renovador (60 min) — 65€</option>
+                                                <option value="Ritual Facial Mantenimiento (50 min)" data-price="55">Ritual Facial Mantenimiento (50 min) — 55€</option>
+                                                <option value="Tratamiento Facial Hidratante (60 min)" data-price="60">Tratamiento Facial Hidratante (60 min) — 60€</option>
+                                                <option value="Tratamiento Facial Calmante Piel Sensible (60 min)" data-price="60">Tratamiento Facial Calmante Piel Sensible (60 min) — 60€</option>
+                                                <option value="Tratamiento Facial Purificante (60 min)" data-price="60">Tratamiento Facial Purificante (60 min) — 60€</option>
+                                                <option value="Tratamiento Facial Antiedad (60 min)" data-price="60">Tratamiento Facial Antiedad (60 min) — 60€</option>
+                                                <option value="Dermapen con Principio Activo (60 min)" data-price="70">Dermapen con Principio Activo (60 min) — 70€</option>
+                                                <option value="Ritual Facial + Spa Capilar (2h 25 min)" data-price="110">Ritual Facial + Spa Capilar (2h 25 min) — 110€</option>
+                                            </optgroup>
+                                            <optgroup label="💆‍♀️ Spa Capilar">
+                                                <option value="Ritual Capilar para Cabello Graso (1h 10 min)" data-price="60">Ritual Capilar para Cabello Graso (1h 10 min) — 60€</option>
+                                                <option value="Ritual Capilar para Cabello Seco (1h 10 min)" data-price="60">Ritual Capilar para Cabello Seco (1h 10 min) — 60€</option>
+                                                <option value="Ritual Facial + Spa Capilar (2h 25 min)" data-price="110">Ritual Facial + Spa Capilar (2h 25 min) — 110€</option>
+                                            </optgroup>
+                                            <optgroup label="🕊️ Masaje Relajante">
+                                                <option value="Masaje Relajante - Zona Concreta (30 min)" data-price="20">Masaje Relajante - Zona Concreta (30 min) — 20€</option>
+                                                <option value="Masaje Relajante - Cuerpo Completo (55 min)" data-price="36">Masaje Relajante - Cuerpo Completo (55 min) — 36€</option>
+                                            </optgroup>
+                                            <optgroup label="💅 Manicura & Cuidado de Manos">
+                                                <option value="Manicura Natural Básica" data-price="15">Manicura Natural Básica (30 min) — 15€</option>
+                                                <option value="Manicura Natural con Esmaltado Tradicional" data-price="18">Manicura Natural con Esmaltado Tradicional (40 min) — 18€</option>
+                                                <option value="Manicura Semipermanente" data-price="22">Manicura Semipermanente (60 min) — 22€</option>
+                                                <option value="Manicura Semipermanente con Refuerzo de Grafeno" data-price="25">Manicura Semipermanente con Refuerzo de Grafeno (75 min) — 25€</option>
+                                                <option value="Manicura Esculpida en Gel (Talla S)" data-price="30">Manicura Esculpida en Gel - Talla S (90 min) — 30€</option>
+                                                <option value="Manicura Esculpida en Gel (Talla M)" data-price="35">Manicura Esculpida en Gel - Talla M (105 min) — 35€</option>
+                                                <option value="Manicura Esculpida en Gel (Talla L)" data-price="40">Manicura Esculpida en Gel - Talla L (120 min) — 40€</option>
+                                                <option value="Tratamiento de Parafina en Manos" data-price="12">Tratamiento de Parafina en Manos — 12€</option>
+                                            </optgroup>
+                                            <optgroup label="🦶 Pedicura & Spa Podal">
+                                                <option value="Pedicura Spa Completa (75 min)" data-price="30">Pedicura Spa Completa (75 min) — 30€</option>
+                                                <option value="Pedicura Nutritiva con Remojo y Exfoliación (60 min)" data-price="25">Pedicura Nutritiva con Remojo y Exfoliación (60 min) — 25€</option>
+                                                <option value="Pedicura en Seco (60 min)" data-price="22">Pedicura en Seco (60 min) — 22€</option>
+                                                <option value="Tratamiento de Parafina en Pies" data-price="15">Tratamiento de Parafina en Pies — 15€</option>
+                                            </optgroup>
+                                            <optgroup label="🌿 Packs Combinados">
+                                                <option value="Pack Manicura Semipermanente + Pedicura Spa Completa" data-price="52">Pack Manicura Semipermanente + Pedicura Spa Completa — 52€</option>
+                                                <option value="Pack Ritual Facial Renovador + Pedicura Spa Completa" data-price="95">Pack Ritual Facial Renovador + Pedicura Spa Completa — 95€</option>
+                                            </optgroup>
+                                            <optgroup label="☀️ Fotodepilación IPL">
+                                                <option value="Pack IPL Mujer: Zona Barba / Mandíbula (25 min)" data-price="25">Pack IPL Mujer: Zona Barba / Mandíbula (25 min) — 25€</option>
+                                                <option value="Pack IPL Mujer: Axilas + Ingles + Piernas Enteras" data-price="70">Pack IPL Mujer: Axilas + Ingles + Piernas Enteras — 70€</option>
+                                                <option value="Pack IPL Mujer: Axilas + Ingles + Brazos" data-price="60">Pack IPL Mujer: Axilas + Ingles + Brazos — 60€</option>
+                                                <option value="Pack IPL Mujer: Cuerpo Entero" data-price="90">Pack IPL Mujer: Cuerpo Entero — 90€</option>
+                                                <option value="Pack IPL Hombre: Cuerpo Entero" data-price="120">Pack IPL Hombre: Cuerpo Entero — 120€</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-add-treatment" id="addTreatmentBtn">
+                                    <span>+</span>
+                                    <span data-i18n="giftcard.addMoreTreatmentBtn">Añadir más tratamientos</span>
+                                </button>
                                 <span id="treatmentHelp" class="field-hint" data-i18n="giftcard.treatmentHint">El precio solo lo ves tú para el pago; en la tarjeta regalo solo figurará el nombre de la experiencia.</span>
+                            </div>
+
+                            <!-- Selector de Packs Regalo (4 Packs) -->
+                            <div class="form-group" id="packSelectorGroup" style="display: none;">
+                                <label class="form-label" data-i18n="giftcard.selectPackLabel">Elige el Pack Regalo *</label>
+                                <div class="pack-cards-grid">
+                                    <div class="pack-option-card">
+                                        <input type="radio" id="packFacialCapilar" name="giftPack" value="facial_capilar" checked>
+                                        <label for="packFacialCapilar" class="pack-option-label">
+                                            <div class="pack-option-header">
+                                                <span class="pack-option-title" data-i18n="giftcard.pack1Title">✨ Pack Ritual Facial + Capilar</span>
+                                                <span class="pack-price-badge">140€</span>
+                                            </div>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack1Desc">Incluye ritual facial + ritual capilar + cesta de productos relacionados con ambos servicios.</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="pack-option-card">
+                                        <input type="radio" id="packRelajacion" name="giftPack" value="relajacion">
+                                        <label for="packRelajacion" class="pack-option-label">
+                                            <div class="pack-option-header">
+                                                <span class="pack-option-title" data-i18n="giftcard.pack2Title">🌿 Pack Relajación</span>
+                                                <span class="pack-price-badge">80€</span>
+                                            </div>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack2Desc">Incluye masaje de cuerpo completo + masaje facial + cesta de productos.</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="pack-option-card">
+                                        <input type="radio" id="packUnas" name="giftPack" value="unas">
+                                        <label for="packUnas" class="pack-option-label">
+                                            <div class="pack-option-header">
+                                                <span class="pack-option-title" data-i18n="giftcard.pack3Title">💅 Pack Uñas &amp; Cuidado</span>
+                                                <span class="pack-price-badge" id="packUnasBadge">52€ / 65€</span>
+                                            </div>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack3Desc">Incluye manicura + pedicura + cesta de cuidado (crema hidratante y cuidado, sin productos de esmaltado).</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="pack-option-card">
+                                        <input type="radio" id="packPersonalizado" name="giftPack" value="personalizado">
+                                        <label for="packPersonalizado" class="pack-option-label">
+                                            <div class="pack-option-header">
+                                                <span class="pack-option-title" data-i18n="giftcard.pack4Title">🎨 Pack Personalizado</span>
+                                                <span class="pack-price-badge is-custom" data-i18n="giftcard.pack4Badge">A medida</span>
+                                            </div>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack4Desc">Lo diseñamos contigo por mensaje o llamada según tu presupuesto y preferencias.</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Sub-opción para Pack Uñas: Sin o Con Semipermanente -->
+                                <div class="pack-suboption-box" id="packUnasSuboptionBox" style="display: none;">
+                                    <span class="form-label" style="margin-bottom: 0; font-size: 0.85rem;" data-i18n="giftcard.packUnasOptionLabel">Elige el acabado de manicura y pedicura:</span>
+                                    <div class="pack-suboption-radios">
+                                        <div class="pack-sub-radio">
+                                            <input type="radio" id="packUnasSinSemi" name="packUnasType" value="sin" checked>
+                                            <label for="packUnasSinSemi" class="pack-sub-label">
+                                                <span data-i18n="giftcard.packUnasSin">Sin semipermanente</span>
+                                                <strong>52€</strong>
+                                            </label>
+                                        </div>
+                                        <div class="pack-sub-radio">
+                                            <input type="radio" id="packUnasConSemi" name="packUnasType" value="con">
+                                            <label for="packUnasConSemi" class="pack-sub-label">
+                                                <span data-i18n="giftcard.packUnasCon">Con semipermanente</span>
+                                                <strong>65€</strong>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Caja de Consulta Directa para Pack Personalizado (Pack 4) -->
+                                <div class="custom-pack-cta-box" id="customPackCtaBox" style="display: none;">
+                                    <strong style="font-size: 0.95rem; color: var(--color-text-dark);" data-i18n="giftcard.packCustomCtaTitle">💬 Diseñamos tu Pack Personalizado a medida</strong>
+                                    <p style="font-size: 0.84rem; color: var(--color-text-muted); margin: 0; line-height: 1.45;" data-i18n="giftcard.packCustomCtaDesc">Este pack no se compra directamente al momento: cuéntanos qué tratamientos o productos quieres combinar y lo preparamos a tu medida por WhatsApp o llamada.</p>
+                                    <div class="custom-pack-cta-actions">
+                                        <a href="https://wa.me/34604870785?text=Hola%2C%20me%20gustar%C3%ADa%20crear%20un%20Pack%20Regalo%20Personalizado%20en%20Llum%20de%20Lluna." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-pack">
+                                            <span>💬</span>
+                                            <span data-i18n="giftcard.packCustomWhatsappBtn">Consultar por WhatsApp</span>
+                                        </a>
+                                        <a href="tel:604870785" class="btn-call-pack">
+                                            <span>📞</span>
+                                            <span data-i18n="giftcard.packCustomCallBtn">Llamar al 604 87 07 85</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <span id="packHelp" class="field-hint" data-i18n="giftcard.treatmentHint">El precio solo lo ves tú para el pago; en la tarjeta regalo solo figurará el nombre de la experiencia.</span>
                             </div>
 
                             <!-- Selector de Importe en € -->
@@ -1084,6 +1527,9 @@
                                 <span data-i18n="giftcard.summaryTotal">Total a abonar:</span>
                                 <span class="summary-price-badge" id="summaryPriceText">65€</span>
                             </div>
+                            <div class="field-hint" style="margin-top: 4px; font-weight: 600; color: var(--color-text-dark);" data-i18n="giftcard.nonRefundableNotice">
+                                📌 Condición: Las tarjetas regalo no admiten devoluciones ni son canjeables por efectivo.
+                            </div>
                         </div>
 
                         <button type="submit" id="giftSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 0.9rem; font-weight: 700;">
@@ -1188,7 +1634,7 @@
                                         <span>📍 L'Eliana (Valencia) • 📞 WhatsApp: <strong>604 87 07 85</strong></span>
                                     </div>
                                     <div class="gv-disclaimer" data-i18n="giftcard.cardDisclaimer">
-                                        * Imprescindible reservar cita previa y presentar esta tarjeta. Válida una vez confirmado el abono. No canjeable por efectivo.
+                                        * Imprescindible reservar cita previa y presentar esta tarjeta. Válida una vez confirmado el abono. No canjeable por efectivo. No admite devoluciones.
                                     </div>
                                 </div>
                             </div>
@@ -1281,12 +1727,28 @@
 
             // Elementos del DOM
             const modeTreatment = document.getElementById('modeTreatment');
+            const modePack = document.getElementById('modePack');
             const modeAmount = document.getElementById('modeAmount');
             const treatmentSelectorGroup = document.getElementById('treatmentSelectorGroup');
+            const treatmentsList = document.getElementById('treatmentsList');
+            const addTreatmentBtn = document.getElementById('addTreatmentBtn');
+            const packSelectorGroup = document.getElementById('packSelectorGroup');
+            const packRadios = document.querySelectorAll('input[name="giftPack"]');
+            const packUnasSuboptionBox = document.getElementById('packUnasSuboptionBox');
+            const packUnasTypeRadios = document.querySelectorAll('input[name="packUnasType"]');
+            const packUnasBadge = document.getElementById('packUnasBadge');
+            const customPackCtaBox = document.getElementById('customPackCtaBox');
             const amountSelectorGroup = document.getElementById('amountSelectorGroup');
             const treatmentSelect = document.getElementById('treatmentSelect');
             const customAmountInput = document.getElementById('customAmountInput');
             const amountPills = document.querySelectorAll('.amount-pill');
+
+            const allFieldsets = giftCardForm ? giftCardForm.querySelectorAll('.giftcard-fieldset') : [];
+            const step2Fieldset = allFieldsets[1] || null;
+            const step3Fieldset = allFieldsets[2] || null;
+            const orderSummaryStrip = giftCardForm ? giftCardForm.querySelector('.order-summary-strip') : null;
+            const giftSubmitBtn = document.getElementById('giftSubmitBtn');
+            const previewDownloadBtnEl = document.getElementById('previewDownloadBtn');
 
             const recipientName = document.getElementById('recipientName');
             const senderDisplayName = document.getElementById('senderDisplayName');
@@ -1320,7 +1782,27 @@
 
             const DEFAULT_DEDICATION = 'Te mereces este momento de calma y cuidado solo para ti.';
 
-            // Formatear fecha de caducidad (+3 meses para tratamiento, +6 meses para bono €)
+            const applyGiftTitleSizing = (text) => {
+                if (!cardPreviewGift) return;
+                const len = (text || '').length;
+                cardPreviewGift.classList.toggle('is-long', len > 52 && len <= 95);
+                cardPreviewGift.classList.toggle('is-very-long', len > 95);
+            };
+
+            const setInstantPurchaseVisibility = (isVisible) => {
+                [step2Fieldset, step3Fieldset, orderSummaryStrip, giftSubmitBtn].forEach(el => {
+                    if (!el) return;
+                    el.style.display = isVisible ? '' : 'none';
+                    el.querySelectorAll('input, textarea, select').forEach(ctrl => {
+                        ctrl.disabled = !isVisible;
+                    });
+                });
+                if (previewDownloadBtnEl && previewDownloadBtnEl.parentElement) {
+                    previewDownloadBtnEl.parentElement.style.display = isVisible ? 'flex' : 'none';
+                }
+            };
+
+            // Formatear fecha de caducidad (+3 meses para tratamiento/pack, +6 meses para bono €)
             const calculateExpiryDateString = (monthsToAdd) => {
                 const date = new Date();
                 date.setMonth(date.getMonth() + monthsToAdd);
@@ -1363,12 +1845,64 @@
                 cardPreviewTo.textContent = pTo;
                 cardPreviewFrom.textContent = pFrom;
                 cardPreviewGift.textContent = pGift;
+                applyGiftTitleSizing(pGift);
                 cardPreviewDedication.textContent = `“${pDedication.trim()}”`;
                 cardPreviewExpiry.textContent = pExpiry;
 
                 if (recipientName) recipientName.value = pTo;
                 if (senderDisplayName) senderDisplayName.value = pFrom;
                 if (dedicationText) dedicationText.value = pDedication;
+            }
+
+            // Gestión dinámica de múltiples tratamientos
+            let extraTreatmentCounter = 1;
+            const addTreatmentRow = () => {
+                if (!treatmentsList || !treatmentSelect) return;
+                extraTreatmentCounter += 1;
+
+                const row = document.createElement('div');
+                row.className = 'treatment-row';
+                row.setAttribute('data-treatment-row', '');
+
+                const clonedSelect = treatmentSelect.cloneNode(true);
+                clonedSelect.id = `treatmentSelect_${extraTreatmentCounter}`;
+                clonedSelect.selectedIndex = 0;
+                clonedSelect.disabled = false;
+                clonedSelect.setAttribute('aria-label', `Tratamiento adicional ${extraTreatmentCounter}`);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'btn-remove-treatment';
+                removeBtn.setAttribute('aria-label', 'Eliminar tratamiento');
+                removeBtn.setAttribute('title', 'Eliminar tratamiento');
+                removeBtn.textContent = '✕';
+
+                clonedSelect.addEventListener('input', () => {
+                    giftCardForm.dataset.userEdited = 'true';
+                    updateLiveGiftCard();
+                });
+                clonedSelect.addEventListener('change', () => {
+                    giftCardForm.dataset.userEdited = 'true';
+                    updateLiveGiftCard();
+                });
+
+                removeBtn.addEventListener('click', () => {
+                    row.remove();
+                    giftCardForm.dataset.userEdited = 'true';
+                    updateLiveGiftCard();
+                });
+
+                row.appendChild(clonedSelect);
+                row.appendChild(removeBtn);
+                treatmentsList.appendChild(row);
+
+                giftCardForm.dataset.userEdited = 'true';
+                updateLiveGiftCard();
+                clonedSelect.focus();
+            };
+
+            if (addTreatmentBtn) {
+                addTreatmentBtn.addEventListener('click', addTreatmentRow);
             }
 
             // Función principal de sincronización en vivo
@@ -1378,27 +1912,99 @@
                 }
 
                 const isTreatment = modeTreatment.checked;
+                const isPack = modePack && modePack.checked;
+                const isAmount = modeAmount.checked;
+
                 let giftDisplayOnCard = '';
                 let priceToPay = 0;
-                let monthsValidity = isTreatment ? 3 : 6;
+                let monthsValidity = isAmount ? 6 : 3;
+                let isCustomConsultationPack = false;
+                let hiddenTypeLabel = 'Tratamiento específico (Validez 3 meses)';
+
+                const treatmentSelects = treatmentsList
+                    ? treatmentsList.querySelectorAll('.treatment-select-item')
+                    : [treatmentSelect];
 
                 if (isTreatment) {
                     treatmentSelectorGroup.style.display = 'flex';
+                    if (packSelectorGroup) packSelectorGroup.style.display = 'none';
                     amountSelectorGroup.style.display = 'none';
-                    treatmentSelect.disabled = false;
+                    treatmentSelects.forEach(sel => { if (sel) sel.disabled = false; });
                     customAmountInput.disabled = true;
-                    const selectedOption = treatmentSelect.options[treatmentSelect.selectedIndex];
-                    giftDisplayOnCard = selectedOption ? selectedOption.value : 'Ritual Facial Renovador';
-                    priceToPay = selectedOption ? parseFloat(selectedOption.getAttribute('data-price') || '65') : 65;
+
+                    const selectedNames = [];
+                    let totalTreatmentsPrice = 0;
+                    treatmentSelects.forEach(sel => {
+                        if (!sel) return;
+                        const opt = sel.options[sel.selectedIndex];
+                        if (opt) {
+                            selectedNames.push(opt.value);
+                            totalTreatmentsPrice += parseFloat(opt.getAttribute('data-price') || '0');
+                        }
+                    });
+
+                    giftDisplayOnCard = selectedNames.length > 0
+                        ? selectedNames.join(' + ')
+                        : 'Ritual Facial Renovador (60 min)';
+                    priceToPay = totalTreatmentsPrice > 0 ? totalTreatmentsPrice : 65;
+                    hiddenTypeLabel = selectedNames.length > 1
+                        ? `Varios tratamientos (${selectedNames.length}) (Validez 3 meses)`
+                        : 'Tratamiento específico (Validez 3 meses)';
+                } else if (isPack) {
+                    treatmentSelectorGroup.style.display = 'none';
+                    if (packSelectorGroup) packSelectorGroup.style.display = 'flex';
+                    amountSelectorGroup.style.display = 'none';
+                    treatmentSelects.forEach(sel => { if (sel) sel.disabled = true; });
+                    customAmountInput.disabled = true;
+
+                    const selectedPackRadio = document.querySelector('input[name="giftPack"]:checked');
+                    const packId = selectedPackRadio ? selectedPackRadio.value : 'facial_capilar';
+
+                    if (packUnasSuboptionBox) {
+                        packUnasSuboptionBox.style.display = (packId === 'unas') ? 'flex' : 'none';
+                    }
+                    if (customPackCtaBox) {
+                        customPackCtaBox.style.display = (packId === 'personalizado') ? 'flex' : 'none';
+                    }
+
+                    if (packId === 'facial_capilar') {
+                        giftDisplayOnCard = 'Pack Ritual Facial + Ritual Capilar + Cesta de Productos';
+                        priceToPay = 140;
+                        hiddenTypeLabel = 'Pack Regalo (Validez 3 meses)';
+                        if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
+                    } else if (packId === 'relajacion') {
+                        giftDisplayOnCard = 'Pack Relajación: Masaje Corporal + Facial + Cesta de Productos';
+                        priceToPay = 80;
+                        hiddenTypeLabel = 'Pack Regalo (Validez 3 meses)';
+                        if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
+                    } else if (packId === 'unas') {
+                        const unasTypeRadio = document.querySelector('input[name="packUnasType"]:checked');
+                        const isConSemi = unasTypeRadio && unasTypeRadio.value === 'con';
+                        priceToPay = isConSemi ? 65 : 52;
+                        giftDisplayOnCard = isConSemi
+                            ? 'Pack Uñas: Manicura + Pedicura (Con Semipermanente) + Cesta de Cuidado'
+                            : 'Pack Uñas: Manicura + Pedicura (Sin Semipermanente) + Cesta de Cuidado';
+                        if (packUnasBadge) packUnasBadge.textContent = `${priceToPay}€`;
+                        hiddenTypeLabel = 'Pack Regalo (Validez 3 meses)';
+                    } else {
+                        isCustomConsultationPack = true;
+                        giftDisplayOnCard = 'Pack Regalo Personalizado (A medida)';
+                        priceToPay = 0;
+                        if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
+                    }
                 } else {
                     treatmentSelectorGroup.style.display = 'none';
+                    if (packSelectorGroup) packSelectorGroup.style.display = 'none';
                     amountSelectorGroup.style.display = 'flex';
-                    treatmentSelect.disabled = true;
+                    treatmentSelects.forEach(sel => { if (sel) sel.disabled = true; });
                     customAmountInput.disabled = false;
                     const rawVal = parseFloat(customAmountInput.value);
                     priceToPay = (!isNaN(rawVal) && rawVal > 0) ? rawVal : 50;
                     giftDisplayOnCard = `Bono Regalo de ${priceToPay}€ (En cualquier tratamiento)`;
+                    hiddenTypeLabel = 'Bono por Importe en € (Validez 6 meses)';
                 }
+
+                setInstantPurchaseVisibility(!isCustomConsultationPack);
 
                 const expiryStr = calculateExpiryDateString(monthsValidity);
                 const toVal = recipientName.value.trim() || 'Lucía Martínez';
@@ -1409,20 +2015,19 @@
                 cardPreviewTo.textContent = toVal;
                 cardPreviewFrom.textContent = fromVal;
                 cardPreviewGift.textContent = giftDisplayOnCard;
+                applyGiftTitleSizing(giftDisplayOnCard);
                 cardPreviewDedication.textContent = `“${dedVal}”`;
                 cardPreviewExpiry.textContent = expiryStr;
 
                 // Actualizar Resumen de Compra
                 summaryGiftText.textContent = giftDisplayOnCard;
-                summaryValidityText.textContent = isTreatment
-                    ? `3 meses (hasta el ${expiryStr})`
-                    : `6 meses (hasta el ${expiryStr})`;
+                summaryValidityText.textContent = isAmount
+                    ? `6 meses (hasta el ${expiryStr})`
+                    : `3 meses (hasta el ${expiryStr})`;
                 summaryPriceText.textContent = `${priceToPay}€`;
 
-                // Actualizar Campos Ocultos para el Correo FormSubmit
-                hiddenGiftType.value = isTreatment
-                    ? 'Tratamiento específico (Validez 3 meses)'
-                    : 'Bono por Importe en € (Validez 6 meses)';
+                // Actualizar Campos Ocultos para el Correo FormSubmit / Google Apps Script
+                hiddenGiftType.value = hiddenTypeLabel;
                 hiddenGiftDetail.value = giftDisplayOnCard;
                 hiddenAmountToPay.value = `${priceToPay}€`;
                 hiddenExpiryDate.value = expiryStr;
@@ -1455,7 +2060,7 @@
             };
 
             // Listeners de cambios en el formulario
-            [modeTreatment, modeAmount, treatmentSelect, customAmountInput, recipientName, senderDisplayName, recipientPhone, requestCenterSendMsg, dedicationText, buyerFullName, buyerEmail].forEach(el => {
+            [modeTreatment, modePack, modeAmount, ...packRadios, ...packUnasTypeRadios, treatmentSelect, customAmountInput, recipientName, senderDisplayName, recipientPhone, requestCenterSendMsg, dedicationText, buyerFullName, buyerEmail].forEach(el => {
                 if (el) {
                     el.addEventListener('input', () => {
                         giftCardForm.dataset.userEdited = 'true';
