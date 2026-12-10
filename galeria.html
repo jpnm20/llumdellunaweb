@@ -84,7 +84,7 @@
     </section>
 
     <!-- CABECERA DE LA PÁGINA (A CONTINUACIÓN) -->
-    <section class="page-header" style="padding: var(--spacing-xl) 0; background-color: var(--color-bg-primary);">
+    <section class="page-header" style="padding: var(--spacing-lg) 0 var(--spacing-xs); background-color: var(--color-bg-primary);">
         <div class="container">
             <span class="hero-subtitle" data-i18n="gallery.tag">Instalaciones Privadas en L'Eliana</span>
             <h1 class="hero-title" style="font-size: 2.8rem;" data-i18n="gallery.title">Galería & Instalaciones en L'Eliana</h1>
@@ -93,345 +93,334 @@
     </section>
 
     <!-- SECCIÓN GALERÍA DE PORTFOLIO -->
-    <section class="section-padding">
+    <section class="section-padding" style="padding-top: var(--spacing-sm);">
         <div class="container">
             
             <!-- Botones de Filtrado -->
-            <div class="filters-container">
+            <div class="filters-container" style="margin-top: 0;">
                 <button class="btn filter-btn active" data-filter="all" data-i18n="gallery.filterAll">Todos</button>
                 <button class="btn filter-btn" data-filter="facial" data-i18n="gallery.filterFacial">Facial</button>
                 <button class="btn filter-btn" data-filter="capilar" data-i18n="gallery.filterHair">Capilar</button>
-                <button class="btn filter-btn" data-filter="corporal" data-i18n="gallery.filterBody">Corporal</button>
                 <button class="btn filter-btn" data-filter="unas" data-i18n="gallery.filterNails">Manicura & Pedicura</button>
                 <button class="btn filter-btn" data-filter="instalaciones" data-i18n="gallery.filterCenter">El Centro</button>
             </div>
 
-            <!-- GRID DE TARJETAS DE GALERÍA -->
-            <div class="portfolio-grid" id="portfolioGrid">
-                
-                <!-- Foto 1: Instalaciones (Zona de Espera) -->
-                <div class="portfolio-card" data-category="instalaciones">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/sofa-renovado.jpg" alt="Zona de espera y recepción serena Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card1Title">Zona de Espera & Recepción</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
+            <!-- CARRUSELES POR CATEGORÍA (4 IMÁGENES VISIBLES INFINITO) -->
+            <div class="gallery-categories-stack" id="galleryCategoriesStack">
+
+                <!-- CATEGORÍA 1: EL CENTRO -->
+                <div class="gallery-category-section" data-section="instalaciones">
+                    <div class="gallery-category-header">
+                        <h2 class="gallery-category-title" data-i18n="gallery.filterCenter">El Centro</h2>
+                        <span class="gallery-category-line"></span>
+                    </div>
+                    <div class="gallery-carousel">
+                        <button class="gallery-carousel-btn gallery-carousel-prev" aria-label="Imagen anterior">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        </button>
+                        <div class="gallery-carousel-viewport">
+                            <div class="gallery-carousel-track">
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/sofa-renovado.jpg" alt="Zona de espera y recepción serena Llum de Lluna" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.card1Title">Zona de Espera &amp; Recepción</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.card1Desc">Zona de espera y recepción serena diseñada para darte la bienvenida en un entorno de calma y paz.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/recepcion-renovada.jpg" alt="Recepción Llum de Lluna en L'Eliana" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.card1bTitle">Recepción Llum de Lluna</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.card1bDesc">Nuevo mostrador de recepción con paneles de madera, diseño luminoso y atención personalizada.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/cabina-privada-spa.jpg" alt="Cabina Privada Individual y Spa Capilar Llum de Lluna" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardCabinaSpaTitle">Cabina Privada &amp; Spa Capilar</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardCabinaSpaDesc">Cabina individual equipada con tocador y arco de spa capilar para tratamientos a puerta cerrada.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/cabina-vista-general.jpeg" alt="Cabina Corporal y Depilación Llum de Lluna" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.card5Title">Cabina Corporal &amp; Depilación</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.card5Desc">Espacio amplio a puerta cerrada con música de acompañamiento.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/ambiente-calma-aromaterapia.jpg" alt="Aromaterapia y Ambiente de Calma Llum de Lluna" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.card9Title">Ambiente de Calma &amp; Aromaterapia</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.card9Desc">Rincón sensorial con luz cálida, difusor de aromaterapia y velas para una desconexión total.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/ritual-facial-portada.jpg" alt="Rincón Sensorial y Luz Cálida Llum de Lluna" class="gallery-slide-img" style="object-position: center 60%;">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardPortadaFacialTitle">Rincón Sensorial &amp; Luz Cálida</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardPortadaFacialDesc">Iluminación cálida, aromaterapia y detalles pensados para que desconectes desde el primer instante.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/alta-cosmetica-estanteria.jpg" alt="Alta Cosmética Premium Naturnua Llum de Lluna" class="gallery-slide-img" style="object-position: center 46%;">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardCosmeticaTitle">Alta Cosmética Premium</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardCosmeticaDesc">Firmas cosméticas profesionales de alta gama como Naturnua, Keenwell, Avène..., seleccionadas para cuidar y respetar tu piel.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card1Title">Zona de Espera & Recepción</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card1Desc">Zona de espera y recepción serena diseñada para darte la bienvenida en un entorno de calma y paz.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
+                        <button class="gallery-carousel-btn gallery-carousel-next" aria-label="Imagen siguiente">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Foto 1b: Mostrador de Recepción Renovado -->
-                <div class="portfolio-card" data-category="instalaciones">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/recepcion-renovada.jpg" alt="Recepción Llum de Lluna en L'Eliana" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card1bTitle">Recepción Llum de Lluna</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
+                <!-- CATEGORÍA 2: FACIAL -->
+                <div class="gallery-category-section" data-section="facial">
+                    <div class="gallery-category-header">
+                        <h2 class="gallery-category-title" data-i18n="gallery.filterFacial">Facial</h2>
+                        <span class="gallery-category-line"></span>
+                    </div>
+                    <div class="gallery-carousel">
+                        <button class="gallery-carousel-btn gallery-carousel-prev" aria-label="Imagen anterior">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        </button>
+                        <div class="gallery-carousel-viewport">
+                            <div class="gallery-carousel-track">
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/facial-tratamiento-1.jpeg" alt="Tratamiento Facial en Llum de Lluna L'Eliana" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardFacial1Title">Tratamiento Facial</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardFacial1Desc">Cuidado facial profundo de 60 minutos con limpieza, exfoliación, desincrustante y activo concentrado.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/facial-ritual-1.jpeg" alt="Ritual Facial en Llum de Lluna L'Eliana" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardFacial2Title">Ritual Facial</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardFacial2Desc">Masaje facial relajante con técnicas drenantes y reafirmantes para potenciar la luminosidad natural.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/atencion-exclusiva-masaje.jpg" alt="Atención Exclusiva 1 a 1 y Masaje Facial en Llum de Lluna" class="gallery-slide-img" style="object-position: 60% 24%;">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardFacial3Title">Masaje &amp; Atención 1 a 1</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardFacial3Desc">Dedicación exclusiva sin prisas con maniobras relajantes en rostro, sienes y zona cervical.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/ritual-facial-activo.jpg" alt="Aplicación de Principio Activo Concentrado en Ritual Facial" class="gallery-slide-img" style="object-position: center 35%;">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardFacialActivoTitle">Principio Activo Concentrado</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardFacialActivoDesc">Aplicación personalizada de viales y activos concentrados según la valoración de tu piel en cabina.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/ritual-facial-mascarilla.jpg" alt="Mascarilla Geloide y Masaje Cervical en Llum de Lluna" class="gallery-slide-img" style="object-position: center 35%;">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardFacialMascTitle">Mascarilla Geloide &amp; Masaje Cervical</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardFacialMascDesc">Combinación de mascarilla refrescante con masaje relajante en cuello, pecho y trapecios.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/facial-ritual-3.jpeg" alt="Ritual Facial Llum de Lluna" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardFacial5Title">Ritual Facial</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardFacial5Desc">Preparación artesanal y técnica delicada de aplicación de mascarilla para calmar y renovar la tez.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card1bTitle">Recepción Llum de Lluna</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card1bDesc">Nuevo mostrador de recepción con paneles de madera, diseño luminoso y atención personalizada.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
+                        <button class="gallery-carousel-btn gallery-carousel-next" aria-label="Imagen siguiente">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Foto 2: Sala Pequeña (Luz Ambiente) -->
-                <div class="portfolio-card" data-category="instalaciones facial capilar">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/cabina-luz-ambiente.jpeg" alt="Cabina Faciales y Capilar Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card6Title">Cabina Faciales & Capilar</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
+                <!-- CATEGORÍA 3: CAPILAR -->
+                <div class="gallery-category-section" data-section="capilar">
+                    <div class="gallery-category-header">
+                        <h2 class="gallery-category-title" data-i18n="gallery.filterHair">Capilar</h2>
+                        <span class="gallery-category-line"></span>
+                    </div>
+                    <div class="gallery-carousel">
+                        <button class="gallery-carousel-btn gallery-carousel-prev" aria-label="Imagen anterior">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        </button>
+                        <div class="gallery-carousel-viewport">
+                            <div class="gallery-carousel-track">
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/ritual-capilar-portada.jpg" alt="Hidroterapia con Aro de Agua Spa Capilar Llum de Lluna" class="gallery-slide-img" style="object-position: center 65%;">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card3Category">Bienestar &amp; Capilar</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardCapilarAroTitle">Hidroterapia con Aro de Agua</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardCapilarAroDesc">Lluvia tibia continua con nuestro aro de agua japonesa para relajar cuero cabelludo y liberar tensiones.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/spa-capilar-arcilla.jpg" alt="Aplicación de Arcilla y Mascarilla Botánica Spa Capilar" class="gallery-slide-img" style="object-position: center 60%;">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card3Category">Bienestar &amp; Capilar</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardCapilarArcillaTitle">Ritual Capilar &amp; Aplicación Botánica</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardCapilarArcillaDesc">Aplicación delicada con brocha de mascarilla y arcilla purificante adaptada a las necesidades de tu cabello.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/spa-capilar-vapor.jpg" alt="Vapor Terapéutico en Cabina Spa Capilar" class="gallery-slide-img" style="object-position: center 55%;">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card3Category">Bienestar &amp; Capilar</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.cardCapilarVaporTitle">Vapor Terapéutico en Cabina</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.cardCapilarVaporDesc">Cúpula de vapor hidratante para abrir la cutícula y potenciar la absorción de nutrientes en la fibra capilar.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card6Title">Cabina Faciales & Capilar</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card6Desc">Iluminación ambiente durante el tratamiento y música relajante.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
+                        <button class="gallery-carousel-btn gallery-carousel-next" aria-label="Imagen siguiente">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Foto 3: Sala Pequeña (Cabina Facial & Hair Spa) -->
-                <div class="portfolio-card" data-category="instalaciones facial capilar">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/cabina-iluminada.jpeg" alt="Cabina Faciales y Capilar Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card8Title">Cabina Faciales & Capilar</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
+                <!-- CATEGORÍA 4: MANICURA & PEDICURA -->
+                <div class="gallery-category-section" data-section="unas">
+                    <div class="gallery-category-header">
+                        <h2 class="gallery-category-title" data-i18n="gallery.filterNails">Manicura &amp; Pedicura</h2>
+                        <span class="gallery-category-line"></span>
+                    </div>
+                    <div class="gallery-carousel">
+                        <button class="gallery-carousel-btn gallery-carousel-prev" aria-label="Imagen anterior">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        </button>
+                        <div class="gallery-carousel-viewport">
+                            <div class="gallery-carousel-track">
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/manicura-francesa-rosa.jpg" alt="Manicura Semipermanente y Cuidado en Llum de Lluna" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card2Category">Manicura &amp; Pedicura</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.card2Title">Manicura Francesa Rosa</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.card2Desc">Esmaltado semipermanente en rosa con línea francesa blanca: un acabado natural, elegante y duradero.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-slide">
+                                    <div class="gallery-slide-inner">
+                                        <div class="gallery-slide-front">
+                                            <img src="images/manicura-floral-primavera.jpg" alt="Detalle Nail Art flor en pulgares Llum de Lluna" class="gallery-slide-img">
+                                        </div>
+                                        <div class="gallery-slide-back">
+                                            <span class="card-back-badge" data-i18n="gallery.card2Category">Manicura &amp; Pedicura</span>
+                                            <h3 class="card-back-title" data-i18n="gallery.card2cTitle">Nail Art Flor en Pulgares</h3>
+                                            <p class="card-back-desc" data-i18n="gallery.card2cDesc">Detalle de manicura semipermanente francesa con diseño de flores blancas pintadas a mano en los pulgares.</p>
+                                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card8Title">Cabina Faciales & Capilar</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card8Desc">Espacio privado a puerta cerrada con música relajante.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
+                        <button class="gallery-carousel-btn gallery-carousel-next" aria-label="Imagen siguiente">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
                     </div>
                 </div>
-
-                <!-- Foto 3b: Cabina Privada & Equipamiento Spa Capilar -->
-                <div class="portfolio-card" data-category="instalaciones facial capilar">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/cabina-privada-spa.jpg" alt="Cabina Privada Individual y Spa Capilar Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.cardCabinaSpaTitle">Cabina Privada & Spa Capilar</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.cardCabinaSpaTitle">Cabina Privada & Spa Capilar</h3>
-                            <p class="card-back-desc" data-i18n="gallery.cardCabinaSpaDesc">Cabina individual equipada con tocador y arco de spa capilar para tratamientos a puerta cerrada.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 4: Sala Grande (Vista General) -->
-                <div class="portfolio-card" data-category="instalaciones corporal">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/cabina-vista-general.jpeg" alt="Cabina Corporal y Depilación Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card5Title">Cabina Corporal & Depilación</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card5Title">Cabina Corporal & Depilación</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card5Desc">Espacio amplio a puerta cerrada con música de acompañamiento.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 5: Sala Grande (Cromoterapia / Iluminación) -->
-                <div class="portfolio-card" data-category="instalaciones corporal">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/cabina-cromoterapia.jpeg" alt="Cabina Corporal y Depilación Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card7Title">Cabina Corporal & Depilación</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card7Title">Cabina Corporal & Depilación</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card7Desc">Iluminación ambiente durante el tratamiento y música de acompañamiento.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 6: Detalle Aromaterapia & Ambiente de Calma -->
-                <div class="portfolio-card" data-category="instalaciones">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/ambiente-calma-aromaterapia.jpg" alt="Aromaterapia y Ambiente de Calma Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card9Title">Ambiente de Calma & Aromaterapia</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card9Title">Ambiente de Calma & Aromaterapia</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card9Desc">Rincón sensorial con luz cálida, difusor de aromaterapia y velas para una desconexión total.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 6b: Alta Cosmética Premium (Naturnua) -->
-                <div class="portfolio-card" data-category="instalaciones facial">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/alta-cosmetica-estanteria.jpg" alt="Alta Cosmética Premium Naturnua Llum de Lluna" class="portfolio-img" style="object-position: center 46%;">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.cardCosmeticaTitle">Alta Cosmética Premium</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card1Category">El Centro</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card1Category">El Centro</span>
-                            <h3 class="card-back-title" data-i18n="gallery.cardCosmeticaTitle">Alta Cosmética Premium</h3>
-                            <p class="card-back-desc" data-i18n="gallery.cardCosmeticaDesc">Firmas cosméticas profesionales de alta gama como Naturnua, Keenwell, Avène..., seleccionadas para cuidar y respetar tu piel.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 7: Tratamiento Facial 1 -->
-                <div class="portfolio-card" data-category="facial">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/facial-tratamiento-1.jpeg" alt="Tratamiento Facial en Llum de Lluna L'Eliana" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.cardFacial1Title">Tratamiento Facial</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card4Category">FACIAL</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
-                            <h3 class="card-back-title" data-i18n="gallery.cardFacial1Title">Tratamiento Facial</h3>
-                            <p class="card-back-desc" data-i18n="gallery.cardFacial1Desc">Cuidado facial profundo de 60 minutos con limpieza, exfoliación, desincrustante y activo concentrado.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 8: Ritual Facial 1 -->
-                <div class="portfolio-card" data-category="facial">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/facial-ritual-1.jpeg" alt="Ritual Facial en Llum de Lluna L'Eliana" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.cardFacial2Title">Ritual Facial</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card4Category">FACIAL</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
-                            <h3 class="card-back-title" data-i18n="gallery.cardFacial2Title">Ritual Facial</h3>
-                            <p class="card-back-desc" data-i18n="gallery.cardFacial2Desc">Masaje facial relajante con técnicas drenantes y reafirmantes para potenciar la luminosidad natural.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 9: Atención Exclusiva & Masaje Craneofacial -->
-                <div class="portfolio-card" data-category="facial">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/atencion-exclusiva-masaje.jpg" alt="Atención Exclusiva 1 a 1 y Masaje Facial en Llum de Lluna" class="portfolio-img" style="object-position: 60% 24%;">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.cardFacial3Title">Masaje & Atención 1 a 1</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card4Category">FACIAL</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
-                            <h3 class="card-back-title" data-i18n="gallery.cardFacial3Title">Masaje & Atención 1 a 1</h3>
-                            <p class="card-back-desc" data-i18n="gallery.cardFacial3Desc">Dedicación exclusiva sin prisas con maniobras relajantes en rostro, sienes y zona cervical.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 10: Ritual Facial 2 -->
-                <div class="portfolio-card" data-category="facial">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/facial-ritual-2.jpeg" alt="Ritual Facial Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.cardFacial4Title">Ritual Facial</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card4Category">FACIAL</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
-                            <h3 class="card-back-title" data-i18n="gallery.cardFacial4Title">Ritual Facial</h3>
-                            <p class="card-back-desc" data-i18n="gallery.cardFacial4Desc">Mascarilla oclusiva refrescante e hidratante combinada con masaje relajante cervical y armónico.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 11: Ritual Facial 3 -->
-                <div class="portfolio-card" data-category="facial">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/facial-ritual-3.jpeg" alt="Ritual Facial Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.cardFacial5Title">Ritual Facial</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card4Category">FACIAL</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card4Category">FACIAL</span>
-                            <h3 class="card-back-title" data-i18n="gallery.cardFacial5Title">Ritual Facial</h3>
-                            <p class="card-back-desc" data-i18n="gallery.cardFacial5Desc">Preparación artesanal y técnica delicada de aplicación de mascarilla para calmar y renovar la tez.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 12: Manicura Semipermanente -->
-                <div class="portfolio-card" data-category="unas">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/manicura-francesa-rosa.jpg" alt="Manicura Semipermanente y Cuidado en Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card2Title">Manicura Francesa Rosa</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card2Category">Manicura & Pedicura</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card2Category">Manicura & Pedicura</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card2Title">Manicura Francesa Rosa</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card2Desc">Esmaltado semipermanente en rosa con línea francesa blanca: un acabado natural, elegante y duradero.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 12b: Nail Art Flor en Pulgares -->
-                <div class="portfolio-card" data-category="unas">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/manicura-floral-primavera.jpg" alt="Detalle Nail Art flor en pulgares Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card2cTitle">Nail Art Flor en Pulgares</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card2Category">Manicura &amp; Pedicura</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card2Category">Manicura &amp; Pedicura</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card2cTitle">Nail Art Flor en Pulgares</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card2cDesc">Detalle de manicura semipermanente francesa con diseño de flores blancas pintadas a mano en los pulgares.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Foto 13: Pedicura Spa -->
-                <div class="portfolio-card" data-category="unas">
-                    <div class="portfolio-card-inner">
-                        <div class="portfolio-card-front">
-                            <img src="images/pedicura-spa.png" alt="Pedicura Spa Completa en Llum de Lluna" class="portfolio-img">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-overlay-title" data-i18n="gallery.card2bTitle">Pedicura Spa Completa</h3>
-                                <span class="portfolio-overlay-category" data-i18n="gallery.card2Category">Manicura & Pedicura</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-card-back">
-                            <span class="card-back-badge" data-i18n="gallery.card2Category">Manicura & Pedicura</span>
-                            <h3 class="card-back-title" data-i18n="gallery.card2bTitle">Pedicura Spa Completa</h3>
-                            <p class="card-back-desc" data-i18n="gallery.card2bDesc">Ritual de cuidado podal integral con baño aromático, exfoliación, tratamiento de cutículas y masaje.</p>
-                            <span class="card-back-hint" data-i18n="gallery.tapToFlip">Toca para voltear ↺</span>
-                        </div>
-                    </div>
-                </div>
-
 
             </div>
         </div>
