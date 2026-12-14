@@ -216,4 +216,33 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         });
     }
+
+    // 9. Seguimiento de eventos clave en Meta Pixel (si está cargado)
+    document.addEventListener('click', (e) => {
+        if (typeof window.fbq !== 'function') return;
+        const link = e.target.closest('a');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        if (href.includes('widget.treatwell.es')) {
+            window.fbq('track', 'Schedule', { content_name: 'Reserva Treatwell' });
+        } else if (href.includes('wa.me/')) {
+            window.fbq('track', 'Contact', { content_name: 'WhatsApp' });
+        } else if (link.classList.contains('btn-revolut') || href.includes('revolut.me')) {
+            const rawAmount = document.getElementById('hiddenAmountToPay')?.value || '0';
+            const numericAmount = parseFloat(String(rawAmount).replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+            window.fbq('track', 'Purchase', {
+                value: numericAmount,
+                currency: 'EUR',
+                content_name: 'Tarjeta Regalo Revolut'
+            });
+        }
+    });
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', () => {
+            if (typeof window.fbq === 'function') {
+                window.fbq('track', 'Lead', { content_name: 'Formulario Contacto' });
+            }
+        });
+    }
 });
