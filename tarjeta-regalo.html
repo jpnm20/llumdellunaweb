@@ -93,7 +93,7 @@
             flex-shrink: 0;
         }
 
-        /* Selector Radio de Modalidad (Tratamiento vs Pack vs Importe) */
+        /* Selector Radio de Modalidad (Tratamiento vs Importe) */
         .gift-type-radios {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -101,16 +101,9 @@
             margin-bottom: var(--spacing-md);
         }
 
-        .gift-type-option:last-child {
-            grid-column: 1 / -1;
-        }
-
         @media (max-width: 560px) {
             .gift-type-radios {
                 grid-template-columns: 1fr;
-            }
-            .gift-type-option:last-child {
-                grid-column: auto;
             }
         }
 
@@ -182,9 +175,6 @@
             white-space: nowrap;
         }
 
-        [data-theme="dark"] .gift-type-validity {
-            color: var(--color-accent);
-        }
 
         .gift-type-desc {
             font-size: 0.78rem;
@@ -263,15 +253,7 @@
             border-color: #c24038;
         }
 
-        [data-theme="dark"] .btn-remove-treatment {
-            color: #f28b82;
-            border-color: rgba(242, 139, 130, 0.4);
-        }
 
-        [data-theme="dark"] .btn-remove-treatment:hover {
-            background-color: #c24038;
-            color: #FFFFFF;
-        }
 
         .btn-add-treatment {
             align-self: flex-start;
@@ -297,9 +279,6 @@
             border-style: solid;
         }
 
-        [data-theme="dark"] .btn-add-treatment {
-            color: var(--color-accent);
-        }
 
         /* Selector de Packs Regalo */
         .pack-cards-grid {
@@ -385,9 +364,6 @@
             color: var(--color-primary-hover);
         }
 
-        [data-theme="dark"] .pack-price-badge.is-custom {
-            color: var(--color-accent);
-        }
 
         .pack-option-desc {
             font-size: 0.77rem;
@@ -522,9 +498,6 @@
             color: #FFFFFF;
         }
 
-        [data-theme="dark"] .btn-call-pack {
-            color: var(--color-accent);
-        }
 
         /* Campos Compensados y Alineados en el Formulario */
         .form-group {
@@ -570,9 +543,6 @@
             font-weight: 600;
         }
 
-        [data-theme="dark"] .field-error-msg {
-            color: #f28b82;
-        }
 
         .form-input:user-invalid,
         .form-select:user-invalid,
@@ -1094,10 +1064,6 @@
                 gap: 0.75rem;
             }
 
-            .gift-type-option:last-child {
-                grid-column: auto;
-            }
-
             .gift-type-label {
                 padding: 0.85rem 0.95rem;
             }
@@ -1175,6 +1141,31 @@
                 text-align: center;
             }
         }
+        .cross-link-callout {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px 14px;
+            margin-top: var(--spacing-md);
+            padding: 0.7rem 1.2rem;
+            border-radius: var(--border-radius-full);
+            background-color: var(--color-bg-secondary);
+            border: 1px solid rgba(139, 153, 134, 0.35);
+            font-size: 0.84rem;
+            color: var(--color-text-muted);
+        }
+
+        .cross-link-callout a {
+            color: var(--color-primary);
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .cross-link-callout a:hover {
+            text-decoration: underline;
+        }
     </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -1204,12 +1195,11 @@
         <div class="container">
             <span class="hero-subtitle" data-i18n="giftcard.pageTag">Regala Calma, Belleza & Privacidad</span>
             <h1 class="hero-title" style="font-size: clamp(1.9rem, 6.5vw, 2.7rem);" data-i18n="giftcard.pageTitle">Tarjeta Regalo Personalizada</h1>
-            <p style="max-width: 680px; margin: var(--spacing-sm) auto 0;" data-i18n="giftcard.pageDesc">Sorprende a quien más quieres con una experiencia exclusiva en cabinas privadas en L'Eliana. Elige un tratamiento de nuestra carta o un bono por importe, personaliza tu dedicatoria y descarga tu tarjeta en tamaño A6 lista para imprimir o enviar.</p>
         </div>
     </section>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <section class="section-padding" style="padding-top: var(--spacing-xl);">
+    <section class="section-padding" style="padding-top: var(--spacing-md);">
         <div class="container">
 
             <!-- Banner especial cuando el cliente abre el enlace recibido en su correo (?ver=1) -->
@@ -1260,20 +1250,8 @@
                                     <label for="modeTreatment" class="gift-type-label">
                                         <span class="gift-type-title">
                                             <span data-i18n="giftcard.modeTreatmentTitle">🌸 Tratamiento</span>
-                                            <span class="gift-type-validity" data-i18n="giftcard.validity3m">Validez 3 meses</span>
                                         </span>
-                                        <span class="gift-type-desc" data-i18n="giftcard.modeTreatmentDesc">Elige uno o varios rituales concretos. En la tarjeta solo aparecerá el nombre (sin mostrar el precio).</span>
-                                    </label>
-                                </div>
-
-                                <div class="gift-type-option">
-                                    <input type="radio" id="modePack" name="giftMode" value="pack">
-                                    <label for="modePack" class="gift-type-label">
-                                        <span class="gift-type-title">
-                                            <span data-i18n="giftcard.modePackTitle">🎁 Packs Regalo</span>
-                                            <span class="gift-type-validity" data-i18n="giftcard.validity3m">Validez 3 meses</span>
-                                        </span>
-                                        <span class="gift-type-desc" data-i18n="giftcard.modePackDesc">Experiencias completas con cesta de productos incluida o diseño a medida.</span>
+                                        <span class="gift-type-desc" data-i18n="giftcard.modeTreatmentDesc">Uno o varios rituales concretos (sin mostrar el precio).</span>
                                     </label>
                                 </div>
 
@@ -1282,9 +1260,8 @@
                                     <label for="modeAmount" class="gift-type-label">
                                         <span class="gift-type-title">
                                             <span data-i18n="giftcard.modeAmountTitle">💶 Bono por Importe (€)</span>
-                                            <span class="gift-type-validity" data-i18n="giftcard.validity6m">Validez 6 meses</span>
                                         </span>
-                                        <span class="gift-type-desc" data-i18n="giftcard.modeAmountDesc">Regala saldo libre para que la persona elija el tratamiento que más le apetezca en el centro.</span>
+                                        <span class="gift-type-desc" data-i18n="giftcard.modeAmountDesc">Saldo libre para elegir cualquier tratamiento en el centro.</span>
                                     </label>
                                 </div>
                             </div>
@@ -1348,95 +1325,6 @@
                                     <span data-i18n="giftcard.addMoreTreatmentBtn">Añadir más tratamientos</span>
                                 </button>
                                 <span id="treatmentHelp" class="field-hint" data-i18n="giftcard.treatmentHint">El precio solo lo ves tú para el pago; en la tarjeta regalo solo figurará el nombre de la experiencia.</span>
-                            </div>
-
-                            <!-- Selector de Packs Regalo (4 Packs) -->
-                            <div class="form-group" id="packSelectorGroup" style="display: none;">
-                                <label class="form-label" data-i18n="giftcard.selectPackLabel">Elige el Pack Regalo *</label>
-                                <div class="pack-cards-grid">
-                                    <div class="pack-option-card">
-                                        <input type="radio" id="packFacialCapilar" name="giftPack" value="facial_capilar" checked>
-                                        <label for="packFacialCapilar" class="pack-option-label">
-                                            <div class="pack-option-header">
-                                                <span class="pack-option-title" data-i18n="giftcard.pack1Title">✨ Pack Ritual Facial + Capilar</span>
-                                                <span class="pack-price-badge">140€</span>
-                                            </div>
-                                            <span class="pack-option-desc" data-i18n="giftcard.pack1Desc">Incluye ritual facial + ritual capilar + cesta de productos relacionados con ambos servicios.</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="pack-option-card">
-                                        <input type="radio" id="packRelajacion" name="giftPack" value="relajacion">
-                                        <label for="packRelajacion" class="pack-option-label">
-                                            <div class="pack-option-header">
-                                                <span class="pack-option-title" data-i18n="giftcard.pack2Title">🌿 Pack Relajación</span>
-                                                <span class="pack-price-badge">80€</span>
-                                            </div>
-                                            <span class="pack-option-desc" data-i18n="giftcard.pack2Desc">Incluye masaje de cuerpo completo + masaje facial + cesta de productos.</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="pack-option-card">
-                                        <input type="radio" id="packUnas" name="giftPack" value="unas">
-                                        <label for="packUnas" class="pack-option-label">
-                                            <div class="pack-option-header">
-                                                <span class="pack-option-title" data-i18n="giftcard.pack3Title">💅 Pack Uñas &amp; Cuidado</span>
-                                                <span class="pack-price-badge" id="packUnasBadge">52€ / 65€</span>
-                                            </div>
-                                            <span class="pack-option-desc" data-i18n="giftcard.pack3Desc">Incluye manicura + pedicura + cesta de cuidado (crema hidratante y cuidado, sin productos de esmaltado).</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="pack-option-card">
-                                        <input type="radio" id="packPersonalizado" name="giftPack" value="personalizado">
-                                        <label for="packPersonalizado" class="pack-option-label">
-                                            <div class="pack-option-header">
-                                                <span class="pack-option-title" data-i18n="giftcard.pack4Title">🎨 Pack Personalizado</span>
-                                                <span class="pack-price-badge is-custom" data-i18n="giftcard.pack4Badge">A medida</span>
-                                            </div>
-                                            <span class="pack-option-desc" data-i18n="giftcard.pack4Desc">Lo diseñamos contigo por mensaje o llamada según tu presupuesto y preferencias.</span>
-                                        </label>
-                                    </div>
-                                </div>
-
-                                <!-- Sub-opción para Pack Uñas: Sin o Con Semipermanente -->
-                                <div class="pack-suboption-box" id="packUnasSuboptionBox" style="display: none;">
-                                    <span class="form-label" style="margin-bottom: 0; font-size: 0.85rem;" data-i18n="giftcard.packUnasOptionLabel">Elige el acabado de manicura y pedicura:</span>
-                                    <div class="pack-suboption-radios">
-                                        <div class="pack-sub-radio">
-                                            <input type="radio" id="packUnasSinSemi" name="packUnasType" value="sin" checked>
-                                            <label for="packUnasSinSemi" class="pack-sub-label">
-                                                <span data-i18n="giftcard.packUnasSin">Sin semipermanente</span>
-                                                <strong>52€</strong>
-                                            </label>
-                                        </div>
-                                        <div class="pack-sub-radio">
-                                            <input type="radio" id="packUnasConSemi" name="packUnasType" value="con">
-                                            <label for="packUnasConSemi" class="pack-sub-label">
-                                                <span data-i18n="giftcard.packUnasCon">Con semipermanente</span>
-                                                <strong>65€</strong>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Caja de Consulta Directa para Pack Personalizado (Pack 4) -->
-                                <div class="custom-pack-cta-box" id="customPackCtaBox" style="display: none;">
-                                    <strong style="font-size: 0.95rem; color: var(--color-text-dark);" data-i18n="giftcard.packCustomCtaTitle">💬 Diseñamos tu Pack Personalizado a medida</strong>
-                                    <p style="font-size: 0.84rem; color: var(--color-text-muted); margin: 0; line-height: 1.45;" data-i18n="giftcard.packCustomCtaDesc">Este pack no se compra directamente al momento: cuéntanos qué tratamientos o productos quieres combinar y lo preparamos a tu medida por WhatsApp o llamada.</p>
-                                    <div class="custom-pack-cta-actions">
-                                        <a href="https://wa.me/34604870785?text=Hola%2C%20me%20gustar%C3%ADa%20crear%20un%20Pack%20Regalo%20Personalizado%20en%20Llum%20de%20Lluna." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-pack">
-                                            <span>💬</span>
-                                            <span data-i18n="giftcard.packCustomWhatsappBtn">Consultar por WhatsApp</span>
-                                        </a>
-                                        <a href="tel:604870785" class="btn-call-pack">
-                                            <span>📞</span>
-                                            <span data-i18n="giftcard.packCustomCallBtn">Llamar al 604 87 07 85</span>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <span id="packHelp" class="field-hint" data-i18n="giftcard.treatmentHint">El precio solo lo ves tú para el pago; en la tarjeta regalo solo figurará el nombre de la experiencia.</span>
                             </div>
 
                             <!-- Selector de Importe en € -->
@@ -1535,16 +1423,12 @@
                                 <span data-i18n="giftcard.summaryGift">Experiencia / Bono:</span>
                                 <strong id="summaryGiftText" style="color: var(--color-text-dark); text-align: right;">Ritual Facial Renovador (60 min)</strong>
                             </div>
-                            <div class="summary-line">
-                                <span data-i18n="giftcard.summaryValidity">Caducidad automática:</span>
-                                <strong id="summaryValidityText" style="color: var(--color-text-dark);">3 meses</strong>
-                            </div>
                             <div class="summary-line total">
                                 <span data-i18n="giftcard.summaryTotal">Total a abonar:</span>
                                 <span class="summary-price-badge" id="summaryPriceText">65€</span>
                             </div>
-                            <div class="field-hint" style="margin-top: 4px; font-weight: 600; color: var(--color-text-dark);" data-i18n="giftcard.nonRefundableNotice">
-                                📌 Condición: Las tarjetas regalo no admiten devoluciones ni son canjeables por efectivo.
+                            <div class="field-hint" style="margin-top: 4px; font-weight: 500; color: var(--color-text-muted);" data-i18n="giftcard.nonRefundableNotice">
+                                📌 Condiciones: Validez de 3 meses en tratamientos y 6 meses en bonos por importe. No admiten devoluciones ni son canjeables por efectivo.
                             </div>
                         </div>
 
@@ -1743,17 +1627,10 @@
 
             // Elementos del DOM
             const modeTreatment = document.getElementById('modeTreatment');
-            const modePack = document.getElementById('modePack');
             const modeAmount = document.getElementById('modeAmount');
             const treatmentSelectorGroup = document.getElementById('treatmentSelectorGroup');
             const treatmentsList = document.getElementById('treatmentsList');
             const addTreatmentBtn = document.getElementById('addTreatmentBtn');
-            const packSelectorGroup = document.getElementById('packSelectorGroup');
-            const packRadios = document.querySelectorAll('input[name="giftPack"]');
-            const packUnasSuboptionBox = document.getElementById('packUnasSuboptionBox');
-            const packUnasTypeRadios = document.querySelectorAll('input[name="packUnasType"]');
-            const packUnasBadge = document.getElementById('packUnasBadge');
-            const customPackCtaBox = document.getElementById('customPackCtaBox');
             const amountSelectorGroup = document.getElementById('amountSelectorGroup');
             const treatmentSelect = document.getElementById('treatmentSelect');
             const customAmountInput = document.getElementById('customAmountInput');
@@ -1928,13 +1805,11 @@
                 }
 
                 const isTreatment = modeTreatment.checked;
-                const isPack = modePack && modePack.checked;
                 const isAmount = modeAmount.checked;
 
                 let giftDisplayOnCard = '';
                 let priceToPay = 0;
                 let monthsValidity = isAmount ? 6 : 3;
-                let isCustomConsultationPack = false;
                 let hiddenTypeLabel = 'Tratamiento específico (Validez 3 meses)';
 
                 const treatmentSelects = treatmentsList
@@ -1943,7 +1818,6 @@
 
                 if (isTreatment) {
                     treatmentSelectorGroup.style.display = 'flex';
-                    if (packSelectorGroup) packSelectorGroup.style.display = 'none';
                     amountSelectorGroup.style.display = 'none';
                     treatmentSelects.forEach(sel => { if (sel) sel.disabled = false; });
                     customAmountInput.disabled = true;
@@ -1966,51 +1840,8 @@
                     hiddenTypeLabel = selectedNames.length > 1
                         ? `Varios tratamientos (${selectedNames.length}) (Validez 3 meses)`
                         : 'Tratamiento específico (Validez 3 meses)';
-                } else if (isPack) {
-                    treatmentSelectorGroup.style.display = 'none';
-                    if (packSelectorGroup) packSelectorGroup.style.display = 'flex';
-                    amountSelectorGroup.style.display = 'none';
-                    treatmentSelects.forEach(sel => { if (sel) sel.disabled = true; });
-                    customAmountInput.disabled = true;
-
-                    const selectedPackRadio = document.querySelector('input[name="giftPack"]:checked');
-                    const packId = selectedPackRadio ? selectedPackRadio.value : 'facial_capilar';
-
-                    if (packUnasSuboptionBox) {
-                        packUnasSuboptionBox.style.display = (packId === 'unas') ? 'flex' : 'none';
-                    }
-                    if (customPackCtaBox) {
-                        customPackCtaBox.style.display = (packId === 'personalizado') ? 'flex' : 'none';
-                    }
-
-                    if (packId === 'facial_capilar') {
-                        giftDisplayOnCard = 'Pack Ritual Facial + Ritual Capilar + Cesta de Productos';
-                        priceToPay = 140;
-                        hiddenTypeLabel = 'Pack Regalo (Validez 3 meses)';
-                        if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
-                    } else if (packId === 'relajacion') {
-                        giftDisplayOnCard = 'Pack Relajación: Masaje Corporal + Facial + Cesta de Productos';
-                        priceToPay = 80;
-                        hiddenTypeLabel = 'Pack Regalo (Validez 3 meses)';
-                        if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
-                    } else if (packId === 'unas') {
-                        const unasTypeRadio = document.querySelector('input[name="packUnasType"]:checked');
-                        const isConSemi = unasTypeRadio && unasTypeRadio.value === 'con';
-                        priceToPay = isConSemi ? 65 : 52;
-                        giftDisplayOnCard = isConSemi
-                            ? 'Pack Uñas: Manicura + Pedicura (Con Semipermanente) + Cesta de Cuidado'
-                            : 'Pack Uñas: Manicura + Pedicura (Sin Semipermanente) + Cesta de Cuidado';
-                        if (packUnasBadge) packUnasBadge.textContent = `${priceToPay}€`;
-                        hiddenTypeLabel = 'Pack Regalo (Validez 3 meses)';
-                    } else {
-                        isCustomConsultationPack = true;
-                        giftDisplayOnCard = 'Pack Regalo Personalizado (A medida)';
-                        priceToPay = 0;
-                        if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
-                    }
                 } else {
                     treatmentSelectorGroup.style.display = 'none';
-                    if (packSelectorGroup) packSelectorGroup.style.display = 'none';
                     amountSelectorGroup.style.display = 'flex';
                     treatmentSelects.forEach(sel => { if (sel) sel.disabled = true; });
                     customAmountInput.disabled = false;
@@ -2020,7 +1851,7 @@
                     hiddenTypeLabel = 'Bono por Importe en € (Validez 6 meses)';
                 }
 
-                setInstantPurchaseVisibility(!isCustomConsultationPack);
+                setInstantPurchaseVisibility(true);
 
                 const expiryStr = calculateExpiryDateString(monthsValidity);
                 const toVal = recipientName.value.trim() || 'Lucía Martínez';
@@ -2037,9 +1868,11 @@
 
                 // Actualizar Resumen de Compra
                 summaryGiftText.textContent = giftDisplayOnCard;
-                summaryValidityText.textContent = isAmount
-                    ? `6 meses (hasta el ${expiryStr})`
-                    : `3 meses (hasta el ${expiryStr})`;
+                if (summaryValidityText) {
+                    summaryValidityText.textContent = isAmount
+                        ? `6 meses (hasta el ${expiryStr})`
+                        : `3 meses (hasta el ${expiryStr})`;
+                }
                 summaryPriceText.textContent = `${priceToPay}€`;
 
                 // Actualizar Campos Ocultos para el Correo FormSubmit / Google Apps Script
@@ -2076,7 +1909,7 @@
             };
 
             // Listeners de cambios en el formulario
-            [modeTreatment, modePack, modeAmount, ...packRadios, ...packUnasTypeRadios, treatmentSelect, customAmountInput, recipientName, senderDisplayName, recipientPhone, requestCenterSendMsg, dedicationText, buyerFullName, buyerEmail].forEach(el => {
+            [modeTreatment, modeAmount, treatmentSelect, customAmountInput, recipientName, senderDisplayName, recipientPhone, requestCenterSendMsg, dedicationText, buyerFullName, buyerEmail].forEach(el => {
                 if (el) {
                     el.addEventListener('input', () => {
                         giftCardForm.dataset.userEdited = 'true';

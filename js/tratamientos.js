@@ -1,5 +1,20 @@
 /* js/tratamientos.js */
 document.addEventListener('DOMContentLoaded', () => {
+    // 0. Añadir botón directo "Reservar" (Widget Treatwell sin comisión) a cada tratamiento disponible
+    const TREATWELL_WIDGET_URL = 'https://widget.treatwell.es/establecimiento/llum-de-lluna/';
+    document.querySelectorAll('.treatment-item .treatment-price-duration').forEach(priceBox => {
+        if (priceBox.querySelector('[data-i18n="treatments.comingSoon"]')) return;
+        if (priceBox.querySelector('.btn-book-treatment')) return;
+        const bookBtn = document.createElement('a');
+        bookBtn.href = TREATWELL_WIDGET_URL;
+        bookBtn.target = '_blank';
+        bookBtn.rel = 'noopener noreferrer';
+        bookBtn.className = 'btn-book-treatment';
+        bookBtn.setAttribute('data-i18n', 'treatments.bookBtn');
+        bookBtn.textContent = 'Reservar';
+        priceBox.appendChild(bookBtn);
+    });
+
     // 1. Lógica del Acordeón para Tratamientos (Categorías Principales)
     const accordions = document.querySelectorAll('.treatment-group-header');
 
@@ -64,16 +79,35 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // 3. Detección de Categoría mediante URL Query Parameter o Hash (#facial, #hairspa, #corporal, etc.)
+        // 3. Detección de Categoría y Subcategoría mediante URL Query Parameter o Hash (#facial, #hairspa, #unas, #ipl, etc.)
         const urlParams = new URLSearchParams(window.location.search);
         const categoryParam = urlParams.get('category') || window.location.hash.replace('#', '');
+        const subParam = urlParams.get('sub');
 
         if (categoryParam && document.querySelector(`.filter-btn[data-filter="${categoryParam}"]`)) {
             applyFilter(categoryParam);
+            const targetGroup = document.getElementById(categoryParam) || document.querySelector(`.treatment-group[data-category="${categoryParam}"]`);
+            let targetSubgroup = null;
+
+            if (targetGroup) {
+                if (subParam) {
+                    const subSpan = targetGroup.querySelector(`[data-i18n="treatments.${subParam}"]`);
+                    if (subSpan) {
+                        targetSubgroup = subSpan.closest('.treatment-subgroup');
+                    }
+                }
+                if (!targetSubgroup) {
+                    targetSubgroup = targetGroup.querySelector('.treatment-subgroup');
+                }
+                if (targetSubgroup) {
+                    targetSubgroup.classList.add('open');
+                }
+            }
+
             setTimeout(() => {
-                const targetElement = document.getElementById(categoryParam) || document.querySelector(`.treatment-group[data-category="${categoryParam}"]`);
-                if (targetElement) {
-                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const scrollTarget = targetSubgroup || targetGroup;
+                if (scrollTarget) {
+                    scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }, 150);
         } else {

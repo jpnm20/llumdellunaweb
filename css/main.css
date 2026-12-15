@@ -55,12 +55,6 @@
     transition: var(--transition-smooth);
 }
 
-[data-theme="dark"] .hero-banner-text-img,
-[data-theme="dark"] .logo-img,
-[data-theme="dark"] .hero-big-logo {
-    filter: drop-shadow(0px 3px 10px rgba(219, 200, 173, 0.4)) brightness(1.05);
-}
-
 .hero-circle-display {
     position: relative;
     width: 480px;
@@ -133,9 +127,17 @@
 }
 
 .hero-actions {
-    display: flex;
-    gap: var(--spacing-md);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
     margin-top: var(--spacing-md);
+    max-width: 520px;
+}
+
+.hero-actions .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
 }
 
 /* Decoraciones de fondo limpias */
@@ -155,7 +157,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
 }
 
 .filter-btn {
@@ -173,7 +175,21 @@
 }
 
 /* GRID DE SERVICIOS / PORTFOLIO */
-.services-grid, .portfolio-grid {
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.portfolio-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: var(--spacing-lg);
@@ -632,6 +648,12 @@
     align-items: start;
 }
 
+.contact-section-grid.is-single {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
 .contact-card-map {
     background-color: var(--color-bg-secondary);
     border-radius: var(--border-radius-lg);
@@ -716,10 +738,14 @@
 }
 
 @media (max-width: 768px) {
+    .about-philosophy-section {
+        display: none;
+    }
+
     .hero {
         height: auto;
         min-height: auto;
-        padding: calc(var(--header-height) + 1.5rem) 0 3rem;
+        padding: calc(var(--header-height) + 1.25rem) 0 2.25rem;
         text-align: center;
     }
     
@@ -748,13 +774,23 @@
     }
     
     .hero-actions {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr;
         width: 100%;
+        max-width: none;
         gap: var(--spacing-sm);
     }
     
     .hero-actions button, .hero-actions .btn {
         width: 100%;
+    }
+
+    .hero-actions .hero-btn-packs {
+        order: 3;
+    }
+
+    .hero-actions .hero-btn-giftcard {
+        order: 4;
     }
 
     .about-img {
@@ -793,56 +829,8 @@
 }
 
 /* -------------------------------------------------------------
-   NUEVAS FEATURES PROFESIONALES: DARK MODE, WHATSAPP Y SCROLL TOP
+   NUEVAS FEATURES PROFESIONALES: WHATSAPP Y SCROLL TOP
 ---------------------------------------------------------------- */
-
-/* Botón Dark Mode Toggle */
-.theme-toggle-btn {
-    background-color: var(--color-bg-secondary);
-    border: 1px solid var(--color-primary);
-    color: var(--color-primary);
-    padding: 6px 14px;
-    border-radius: var(--border-radius-full);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: var(--transition-smooth);
-    flex-shrink: 0;
-    font-family: var(--font-subtitle);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    box-shadow: var(--shadow-sm);
-}
-
-.theme-toggle-btn:hover {
-    background-color: var(--color-primary-light);
-    color: var(--color-primary-hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
-.theme-toggle-label {
-    display: inline-block;
-}
-
-.star-icon {
-    display: block;
-}
-
-.moon-icon {
-    display: none;
-}
-
-[data-theme="dark"] .star-icon {
-    display: none !important;
-}
-
-[data-theme="dark"] .moon-icon {
-    display: block !important;
-}
 
 /* Botón Flotante de WhatsApp */
 .whatsapp-float {
@@ -925,7 +913,7 @@
 
 /* Banner Destacado Tarjeta Regalo en Inicio */
 .home-giftcard-banner {
-    margin-top: var(--spacing-xl);
+    margin-top: 2rem;
     background: linear-gradient(135deg, rgba(201, 179, 185, 0.22) 0%, rgba(227, 220, 209, 0.45) 100%);
     border: 1.5px solid var(--color-border-card);
     border-radius: var(--border-radius-lg);

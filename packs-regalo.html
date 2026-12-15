@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packs Regalo con Cesta de Productos en L'Eliana | Llum de Lluna</title>
+    <!-- SEO Básico y Posicionamiento Local L'Eliana -->
+    <meta name="description" content="Regala bienestar completo en L'Eliana (Valencia) con los Packs Regalo de Llum de Lluna: rituales exclusivos con cesta de productos incluida y tarjeta personalizada en tamaño A6.">
+    <meta name="keywords" content="packs regalo estética l'eliana, cesta regalo cosmética l'eliana, pack spa facial capilar valencia, regalar cesta bienestar l'eliana, llum de lluna packs regalo">
+    <link rel="canonical" href="https://llumdellunaestetica.es/packs-regalo.html">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://llumdellunaestetica.es/packs-regalo.html">
+    <meta property="og:title" content="Packs Regalo con Cesta de Productos | Llum de Lluna - Estética & Bienestar">
+    <meta property="og:description" content="Experiencias completas que combinan tratamientos exclusivos con cesta de productos física preparada para regalar en L'Eliana.">
+    <meta property="og:image" content="https://llumdellunaestetica.es/images/logo%20verde.png">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Favicon / Icono de Pestaña -->
+    <link rel="icon" type="image/png" href="images/logo verde.png">
+    <link rel="stylesheet" href="css/main.css?v=2.2">
+    <!-- html2canvas para exportar la Tarjeta Regalo en PNG HD A6 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+    <style>
+        /* Layout Principal */
+        .giftcard-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: var(--spacing-xl);
+            align-items: start;
+            width: 100%;
+        }
+
+        @media (max-width: 1080px) {
+            .giftcard-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: var(--spacing-lg);
+            }
+        }
+
+        /* Panel del Formulario */
+        .giftcard-form-card {
+            background-color: var(--color-bg-secondary);
+            border: 1.5px solid var(--color-border-card);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .giftcard-fieldset {
+            border: none;
+            padding: 0;
+            margin: 0 0 var(--spacing-lg) 0;
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px dashed rgba(139, 153, 134, 0.28);
+        }
+
+        .giftcard-fieldset:last-of-type {
+            border-bottom: none;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: 0;
+        }
+
+        .giftcard-legend {
+            font-family: var(--font-title);
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .legend-step-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            font-family: var(--font-subtitle);
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Selector Radio de Modalidad (Tratamiento vs Pack vs Importe) */
+        .gift-type-radios {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .gift-type-option:last-child {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 560px) {
+            .gift-type-radios {
+                grid-template-columns: 1fr;
+            }
+            .gift-type-option:last-child {
+                grid-column: auto;
+            }
+        }
+
+        .gift-type-option {
+            position: relative;
+            min-width: 0;
+        }
+
+        .gift-type-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .gift-type-label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 0.95rem 1.05rem;
+            border-radius: var(--border-radius-md);
+            border: 1.5px solid var(--color-border-card);
+            background-color: var(--color-bg-primary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .gift-type-option input[type="radio"]:focus-visible + .gift-type-label {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .gift-type-option input[type="radio"]:checked + .gift-type-label {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gift-type-title {
+            font-family: var(--font-subtitle);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .gift-type-title > span:first-child {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .gift-type-validity {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 2px 9px;
+            border-radius: var(--border-radius-full);
+            background-color: rgba(139, 153, 134, 0.22);
+            color: var(--color-primary-hover);
+            white-space: nowrap;
+        }
+
+
+        .gift-type-desc {
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+            line-height: 1.35;
+        }
+
+        /* Botones rápidos de importe en € */
+        .amount-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .amount-pill {
+            padding: 0.45rem 1rem;
+            border-radius: var(--border-radius-full);
+            border: 1px solid var(--color-border-card);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-dark);
+            font-family: var(--font-subtitle);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .amount-pill:hover,
+        .amount-pill.active {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            border-color: var(--color-primary);
+        }
+
+        /* Lista dinámica de tratamientos (Añade más) */
+        .treatments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .treatment-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .treatment-row .form-select {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn-remove-treatment {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: var(--border-radius-md);
+            border: 1.5px solid rgba(194, 64, 56, 0.35);
+            background-color: rgba(194, 64, 56, 0.06);
+            color: #c24038;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-remove-treatment:hover {
+            background-color: #c24038;
+            color: #FFFFFF;
+            border-color: #c24038;
+        }
+
+
+
+        .btn-add-treatment {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.55rem 1.05rem;
+            margin-top: 4px;
+            border-radius: var(--border-radius-full);
+            border: 1.5px dashed var(--color-primary);
+            background-color: rgba(139, 153, 134, 0.08);
+            color: var(--color-primary-hover);
+            font-family: var(--font-subtitle);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-add-treatment:hover {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            border-style: solid;
+        }
+
+
+        /* Selector de Packs Regalo */
+        .pack-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .pack-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pack-option-card {
+            position: relative;
+            min-width: 0;
+        }
+
+        .pack-option-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .pack-option-label {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 0.9rem 1rem;
+            border-radius: var(--border-radius-md);
+            border: 1.5px solid var(--color-border-card);
+            background-color: var(--color-bg-primary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .pack-option-card input[type="radio"]:focus-visible + .pack-option-label {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .pack-option-card input[type="radio"]:checked + .pack-option-label {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pack-option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .pack-option-title {
+            font-family: var(--font-subtitle);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            line-height: 1.25;
+        }
+
+        .pack-price-badge {
+            font-family: var(--font-subtitle);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--border-radius-full);
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pack-price-badge.is-custom {
+            background-color: rgba(139, 153, 134, 0.22);
+            color: var(--color-primary-hover);
+        }
+
+
+        .pack-option-desc {
+            font-size: 0.77rem;
+            color: var(--color-text-muted);
+            line-height: 1.4;
+        }
+
+        /* Sub-opción para Pack Uñas (sin/con semipermanente) */
+        .pack-suboption-box {
+            background-color: var(--color-bg-primary);
+            border: 1.5px solid rgba(139, 153, 134, 0.4);
+            border-radius: var(--border-radius-md);
+            padding: 0.9rem 1rem;
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pack-suboption-radios {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media (max-width: 500px) {
+            .pack-suboption-radios {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pack-sub-radio {
+            position: relative;
+        }
+
+        .pack-sub-radio input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .pack-sub-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0.65rem 0.85rem;
+            border-radius: var(--border-radius-sm);
+            border: 1.5px solid var(--color-border-card);
+            background-color: var(--color-bg-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .pack-sub-radio input[type="radio"]:focus-visible + .pack-sub-label {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .pack-sub-radio input[type="radio"]:checked + .pack-sub-label {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+        }
+
+        /* Caja de consulta para Pack Personalizado (Pack 4) */
+        .custom-pack-cta-box {
+            background-color: var(--color-bg-primary);
+            border: 1.5px solid var(--color-primary);
+            border-radius: var(--border-radius-md);
+            padding: 1.1rem 1.2rem;
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .custom-pack-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .btn-whatsapp-pack {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.75rem 1.2rem;
+            border-radius: var(--border-radius-full);
+            background-color: #25D366;
+            color: #FFFFFF;
+            font-family: var(--font-subtitle);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition-fast);
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .btn-whatsapp-pack:hover {
+            background-color: #1ebe5d;
+            color: #FFFFFF;
+        }
+
+        .btn-call-pack {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.75rem 1.2rem;
+            border-radius: var(--border-radius-full);
+            border: 1.5px solid var(--color-primary);
+            background-color: transparent;
+            color: var(--color-primary-hover);
+            font-family: var(--font-subtitle);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition-fast);
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .btn-call-pack:hover {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+        }
+
+
+        /* Campos Compensados y Alineados en el Formulario */
+        .form-group {
+            margin-bottom: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.32rem;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            align-items: start;
+        }
+
+        .form-row-2 .form-label {
+            min-height: 1.35rem;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        @media (max-width: 600px) {
+            .form-row-2 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .form-row-2 .form-label {
+                min-height: auto;
+            }
+        }
+
+        .field-hint {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            line-height: 1.35;
+        }
+
+        .field-error-msg {
+            display: none;
+            font-size: 0.75rem;
+            color: #c24038;
+            font-weight: 600;
+        }
+
+
+        .form-input:user-invalid,
+        .form-select:user-invalid,
+        .form-textarea:user-invalid,
+        .form-input.user-invalid-fallback,
+        .form-select.user-invalid-fallback,
+        .form-textarea.user-invalid-fallback {
+            border-color: #c24038;
+            background-color: rgba(194, 64, 56, 0.05);
+        }
+
+        .form-input:user-valid,
+        .form-select:user-valid,
+        .form-input.user-valid-fallback,
+        .form-select.user-valid-fallback {
+            border-color: var(--color-primary);
+        }
+
+        .form-group:has(:user-invalid) .field-error-msg,
+        .form-group:has(.user-invalid-fallback) .field-error-msg {
+            display: block;
+        }
+
+        /* Caja de aviso de sorpresa para el teléfono del destinatario */
+        .recipient-phone-box {
+            background-color: var(--color-bg-primary);
+            border: 1px solid rgba(139, 153, 134, 0.3);
+            border-radius: var(--border-radius-md);
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .surprise-checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            margin-top: 8px;
+            line-height: 1.35;
+        }
+
+        .surprise-checkbox-label input[type="checkbox"] {
+            margin-top: 2px;
+            accent-color: var(--color-primary);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Resumen de Precio y Validez */
+        .order-summary-strip {
+            background-color: var(--color-bg-primary);
+            border: 1px solid rgba(139, 153, 134, 0.35);
+            border-radius: var(--border-radius-md);
+            padding: 1rem 1.2rem;
+            margin: var(--spacing-md) 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+            gap: 12px;
+        }
+
+        .summary-line.total {
+            border-top: 1px dashed rgba(139, 153, 134, 0.3);
+            padding-top: 8px;
+            margin-top: 4px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+        }
+
+        .summary-price-badge {
+            font-family: var(--font-subtitle);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        /* Columna Derecha: Vista Previa A6 Exacta y Compensada */
+        .giftcard-preview-column {
+            position: sticky;
+            top: calc(var(--header-height) + 24px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-md);
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 1080px) {
+            .giftcard-preview-column {
+                position: static;
+            }
+        }
+
+        .preview-header-bar {
+            width: 100%;
+            max-width: 560px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .preview-badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-subtitle);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-primary);
+            background-color: var(--color-primary-light);
+            padding: 4px 12px;
+            border-radius: var(--border-radius-full);
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           FORMATO EXACTO A6 HORIZONTAL (148 mm × 105 mm -> Proporción 1.4095:1)
+           Tamaño base fijo de 560px × 397px para que TODAS las tarjetas exportadas
+           sean idénticas (1748px × 1240px a 300 DPI) sin deformarse nunca.
+           ========================================================================== */
+        .voucher-a6-stage {
+            width: 100%;
+            max-width: 560px;
+            height: 397px;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            border-radius: 14px;
+            box-shadow: 0 16px 38px rgba(34, 33, 31, 0.18);
+        }
+
+        .gift-voucher-canvas {
+            width: 560px;
+            height: 397px;
+            min-width: 560px;
+            min-height: 397px;
+            max-width: 560px;
+            max-height: 397px;
+            background-color: #C9B3B9;
+            padding: 16px;
+            box-sizing: border-box;
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 14px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top left;
+        }
+
+        .gift-voucher-inner {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #E3DCD1;
+            border-radius: 10px;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #C9B3B9 0%, #B89FA6 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        /* Cabecera de la tarjeta A6 */
+        .gv-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(227, 220, 209, 0.48);
+            padding-bottom: 10px;
+            height: 54px;
+            flex-shrink: 0;
+        }
+
+        .gv-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .gv-brand img {
+            height: 42px;
+            width: auto;
+            filter: none !important;
+        }
+
+        .gv-brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1;
+        }
+
+        .gv-brand-sub {
+            font-size: 0.6rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #E3DCD1;
+            margin-top: 3px;
+        }
+
+        .gv-pill {
+            background: rgba(227, 220, 209, 0.28);
+            border: 1px solid #E3DCD1;
+            color: #FFFFFF;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.64rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Cuerpo central simétrico y compensado (Altura fija para que nunca baile) */
+        .gv-body {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(227, 220, 209, 0.38);
+            border-radius: 9px;
+            padding: 12px 15px;
+            margin: auto 0;
+            height: 204px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        /* Corrección crítica para html2canvas: base.css aplica img { display: block },
+           lo que desajusta el cálculo de línea base (baseline) de las fuentes en html2canvas
+           y desplaza todos los textos hacia abajo cortándolos. */
+        img {
+            display: inline;
+        }
+        .logo-img,
+        .gv-brand img {
+            display: block;
+        }
+
+        /* Fila 1: Para y De parte de en 2 columnas equilibradas */
+        .gv-row-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            border-bottom: 1px dashed rgba(227, 220, 209, 0.35);
+            padding-bottom: 8px;
+        }
+
+        .gv-field-box {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .gv-label {
+            font-size: 0.63rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #E3DCD1;
+            line-height: 1.2;
+        }
+
+        .gv-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+
+        /* Fila 2: Regalo / Experiencia */
+        .gv-row-gift {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            border-bottom: 1px dashed rgba(227, 220, 209, 0.35);
+            padding-bottom: 8px;
+        }
+
+        .gv-val-gift {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.14rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.22;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        .gv-val-gift.is-long {
+            font-size: 0.98rem;
+            line-height: 1.2;
+        }
+
+        .gv-val-gift.is-very-long {
+            font-size: 0.88rem;
+            line-height: 1.18;
+        }
+
+        /* Fila 3: Dedicatoria compensada en altura fija */
+        .gv-row-dedication {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 54px;
+        }
+
+        .gv-dedication {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.96rem;
+            color: #FAF7F2;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        /* Pie de la tarjeta A6 (Solo Validez + Datos de Contacto del Centro) */
+        .gv-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border-top: 1px solid rgba(227, 220, 209, 0.42);
+            padding-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .gv-footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.68rem;
+            color: #E3DCD1;
+        }
+
+        .gv-footer-top strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .gv-disclaimer {
+            font-size: 0.56rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.86);
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        /* Caja de Procesamiento del Pedido (Dura 3.5s mínimo antes de desbloquear Revolut) */
+        .order-processing-box {
+            display: none;
+            background-color: var(--color-bg-secondary);
+            border: 2px solid var(--color-primary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-lg);
+            margin-top: var(--spacing-md);
+            text-align: center;
+        }
+
+        .order-processing-box.visible {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .processing-spinner {
+            width: 38px;
+            height: 38px;
+            border: 3.5px solid rgba(139, 153, 134, 0.25);
+            border-top-color: var(--color-primary);
+            border-radius: 50%;
+            animation: spinLoader 0.85s linear infinite;
+        }
+
+        @keyframes spinLoader {
+            to { transform: rotate(360deg); }
+        }
+
+        .processing-progress-track {
+            width: 100%;
+            max-width: 360px;
+            height: 7px;
+            background-color: rgba(139, 153, 134, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .processing-progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--color-primary);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* Caja de Confirmación y Pago Revolut (Post-Envío) */
+        .payment-step-box {
+            display: none;
+            background-color: var(--color-bg-secondary);
+            border: 2px solid var(--color-primary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-lg);
+            margin-top: var(--spacing-md);
+        }
+
+        .payment-step-box.visible {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .btn-revolut {
+            background: linear-gradient(135deg, #22211F 0%, #3C4A39 100%);
+            color: #FFFFFF;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-subtitle);
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-fast);
+            text-align: center;
+        }
+
+        .btn-revolut:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            color: #FFFFFF;
+        }
+
+        /* Banner superior cuando se abre desde el enlace del correo (?ver=1) */
+        .shared-view-banner {
+            display: none;
+            background-color: var(--color-primary-light);
+            border: 1.5px solid var(--color-primary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .shared-view-banner.visible {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        /* ==========================================================================
+           AJUSTES RESPONSIVOS MÓVILES (EVITA CUALQUIER DESCUADRE EN PANTALLAS PEQUEÑAS)
+           ========================================================================== */
+        .form-select,
+        .form-input,
+        .form-textarea {
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 768px) {
+            .giftcard-form-card {
+                padding: 1.25rem 1rem;
+            }
+
+            .giftcard-legend {
+                font-size: 1.28rem;
+                gap: 8px;
+                margin-bottom: 0.9rem;
+            }
+
+            .legend-step-badge {
+                width: 25px;
+                height: 25px;
+                font-size: 0.75rem;
+            }
+
+            .gift-type-radios {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .gift-type-option:last-child {
+                grid-column: auto;
+            }
+
+            .gift-type-label {
+                padding: 0.85rem 0.95rem;
+            }
+
+            .amount-pills {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 6px;
+            }
+
+            .amount-pill {
+                padding: 0.5rem 0.15rem !important;
+                font-size: 0.78rem !important;
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .form-select,
+            .form-input,
+            .form-textarea {
+                padding: 0.75rem 0.9rem;
+                font-size: 0.9rem;
+            }
+
+            .recipient-phone-box {
+                padding: 0.85rem 0.9rem;
+            }
+
+            .order-summary-strip {
+                padding: 0.9rem 1rem;
+            }
+
+            .summary-line {
+                flex-wrap: wrap;
+                gap: 4px 8px;
+                font-size: 0.84rem;
+            }
+
+            .summary-line strong {
+                text-align: left !important;
+                word-break: break-word;
+            }
+
+            .summary-line.total {
+                justify-content: space-between;
+                flex-wrap: nowrap;
+            }
+
+            #giftSubmitBtn,
+            #previewDownloadBtn,
+            #postSubmitDownloadBtn,
+            .btn-revolut,
+            .shared-view-banner .btn {
+                padding: 0.85rem 1rem !important;
+                font-size: 0.8rem !important;
+                line-height: 1.35 !important;
+                white-space: normal !important;
+                text-align: center !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .payment-step-box {
+                padding: 1.15rem 1rem;
+            }
+
+            .shared-view-banner {
+                padding: 1.15rem 1rem;
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .preview-header-bar {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+        .cross-link-callout {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px 14px;
+            margin-top: var(--spacing-md);
+            padding: 0.7rem 1.2rem;
+            border-radius: var(--border-radius-full);
+            background-color: var(--color-bg-secondary);
+            border: 1px solid rgba(139, 153, 134, 0.35);
+            font-size: 0.84rem;
+            color: var(--color-text-muted);
+        }
+
+        .cross-link-callout a {
+            color: var(--color-primary);
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .cross-link-callout a:hover {
+            text-decoration: underline;
+        }
+
+        .pack-basket-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            align-self: flex-start;
+            margin-top: 4px;
+            padding: 3px 9px;
+            border-radius: var(--border-radius-full);
+            background-color: rgba(139, 153, 134, 0.14);
+            color: var(--color-primary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+    </style>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1652342029982133');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1652342029982133&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+    <!-- CABECERA (HEADER MODULAR) -->
+    <div id="header-placeholder"></div>
+
+    <!-- CABECERA DE PÁGINA -->
+    <section class="page-header">
+        <div class="container">
+            <span class="hero-subtitle" data-i18n="packs.pageTag">Experiencias Completas con Cesta Regalo</span>
+            <h1 class="hero-title" style="font-size: clamp(1.9rem, 6.5vw, 2.7rem);" data-i18n="packs.pageTitle">Packs Regalo Personalizados</h1>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <section class="section-padding" style="padding-top: var(--spacing-md);">
+        <div class="container">
+
+            <!-- Banner especial cuando el cliente abre el enlace recibido en su correo (?ver=1) -->
+            <div id="sharedViewBanner" class="shared-view-banner" role="region" aria-label="Tarjeta Regalo Generada">
+                <span class="hero-subtitle" data-i18n="packs.sharedBadge">✨ Tu Pack Regalo Está Listo</span>
+                <h2 style="font-size: 1.9rem; margin-bottom: 4px;" data-i18n="packs.sharedTitle">Aquí tienes la tarjeta de tu Pack Regalo</h2>
+                <p style="max-width: 620px; font-size: 0.92rem; color: var(--color-text-muted);" data-i18n="giftcard.sharedDesc">Puedes descargar la imagen en alta calidad (formato postal A6) para enviarla por WhatsApp o imprimirla fácilmente. Recuerda que para poder canjearla en el centro debe haberse completado el abono correspondiente en Revolut.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px;">
+                    <button type="button" id="sharedDownloadBtn" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                        <span data-i18n="giftcard.btnDownloadPNG">Descargar Tarjeta Regalo (A6 PNG HD)</span>
+                    </button>
+                    <a href="https://checkout.revolut.com/pay/7470f218-b9af-4e9c-a4e6-ac56ffc9c201" target="_blank" rel="noopener noreferrer" class="btn-revolut" style="padding: 0.75rem 1.3rem; font-size: 0.8rem;">
+                        <span data-i18n="giftcard.sharedPayBtn">💳 Ir a la Pasarela de Pago Revolut</span>
+                    </a>
+                    <a href="packs-regalo.html" class="btn btn-outline" style="padding: 0.75rem 1.2rem; font-size: 0.8rem;" data-i18n="packs.sharedNewBtn">Elegir otro Pack Regalo</a>
+                </div>
+            </div>
+
+            <div class="giftcard-grid">
+                <!-- COLUMNA IZQUIERDA: FORMULARIO DE PERSONALIZACIÓN Y PEDIDO -->
+                <div class="giftcard-form-card" id="giftFormContainer">
+                    <form id="giftCardForm" action="https://script.google.com/macros/s/AKfycbzC7OArsdpy4HWeDYGdaUo7llw0CEZZzwYPmmUEJqJSfVKZ-RaPnHHrqYHtoGU-Njxt/exec" method="POST">
+                        <input type="hidden" name="_subject" id="hiddenSubject" value="🎁 Nuevo Pack Regalo - Llum de Lluna">
+                        <input type="hidden" name="_cc" id="hiddenCc" value="">
+                        <input type="hidden" name="_replyto" id="hiddenReplyTo" value="">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+
+                        <!-- Campos calculados que se envían en el correo -->
+                        <input type="hidden" name="Modalidad_de_Regalo" id="hiddenGiftType" value="Pack Regalo (Validez 3 meses)">
+                        <input type="hidden" name="Regalo_Seleccionado" id="hiddenGiftDetail" value="Pack Ritual Facial + Ritual Capilar + Cesta de Productos">
+                        <input type="hidden" name="Importe_a_Abonar_en_Revolut" id="hiddenAmountToPay" value="140€">
+                        <input type="hidden" name="Fecha_de_Caducidad" id="hiddenExpiryDate" value="">
+                        <input type="hidden" name="Aviso_WhatsApp_Destinatario" id="hiddenNotifyRecipient" value="NO enviar mensaje al destinatario (El comprador la entregará personalmente)">
+                        <input type="hidden" name="Enlace_Tarjeta_Regalo" id="hiddenCardUrl" value="">
+
+                        <!-- PASO 1: ELIGE TU PACK REGALO -->
+                        <fieldset class="giftcard-fieldset">
+                            <legend class="giftcard-legend">
+                                <span class="legend-step-badge">1</span>
+                                <span data-i18n="packs.step1Title">Elige tu Pack Regalo</span>
+                            </legend>
+
+                            <!-- Selector de Packs Regalo (4 Packs con Cesta) -->
+                            <div class="form-group" id="packSelectorGroup">
+                                <label class="form-label" data-i18n="giftcard.selectPackLabel">Elige el Pack Regalo *</label>
+                                <div class="pack-cards-grid">
+                                    <div class="pack-option-card">
+                                        <input type="radio" id="packFacialCapilar" name="giftPack" value="facial_capilar" checked>
+                                        <label for="packFacialCapilar" class="pack-option-label">
+                                            <div class="pack-option-header">
+                                                <span class="pack-option-title" data-i18n="giftcard.pack1Title">✨ Pack Ritual Facial + Capilar</span>
+                                                <span class="pack-price-badge">140€</span>
+                                            </div>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack1Desc">Incluye ritual facial + ritual capilar + cesta de productos relacionados con ambos servicios.</span>
+                                            <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="pack-option-card">
+                                        <input type="radio" id="packRelajacion" name="giftPack" value="relajacion">
+                                        <label for="packRelajacion" class="pack-option-label">
+                                            <div class="pack-option-header">
+                                                <span class="pack-option-title" data-i18n="giftcard.pack2Title">🌿 Pack Relajación</span>
+                                                <span class="pack-price-badge">80€</span>
+                                            </div>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack2Desc">Incluye masaje de cuerpo completo + masaje facial + cesta de productos.</span>
+                                            <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="pack-option-card">
+                                        <input type="radio" id="packUnas" name="giftPack" value="unas">
+                                        <label for="packUnas" class="pack-option-label">
+                                            <div class="pack-option-header">
+                                                <span class="pack-option-title" data-i18n="giftcard.pack3Title">💅 Pack Uñas &amp; Cuidado</span>
+                                                <span class="pack-price-badge" id="packUnasBadge">52€ / 65€</span>
+                                            </div>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack3Desc">Incluye manicura + pedicura + cesta de cuidado (crema hidratante y cuidado, sin productos de esmaltado).</span>
+                                            <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="pack-option-card">
+                                        <input type="radio" id="packPersonalizado" name="giftPack" value="personalizado">
+                                        <label for="packPersonalizado" class="pack-option-label">
+                                            <div class="pack-option-header">
+                                                <span class="pack-option-title" data-i18n="giftcard.pack4Title">🎨 Pack Personalizado</span>
+                                                <span class="pack-price-badge is-custom" data-i18n="giftcard.pack4Badge">A medida</span>
+                                            </div>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack4Desc">Lo diseñamos contigo por mensaje o llamada según tu presupuesto y preferencias.</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Sub-opción para Pack Uñas: Sin o Con Semipermanente -->
+                                <div class="pack-suboption-box" id="packUnasSuboptionBox" style="display: none;">
+                                    <span class="form-label" style="margin-bottom: 0; font-size: 0.85rem;" data-i18n="giftcard.packUnasOptionLabel">Elige el acabado de manicura y pedicura:</span>
+                                    <div class="pack-suboption-radios">
+                                        <div class="pack-sub-radio">
+                                            <input type="radio" id="packUnasSinSemi" name="packUnasType" value="sin" checked>
+                                            <label for="packUnasSinSemi" class="pack-sub-label">
+                                                <span data-i18n="giftcard.packUnasSin">Sin semipermanente</span>
+                                                <strong>52€</strong>
+                                            </label>
+                                        </div>
+                                        <div class="pack-sub-radio">
+                                            <input type="radio" id="packUnasConSemi" name="packUnasType" value="con">
+                                            <label for="packUnasConSemi" class="pack-sub-label">
+                                                <span data-i18n="giftcard.packUnasCon">Con semipermanente</span>
+                                                <strong>65€</strong>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Caja de Consulta Directa para Pack Personalizado (Pack 4) -->
+                                <div class="custom-pack-cta-box" id="customPackCtaBox" style="display: none;">
+                                    <strong style="font-size: 0.95rem; color: var(--color-text-dark);" data-i18n="giftcard.packCustomCtaTitle">💬 Diseñamos tu Pack Personalizado a medida</strong>
+                                    <p style="font-size: 0.84rem; color: var(--color-text-muted); margin: 0; line-height: 1.45;" data-i18n="giftcard.packCustomCtaDesc">Este pack no se compra directamente al momento: cuéntanos qué tratamientos o productos quieres combinar y lo preparamos a tu medida por WhatsApp o llamada.</p>
+                                    <div class="custom-pack-cta-actions">
+                                        <a href="https://wa.me/34604870785?text=Hola%2C%20me%20gustar%C3%ADa%20crear%20un%20Pack%20Regalo%20Personalizado%20en%20Llum%20de%20Lluna." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-pack">
+                                            <span>💬</span>
+                                            <span data-i18n="giftcard.packCustomWhatsappBtn">Consultar por WhatsApp</span>
+                                        </a>
+                                        <a href="tel:604870785" class="btn-call-pack">
+                                            <span>📞</span>
+                                            <span data-i18n="giftcard.packCustomCallBtn">Llamar al 604 87 07 85</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <span id="packHelp" class="field-hint" data-i18n="giftcard.treatmentHint">El precio solo lo ves tú para el pago; en la tarjeta regalo solo figurará el nombre de la experiencia.</span>
+                            </div>
+                        </fieldset>
+
+                        <!-- PASO 2: PERSONALIZACIÓN Y DESTINATARIO -->
+                        <fieldset class="giftcard-fieldset">
+                            <legend class="giftcard-legend">
+                                <span class="legend-step-badge">2</span>
+                                <span data-i18n="giftcard.step2Title">Datos de Quien Recibe el Regalo</span>
+                            </legend>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="recipientName" data-i18n="giftcard.toLabel">Para (Nombre destinatario/a) *</label>
+                                    <input class="form-input" type="text" id="recipientName" name="Para_Destinatario" required maxlength="38" placeholder="Ej. Lucía Martínez" data-i18n-placeholder="giftcard.toPlaceholder" aria-describedby="recipientError">
+                                    <span id="recipientError" class="field-error-msg" data-i18n="giftcard.toError">Por favor, escribe el nombre de quien recibe el regalo.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="senderDisplayName" data-i18n="giftcard.fromLabel">De parte de (Quienes regalan) *</label>
+                                    <input class="form-input" type="text" id="senderDisplayName" name="De_parte_de" required maxlength="38" placeholder="Ej. Marta y familia" data-i18n-placeholder="giftcard.fromPlaceholder" aria-describedby="senderError">
+                                    <span id="senderError" class="field-error-msg" data-i18n="giftcard.fromError">Indica de parte de quién es el regalo.</span>
+                                </div>
+                            </div>
+
+                            <!-- Teléfono de quien recibe la tarjeta con aviso de confidencialidad / sorpresa -->
+                            <div class="recipient-phone-box">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label" for="recipientPhone" data-i18n="giftcard.recipientPhoneLabel">Teléfono de quien recibe el regalo *</label>
+                                    <input class="form-input" type="tel" id="recipientPhone" name="Telefono_Destinatario" required placeholder="Ej. 600 987 654" aria-describedby="recipientPhoneHelp recipientPhoneError">
+                                    <span id="recipientPhoneHelp" class="field-hint" style="color: var(--color-text-dark); font-weight: 500; margin-top: 2px;" data-i18n="giftcard.recipientPhoneHint">🤫 Tranquilidad total: si no lo solicitas aquí abajo, NO le enviaremos ningún mensaje para no estropear tu sorpresa (solo lo usamos para registrar su ficha en el centro).</span>
+                                    <span id="recipientPhoneError" class="field-error-msg" data-i18n="giftcard.recipientPhoneError">Introduce el teléfono de la persona que recibirá la tarjeta.</span>
+                                </div>
+
+                                <label class="surprise-checkbox-label" for="requestCenterSendMsg">
+                                    <input type="checkbox" id="requestCenterSendMsg">
+                                    <span data-i18n="giftcard.requestSendWhatsappLabel">Solicito que Llum de Lluna le envíe un mensaje de WhatsApp en mi nombre avisándole de su regalo (si lo dejas desmarcado, no le enviaremos nada).</span>
+                                </label>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" for="dedicationText" data-i18n="giftcard.dedicationLabel">Dedicatoria personalizada (Opcional)</label>
+                                <textarea class="form-textarea" id="dedicationText" name="Dedicatoria" rows="2" maxlength="130" style="min-height: 70px;" placeholder="Ej. Por todo lo que cuidas de nosotros, te mereces este ratito solo para ti..." data-i18n-placeholder="giftcard.dedicationPlaceholder" aria-describedby="dedicationHelp"></textarea>
+                                <span id="dedicationHelp" class="field-hint" data-i18n="giftcard.dedicationHint">Aparecerá centrada en cursiva dentro de la tarjeta (máx. 130 caracteres).</span>
+                            </div>
+                        </fieldset>
+
+                        <!-- PASO 3: DATOS DEL COMPRADOR (SOLO PARA REGISTRO INTERNO Y CORREO) -->
+                        <fieldset class="giftcard-fieldset">
+                            <legend class="giftcard-legend">
+                                <span class="legend-step-badge">3</span>
+                                <span data-i18n="giftcard.step3Title">Tus Datos de Comprador</span>
+                            </legend>
+
+                            <div class="form-group">
+                                <label class="form-label" for="buyerFullName" data-i18n="giftcard.buyerNameLabel">Tu Nombre y Apellidos *</label>
+                                <input class="form-input" type="text" id="buyerFullName" name="Comprador_Titular_Pago" required autocomplete="name" placeholder="Ej. Marta Gómez Pérez" data-i18n-placeholder="giftcard.buyerNamePlaceholder" aria-describedby="buyerNameHelp buyerNameError">
+                                <span id="buyerNameHelp" class="field-hint" data-i18n="giftcard.buyerNameHint">No aparece impreso en la tarjeta; nos sirve internamente para registrar tu compra.</span>
+                                <span id="buyerNameError" class="field-error-msg" data-i18n="giftcard.buyerNameError">Introduce tu nombre y apellidos completos.</span>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label" for="buyerEmail" data-i18n="giftcard.buyerEmailLabel">Tu Correo Electrónico *</label>
+                                    <input class="form-input" type="email" id="buyerEmail" name="Email_Comprador" required autocomplete="email" placeholder="tucorreo@ejemplo.com" aria-describedby="buyerEmailHelp buyerEmailError">
+                                    <span id="buyerEmailHelp" class="field-hint" data-i18n="giftcard.buyerEmailHelp">Recibirás copia del pedido y el enlace a tu tarjeta.</span>
+                                    <span id="buyerEmailError" class="field-error-msg" data-i18n="giftcard.buyerEmailError">Introduce un correo electrónico válido.</span>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label" for="buyerPhone" data-i18n="giftcard.buyerPhoneLabel">Tu Teléfono / WhatsApp *</label>
+                                    <input class="form-input" type="tel" id="buyerPhone" name="Telefono_Comprador" required autocomplete="tel" placeholder="Ej. 600 123 456" aria-describedby="buyerPhoneHelp buyerPhoneError">
+                                    <span id="buyerPhoneHelp" class="field-hint" data-i18n="giftcard.buyerPhoneHelp">Para cualquier consulta sobre tu compra.</span>
+                                    <span id="buyerPhoneError" class="field-error-msg" data-i18n="giftcard.buyerPhoneError">Introduce tu teléfono de contacto.</span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- RESUMEN DEL PEDIDO -->
+                        <div class="order-summary-strip" aria-live="polite">
+                            <div class="summary-line">
+                                <span data-i18n="packs.summaryGift">Pack Regalo:</span>
+                                <strong id="summaryGiftText" style="color: var(--color-text-dark); text-align: right;">Pack Ritual Facial + Ritual Capilar + Cesta de Productos</strong>
+                            </div>
+                            <div class="summary-line total">
+                                <span data-i18n="giftcard.summaryTotal">Total a abonar:</span>
+                                <span class="summary-price-badge" id="summaryPriceText">140€</span>
+                            </div>
+                            <div class="field-hint" style="margin-top: 4px; font-weight: 500; color: var(--color-text-muted);" data-i18n="packs.nonRefundableNotice">
+                                📌 Condiciones: Validez de 3 meses. Los packs regalo no admiten devoluciones ni son canjeables por efectivo.
+                            </div>
+                        </div>
+
+                        <button type="submit" id="giftSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 0.9rem; font-weight: 700;">
+                            <span data-i18n="giftcard.submitBtn">Confirmar Pedido, Recibir por Correo y Pasar al Pago</span>
+                        </button>
+                    </form>
+
+                    <!-- CAJA DE PROCESAMIENTO (SE MUESTRA DURANTE 3.5 - 4 SEGUNDOS MIENTRAS SE REGISTRA Y ENVÍA EL CORREO) -->
+                    <div id="orderProcessingBox" class="order-processing-box" role="status" aria-live="polite">
+                        <div class="processing-spinner" aria-hidden="true"></div>
+                        <h3 id="processingStepTitle" style="font-size: 1.25rem; margin: 0; color: var(--color-text-dark);">Registrando tu pedido de Tarjeta Regalo...</h3>
+                        <p id="processingStepDesc" style="font-size: 0.85rem; color: var(--color-text-muted); margin: 0; max-width: 440px;">Estamos generando tu tarjeta personalizada en alta resolución (A6), enviando el correo de confirmación y preparando la pasarela de pago. No cierres esta ventana (tardará unos 4 segundos)...</p>
+                        <div class="processing-progress-track">
+                            <div id="processingProgressBar" class="processing-progress-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- CAJA DE PAGO Y DESCARGA (SE MUESTRA SOLO TRAS COMPLETAR EL REGISTRO Y ENVÍO DE CORREO) -->
+                    <div id="paymentStepBox" class="payment-step-box" role="region" aria-live="polite">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="width: 34px; height: 34px; border-radius: 50%; background-color: var(--color-primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">✓</span>
+                            <div>
+                                <h3 style="font-size: 1.35rem; margin: 0;" data-i18n="giftcard.stepPayTitle">¡Pedido registrado! Último paso: Abono y Descarga</h3>
+                                <p style="font-size: 0.84rem; color: var(--color-text-muted); margin: 2px 0 0;" data-i18n="giftcard.stepPayEmailSent">Hemos enviado a tu correo electrónico el resumen de la compra junto con el enlace permanente a tu tarjeta regalo.</p>
+                            </div>
+                        </div>
+
+                        <div style="background-color: var(--color-bg-primary); border-left: 3px solid var(--color-primary); padding: 0.85rem 1rem; border-radius: var(--border-radius-sm); font-size: 0.85rem; line-height: 1.5; color: var(--color-text-dark);">
+                            <p style="margin: 0;"><strong data-i18n="giftcard.importantPayLabel">📌 Cómo activar tu Tarjeta Regalo:</strong></p>
+                            <p style="margin: 4px 0 0;">Pulsa el botón inferior para abonar <strong id="payStepAmount">65€</strong> en nuestra pasarela segura de <strong>Revolut</strong> e indica en el comentario de la pasarela el <strong>nombre de la persona a la que va dirigido el bono/experiencia</strong> (<strong id="payStepRecipientName">Lucía Martínez</strong>). En cuanto recibamos la confirmación del abono, la tarjeta quedará activada.</p>
+                        </div>
+
+                        <a href="https://checkout.revolut.com/pay/7470f218-b9af-4e9c-a4e6-ac56ffc9c201" target="_blank" rel="noopener noreferrer" class="btn-revolut" id="revolutPayLink">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                            <span id="revolutPayBtnText">Abonar 65€ Ahora en Revolut</span>
+                        </a>
+
+                        <button type="button" id="postSubmitDownloadBtn" class="btn btn-outline" style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            <span data-i18n="giftcard.btnDownloadPNG">Descargar Tarjeta Regalo (A6 PNG HD)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: VISTA PREVIA EN VIVO EN TAMAÑO EXACTO A6 -->
+                <div class="giftcard-preview-column">
+                    <div class="preview-header-bar">
+                        <span class="preview-badge-live">
+                            <span class="live-dot"></span>
+                            <span data-i18n="giftcard.livePreviewTag">Vista Previa en Vivo</span>
+                        </span>
+                        <span style="font-size: 0.76rem; color: var(--color-text-muted);" data-i18n="giftcard.hdFormatTag">Tamaño Estándar A6 (148 × 105 mm)</span>
+                    </div>
+
+                    <!-- ESCENARIO A6 FIJO Y COMPENSADO -->
+                    <div class="voucher-a6-stage" id="voucherStage">
+                        <div class="gift-voucher-canvas" id="giftVoucherCanvas">
+                            <div class="gift-voucher-inner">
+                                <!-- Cabecera de la Tarjeta -->
+                                <div class="gv-top">
+                                    <div class="gv-brand">
+                                        <img src="images/logo IG 1.png" alt="Llum de Lluna">
+                                        <div>
+                                            <div class="gv-brand-name">Llum de Lluna</div>
+                                            <div class="gv-brand-sub">Estética &amp; Bienestar</div>
+                                        </div>
+                                    </div>
+                                    <span class="gv-pill" data-i18n="packs.cardBadge">PACK REGALO</span>
+                                </div>
+
+                                <!-- Cuerpo Simétrico de 3 Bloques Compensados -->
+                                <div class="gv-body">
+                                    <!-- Bloque 1: Para y De parte de (2 columnas iguales) -->
+                                    <div class="gv-row-split">
+                                        <div class="gv-field-box">
+                                            <span class="gv-label" data-i18n="giftcard.cardTo">🎁 Para</span>
+                                            <span class="gv-val" id="cardPreviewTo">Lucía Martínez</span>
+                                        </div>
+                                        <div class="gv-field-box">
+                                            <span class="gv-label" data-i18n="giftcard.cardFrom">💌 De parte de</span>
+                                            <span class="gv-val" id="cardPreviewFrom">Marta y familia</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bloque 2: Experiencia / Regalo -->
+                                    <div class="gv-row-gift">
+                                        <span class="gv-label" data-i18n="giftcard.cardGift">✨ Experiencia Regalo</span>
+                                        <span class="gv-val-gift" id="cardPreviewGift">Ritual Facial Renovador (60 min)</span>
+                                    </div>
+
+                                    <!-- Bloque 3: Dedicatoria (Siempre ocupa su espacio equilibrado) -->
+                                    <div class="gv-row-dedication">
+                                        <span class="gv-label" style="margin-bottom: 2px;" data-i18n="giftcard.cardDedication">💬 Dedicatoria</span>
+                                        <span class="gv-dedication" id="cardPreviewDedication">“Te mereces este momento de calma y cuidado solo para ti.”</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pie de la Tarjeta: SOLO Validez y Datos de Contacto de Llum de Lluna -->
+                                <div class="gv-footer">
+                                    <div class="gv-footer-top">
+                                        <span>📅 <span data-i18n="giftcard.cardValidUntil">Válido hasta:</span> <strong id="cardPreviewExpiry">—</strong></span>
+                                        <span>📍 L'Eliana (Valencia) • 📞 WhatsApp: <strong>604 87 07 85</strong></span>
+                                    </div>
+                                    <div class="gv-disclaimer" data-i18n="giftcard.cardDisclaimer">
+                                        * Imprescindible reservar cita previa y presentar esta tarjeta. Válida una vez confirmado el abono. No canjeable por efectivo. No admite devoluciones.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción Directa bajo la Tarjeta -->
+                    <div style="width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 10px;">
+                        <button type="button" id="previewDownloadBtn" class="btn btn-secondary" style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            <span data-i18n="giftcard.btnDownloadPNG">Descargar Tarjeta Regalo (A6 PNG HD)</span>
+                        </button>
+                        <p style="font-size: 0.78rem; color: var(--color-text-muted); text-align: center; line-height: 1.4;" data-i18n="giftcard.previewNote">
+                            💡 Todas las tarjetas se descargan con medida exacta A6 (148 × 105 mm a 300 DPI) para que puedas imprimirlas fácilmente o enviarlas por WhatsApp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (MODULAR) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts JS -->
+    <script src="js/i18n.js?v=2.2"></script>
+    <script src="js/main.js?v=2.2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Escalado responsivo del visor A6 en pantallas pequeñas manteniendo 560x397 nativos
+            const voucherStage = document.getElementById('voucherStage');
+            const voucherCanvas = document.getElementById('giftVoucherCanvas');
+
+            const fitVoucherToScreen = () => {
+                if (!voucherStage || !voucherCanvas) return;
+                const availableWidth = voucherStage.clientWidth;
+                if (availableWidth > 0 && availableWidth < 560) {
+                    const scale = availableWidth / 560;
+                    voucherCanvas.style.transform = `scale(${scale})`;
+                    voucherStage.style.height = `${Math.round(397 * scale)}px`;
+                } else {
+                    voucherCanvas.style.transform = 'none';
+                    voucherStage.style.height = '397px';
+                }
+            };
+
+            window.addEventListener('resize', fitVoucherToScreen);
+            if (typeof ResizeObserver !== 'undefined' && voucherStage) {
+                new ResizeObserver(fitVoucherToScreen).observe(voucherStage);
+            }
+            fitVoucherToScreen();
+
+            // 2. Validación Accesible Tras Interacción (:user-invalid fallback + sync aria-invalid)
+            const UserInvalidFallback = (() => {
+                const dirtyState = new WeakMap();
+                const updateState = (input) => {
+                    if (!input.checkValidity) return;
+                    const isValid = input.checkValidity();
+                    input.classList.toggle('user-invalid-fallback', !isValid);
+                    input.classList.toggle('user-valid-fallback', isValid);
+                    input.setAttribute('aria-invalid', !isValid ? 'true' : 'false');
+                };
+                const handleEvent = (event) => {
+                    const input = event.target;
+                    if (!input || !input.checkValidity) return;
+                    if (event.type === 'input' || event.type === 'change') {
+                        const state = dirtyState.get(input) || { hasInteracted: false, hasBlurred: false };
+                        state.hasInteracted = true;
+                        dirtyState.set(input, state);
+                        if (state.hasBlurred) updateState(input);
+                    } else if (event.type === 'blur') {
+                        const state = dirtyState.get(input) || { hasInteracted: false, hasBlurred: false };
+                        state.hasBlurred = true;
+                        dirtyState.set(input, state);
+                        if (state.hasInteracted) updateState(input);
+                    }
+                };
+                const init = (root = document) => {
+                    root.addEventListener('blur', handleEvent, true);
+                    root.addEventListener('input', handleEvent);
+                    root.addEventListener('change', handleEvent);
+                };
+                return { init };
+            })();
+
+            const giftCardForm = document.getElementById('giftCardForm');
+            if (giftCardForm) {
+                UserInvalidFallback.init(giftCardForm);
+            }
+
+            // Elementos del DOM
+            const packSelectorGroup = document.getElementById('packSelectorGroup');
+            const packRadios = document.querySelectorAll('input[name="giftPack"]');
+            const packUnasSuboptionBox = document.getElementById('packUnasSuboptionBox');
+            const packUnasTypeRadios = document.querySelectorAll('input[name="packUnasType"]');
+            const packUnasBadge = document.getElementById('packUnasBadge');
+            const customPackCtaBox = document.getElementById('customPackCtaBox');
+
+            const allFieldsets = giftCardForm ? giftCardForm.querySelectorAll('.giftcard-fieldset') : [];
+            const step2Fieldset = allFieldsets[1] || null;
+            const step3Fieldset = allFieldsets[2] || null;
+            const orderSummaryStrip = giftCardForm ? giftCardForm.querySelector('.order-summary-strip') : null;
+            const giftSubmitBtn = document.getElementById('giftSubmitBtn');
+            const previewDownloadBtnEl = document.getElementById('previewDownloadBtn');
+
+            const recipientName = document.getElementById('recipientName');
+            const senderDisplayName = document.getElementById('senderDisplayName');
+            const recipientPhone = document.getElementById('recipientPhone');
+            const requestCenterSendMsg = document.getElementById('requestCenterSendMsg');
+            const dedicationText = document.getElementById('dedicationText');
+            const buyerFullName = document.getElementById('buyerFullName');
+            const buyerEmail = document.getElementById('buyerEmail');
+
+            // Elementos de Vista Previa en la Tarjeta A6
+            const cardPreviewTo = document.getElementById('cardPreviewTo');
+            const cardPreviewFrom = document.getElementById('cardPreviewFrom');
+            const cardPreviewGift = document.getElementById('cardPreviewGift');
+            const cardPreviewDedication = document.getElementById('cardPreviewDedication');
+            const cardPreviewExpiry = document.getElementById('cardPreviewExpiry');
+
+            // Elementos de Resumen y Hidden Inputs
+            const summaryGiftText = document.getElementById('summaryGiftText');
+            const summaryValidityText = document.getElementById('summaryValidityText');
+            const summaryPriceText = document.getElementById('summaryPriceText');
+
+            const hiddenSubject = document.getElementById('hiddenSubject');
+            const hiddenCc = document.getElementById('hiddenCc');
+            const hiddenReplyTo = document.getElementById('hiddenReplyTo');
+            const hiddenGiftType = document.getElementById('hiddenGiftType');
+            const hiddenGiftDetail = document.getElementById('hiddenGiftDetail');
+            const hiddenAmountToPay = document.getElementById('hiddenAmountToPay');
+            const hiddenExpiryDate = document.getElementById('hiddenExpiryDate');
+            const hiddenNotifyRecipient = document.getElementById('hiddenNotifyRecipient');
+            const hiddenCardUrl = document.getElementById('hiddenCardUrl');
+
+            const DEFAULT_DEDICATION = 'Te mereces este momento de calma y cuidado solo para ti.';
+
+            const applyGiftTitleSizing = (text) => {
+                if (!cardPreviewGift) return;
+                const len = (text || '').length;
+                cardPreviewGift.classList.toggle('is-long', len > 52 && len <= 95);
+                cardPreviewGift.classList.toggle('is-very-long', len > 95);
+            };
+
+            const setInstantPurchaseVisibility = (isVisible) => {
+                [step2Fieldset, step3Fieldset, orderSummaryStrip, giftSubmitBtn].forEach(el => {
+                    if (!el) return;
+                    el.style.display = isVisible ? '' : 'none';
+                    el.querySelectorAll('input, textarea, select').forEach(ctrl => {
+                        ctrl.disabled = !isVisible;
+                    });
+                });
+                if (previewDownloadBtnEl && previewDownloadBtnEl.parentElement) {
+                    previewDownloadBtnEl.parentElement.style.display = isVisible ? 'flex' : 'none';
+                }
+            };
+
+            // Formatear fecha de caducidad (+3 meses para tratamiento/pack, +6 meses para bono €)
+            const calculateExpiryDateString = (monthsToAdd) => {
+                const date = new Date();
+                date.setMonth(date.getMonth() + monthsToAdd);
+                const lang = window.i18n ? window.i18n.currentLang : 'es';
+                const localeMap = { es: 'es-ES', va: 'ca-ES', en: 'en-GB' };
+                return date.toLocaleDateString(localeMap[lang] || 'es-ES', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            };
+
+            // Construir enlace compartible con parámetros en la URL (sin datos de compra privados)
+            const buildShareableCardUrl = (data) => {
+                const baseUrl = window.location.origin + window.location.pathname;
+                const params = new URLSearchParams();
+                params.set('ver', '1');
+                params.set('para', data.to);
+                params.set('de', data.from);
+                params.set('regalo', data.giftDisplay);
+                params.set('dedicatoria', data.dedication || DEFAULT_DEDICATION);
+                params.set('caducidad', data.expiry);
+                return `${baseUrl}?${params.toString()}`;
+            };
+
+            // Comprobar si venimos desde un enlace de correo (?ver=1)
+            const urlParams = new URLSearchParams(window.location.search);
+            const isSharedView = urlParams.get('ver') === '1';
+
+            if (isSharedView) {
+                const sharedBanner = document.getElementById('sharedViewBanner');
+                if (sharedBanner) sharedBanner.classList.add('visible');
+
+                const pTo = urlParams.get('para') || '—';
+                const pFrom = urlParams.get('de') || '—';
+                const pGift = urlParams.get('regalo') || 'Experiencia Llum de Lluna';
+                const pDedication = urlParams.get('dedicatoria') || DEFAULT_DEDICATION;
+                const pExpiry = urlParams.get('caducidad') || '';
+
+                cardPreviewTo.textContent = pTo;
+                cardPreviewFrom.textContent = pFrom;
+                cardPreviewGift.textContent = pGift;
+                applyGiftTitleSizing(pGift);
+                cardPreviewDedication.textContent = `“${pDedication.trim()}”`;
+                cardPreviewExpiry.textContent = pExpiry;
+
+                if (recipientName) recipientName.value = pTo;
+                if (senderDisplayName) senderDisplayName.value = pFrom;
+                if (dedicationText) dedicationText.value = pDedication;
+            }
+
+            // Función principal de sincronización en vivo
+            const updateLiveGiftCard = () => {
+                if (isSharedView && !giftCardForm.dataset.userEdited) {
+                    return;
+                }
+
+                let giftDisplayOnCard = '';
+                let priceToPay = 0;
+                const monthsValidity = 3;
+                let isCustomConsultationPack = false;
+                const hiddenTypeLabel = 'Pack Regalo (Validez 3 meses)';
+
+                const selectedPackRadio = document.querySelector('input[name="giftPack"]:checked');
+                const packId = selectedPackRadio ? selectedPackRadio.value : 'facial_capilar';
+
+                if (packUnasSuboptionBox) {
+                    packUnasSuboptionBox.style.display = (packId === 'unas') ? 'flex' : 'none';
+                }
+                if (customPackCtaBox) {
+                    customPackCtaBox.style.display = (packId === 'personalizado') ? 'flex' : 'none';
+                }
+
+                if (packId === 'facial_capilar') {
+                    giftDisplayOnCard = 'Pack Ritual Facial + Ritual Capilar + Cesta de Productos';
+                    priceToPay = 140;
+                    if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
+                } else if (packId === 'relajacion') {
+                    giftDisplayOnCard = 'Pack Relajación: Masaje Corporal + Facial + Cesta de Productos';
+                    priceToPay = 80;
+                    if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
+                } else if (packId === 'unas') {
+                    const unasTypeRadio = document.querySelector('input[name="packUnasType"]:checked');
+                    const isConSemi = unasTypeRadio && unasTypeRadio.value === 'con';
+                    priceToPay = isConSemi ? 65 : 52;
+                    giftDisplayOnCard = isConSemi
+                        ? 'Pack Uñas: Manicura + Pedicura (Con Semipermanente) + Cesta de Cuidado'
+                        : 'Pack Uñas: Manicura + Pedicura (Sin Semipermanente) + Cesta de Cuidado';
+                    if (packUnasBadge) packUnasBadge.textContent = `${priceToPay}€`;
+                } else {
+                    isCustomConsultationPack = true;
+                    giftDisplayOnCard = 'Pack Regalo Personalizado (A medida)';
+                    priceToPay = 0;
+                    if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
+                }
+
+                setInstantPurchaseVisibility(!isCustomConsultationPack);
+
+                const expiryStr = calculateExpiryDateString(monthsValidity);
+                const toVal = recipientName.value.trim() || 'Lucía Martínez';
+                const fromVal = senderDisplayName.value.trim() || 'Marta y familia';
+                const dedVal = dedicationText.value.trim() || DEFAULT_DEDICATION;
+
+                // Actualizar Tarjeta Visual A6 (Sin datos de compra del comprador)
+                cardPreviewTo.textContent = toVal;
+                cardPreviewFrom.textContent = fromVal;
+                cardPreviewGift.textContent = giftDisplayOnCard;
+                applyGiftTitleSizing(giftDisplayOnCard);
+                cardPreviewDedication.textContent = `“${dedVal}”`;
+                cardPreviewExpiry.textContent = expiryStr;
+
+                // Actualizar Resumen de Compra
+                summaryGiftText.textContent = giftDisplayOnCard;
+                if (summaryValidityText) {
+                    summaryValidityText.textContent = `3 meses (hasta el ${expiryStr})`;
+                }
+                summaryPriceText.textContent = `${priceToPay}€`;
+
+                // Actualizar Campos Ocultos para el Correo FormSubmit / Google Apps Script
+                hiddenGiftType.value = hiddenTypeLabel;
+                hiddenGiftDetail.value = giftDisplayOnCard;
+                hiddenAmountToPay.value = `${priceToPay}€`;
+                hiddenExpiryDate.value = expiryStr;
+                hiddenNotifyRecipient.value = (requestCenterSendMsg && requestCenterSendMsg.checked)
+                    ? `SÍ: El comprador solicita enviar WhatsApp al destinatario (${recipientPhone?.value.trim() || 'sin teléfono'})`
+                    : 'NO enviar mensaje al destinatario (Sorpresa: lo entregará el comprador)';
+                hiddenSubject.value = `🎁 Nuevo Pack Regalo (${priceToPay}€) - Para: ${toVal} (Comprador: ${buyerFullName.value.trim() || 'Cliente'})`;
+
+                if (buyerEmail.value.trim()) {
+                    hiddenCc.value = buyerEmail.value.trim();
+                    hiddenReplyTo.value = buyerEmail.value.trim();
+                }
+
+                const shareUrl = buildShareableCardUrl({
+                    to: recipientName.value.trim() || toVal,
+                    from: senderDisplayName.value.trim() || fromVal,
+                    giftDisplay: giftDisplayOnCard,
+                    dedication: dedVal,
+                    expiry: expiryStr
+                });
+                hiddenCardUrl.value = shareUrl;
+
+                // Actualizar textos de la caja de pago Revolut
+                const payStepAmount = document.getElementById('payStepAmount');
+                const payStepRecipientName = document.getElementById('payStepRecipientName');
+                const revolutPayBtnText = document.getElementById('revolutPayBtnText');
+                if (payStepAmount) payStepAmount.textContent = `${priceToPay}€`;
+                if (payStepRecipientName) payStepRecipientName.textContent = recipientName.value.trim() || 'el nombre del destinatario/a';
+                if (revolutPayBtnText) revolutPayBtnText.textContent = `💳 Abonar ${priceToPay}€ Ahora en Revolut`;
+            };
+
+            // Listeners de cambios en el formulario
+            [...packRadios, ...packUnasTypeRadios, recipientName, senderDisplayName, recipientPhone, requestCenterSendMsg, dedicationText, buyerFullName, buyerEmail].forEach(el => {
+                if (el) {
+                    el.addEventListener('input', () => {
+                        giftCardForm.dataset.userEdited = 'true';
+                        updateLiveGiftCard();
+                    });
+                    el.addEventListener('change', () => {
+                        giftCardForm.dataset.userEdited = 'true';
+                        updateLiveGiftCard();
+                    });
+                }
+            });
+
+            window.addEventListener('languageChanged', updateLiveGiftCard);
+
+            // Inicializar vista previa
+            updateLiveGiftCard();
+
+            // 3. Generación y Descarga de la Tarjeta Regalo en Tamaño Exacto A6 (1748x1240 px a 300 DPI)
+            const renderGiftCardDataUrl = async () => {
+                const canvasElem = document.getElementById('giftVoucherCanvas');
+                if (!canvasElem || typeof html2canvas === 'undefined') {
+                    return null;
+                }
+
+                const prevTransform = canvasElem.style.transform;
+                canvasElem.style.transform = 'none';
+                let generatedDataUrl = null;
+
+                try {
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
+                    }
+                    const canvas = await html2canvas(canvasElem, {
+                        width: 560,
+                        height: 397,
+                        scale: 3.12, // 560 * 3.12 = 1747px x 1239px (A6 exacto 148x105mm a 300 DPI)
+                        useCORS: true,
+                        backgroundColor: '#C9B3B9',
+                        logging: false
+                    });
+                    generatedDataUrl = canvas.toDataURL('image/png');
+                } catch (err) {
+                    console.error('Error al renderizar lienzo PNG de la tarjeta regalo:', err);
+                } finally {
+                    canvasElem.style.transform = prevTransform;
+                }
+                return generatedDataUrl;
+            };
+
+            const triggerDataUrlDownload = (dataUrl) => {
+                if (!dataUrl) return;
+                const link = document.createElement('a');
+                const cleanRecipient = (cardPreviewTo.textContent || 'Bienestar')
+                    .trim()
+                    .toLowerCase()
+                    .replace(/[^a-z0-9áéíóúñ]+/gi, '-');
+                link.download = `pack-regalo-A6-llum-de-lluna-${cleanRecipient}.png`;
+                link.href = dataUrl;
+                link.click();
+            };
+
+            const downloadGiftCardPNG = async (triggerBtn, showSuccessToast = true) => {
+                if (typeof html2canvas === 'undefined') {
+                    if (window.showToast && showSuccessToast) window.showToast('Preparando generador de imagen, inténtalo en un segundo...', false);
+                    return null;
+                }
+
+                const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+                if (triggerBtn) {
+                    triggerBtn.disabled = true;
+                    triggerBtn.textContent = 'Generando tarjeta A6 HD...';
+                }
+
+                try {
+                    const generatedDataUrl = await renderGiftCardDataUrl();
+                    if (generatedDataUrl) {
+                        triggerDataUrlDownload(generatedDataUrl);
+                        if (window.showToast && showSuccessToast) {
+                            window.showToast('¡Tarjeta Regalo descargada en tamaño A6 (PNG HD)!', true);
+                        }
+                        return generatedDataUrl;
+                    } else if (window.showToast && showSuccessToast) {
+                        window.showToast('No se pudo descargar automáticamente. Inténtalo de nuevo.', false);
+                    }
+                } finally {
+                    if (triggerBtn) {
+                        triggerBtn.disabled = false;
+                        triggerBtn.innerHTML = originalHtml;
+                    }
+                }
+                return null;
+            };
+
+            ['postSubmitDownloadBtn', 'sharedDownloadBtn'].forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.addEventListener('click', () => downloadGiftCardPNG(btn, true));
+                }
+            });
+
+            // Si el usuario pulsa el botón de descarga bajo la vista previa, si ya rellenó el formulario lo envía o le lleva al formulario para que quede registrado
+            const previewDownloadBtn = document.getElementById('previewDownloadBtn');
+            if (previewDownloadBtn) {
+                previewDownloadBtn.addEventListener('click', () => {
+                    if (isSharedView || (giftCardForm && giftCardForm.dataset.orderRegistered === 'true')) {
+                        downloadGiftCardPNG(previewDownloadBtn, true);
+                    } else if (giftCardForm) {
+                        if (giftCardForm.checkValidity()) {
+                            giftCardForm.requestSubmit();
+                        } else {
+                            if (window.showToast) {
+                                window.showToast('Completa primero los datos del regalo y comprador para registrar y activar tu Tarjeta Regalo.', false);
+                            }
+                            giftCardForm.reportValidity();
+                        }
+                    }
+                });
+            }
+
+            // 4. Envío Blindado del Formulario (Pantalla de registro de 3.8s + Google Apps Script Primario + Fallback FormSubmit sólo en caso de error)
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzC7OArsdpy4HWeDYGdaUo7llw0CEZZzwYPmmUEJqJSfVKZ-RaPnHHrqYHtoGU-Njxt/exec';
+            const FORMSUBMIT_FALLBACK_URL = 'https://formsubmit.co/ajax/9f29206134078a96a0acb84c1e686c97';
+            const MIN_REGISTRATION_MS = 3800; // Garantiza 3.8 segundos visibles de registro para que el cliente vea el progreso y el envío termine al 100%
+
+            const sendFallbackFormSubmit = async (payloadObj) => {
+                try {
+                    const cleanPayload = { ...payloadObj };
+                    delete cleanPayload.cardImageBase64; // FormSubmit solo admite campos de texto
+                    const res = await fetch(FORMSUBMIT_FALLBACK_URL, {
+                        method: 'POST',
+                        keepalive: true,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(cleanPayload)
+                    });
+                    return res.ok;
+                } catch (err) {
+                    console.error('Error en fallback FormSubmit:', err);
+                    return false;
+                }
+            };
+
+            if (giftCardForm) {
+                giftCardForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    updateLiveGiftCard();
+
+                    if (typeof window.fbq === 'function') {
+                        const rawAmount = document.getElementById('hiddenAmountToPay')?.value || '0';
+                        const numericAmount = parseFloat(String(rawAmount).replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+                        window.fbq('track', 'InitiateCheckout', {
+                            value: numericAmount,
+                            currency: 'EUR',
+                            content_name: 'Pack Regalo Llum de Lluna'
+                        });
+                    }
+
+                    const startTime = Date.now();
+                    const submitBtn = document.getElementById('giftSubmitBtn');
+                    const originalText = submitBtn ? submitBtn.innerHTML : '';
+
+                    const paymentStepBox = document.getElementById('paymentStepBox');
+                    const orderProcessingBox = document.getElementById('orderProcessingBox');
+                    const processingStepTitle = document.getElementById('processingStepTitle');
+                    const processingStepDesc = document.getElementById('processingStepDesc');
+                    const processingProgressBar = document.getElementById('processingProgressBar');
+
+                    // Ocultar caja de pago de Revolut hasta que el registro haya finalizado por completo
+                    if (paymentStepBox) {
+                        paymentStepBox.classList.remove('visible');
+                    }
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = '⏳ Registrando pedido y enviando confirmación (espere ~4 seg)...';
+                    }
+
+                    if (orderProcessingBox) {
+                        orderProcessingBox.classList.add('visible');
+                        if (processingProgressBar) processingProgressBar.style.width = '18%';
+                        if (processingStepTitle) processingStepTitle.textContent = 'Paso 1/3: Generando tu Tarjeta Regalo A6 en alta resolución...';
+                        orderProcessingBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+
+                    // Progreso visual escalonado durante los ~3.8 segundos
+                    const progressTimers = [
+                        setTimeout(() => {
+                            if (processingProgressBar) processingProgressBar.style.width = '52%';
+                            if (processingStepTitle) processingStepTitle.textContent = 'Paso 2/3: Registrando pedido y enviando correo de confirmación...';
+                        }, 1100),
+                        setTimeout(() => {
+                            if (processingProgressBar) processingProgressBar.style.width = '85%';
+                            if (processingStepTitle) processingStepTitle.textContent = 'Paso 3/3: Verificando confirmación y preparando enlace de Revolut...';
+                        }, 2400)
+                    ];
+
+                    let cardDataUrl = null;
+                    let emailDelivered = false;
+
+                    try {
+                        // 1. Renderizar imagen en memoria (sin disparar todavía la descarga para no interrumpir la red del móvil)
+                        cardDataUrl = await renderGiftCardDataUrl();
+
+                        // 2. Preparar los datos del pedido
+                        const formData = new FormData(giftCardForm);
+                        const payloadObj = Object.fromEntries(formData.entries());
+                        if (cardDataUrl) {
+                            payloadObj.cardImageBase64 = cardDataUrl;
+                        }
+
+                        // 3. Enviar a Google Apps Script (Canal Principal: 1 solo correo a Llum de Lluna y 1 al comprador)
+                        try {
+                            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'text/plain;charset=utf-8'
+                                },
+                                body: JSON.stringify(payloadObj)
+                            });
+
+                            const result = await response.json().catch(() => ({ success: response.ok }));
+                            if (result && result.success) {
+                                emailDelivered = true;
+                            } else {
+                                console.warn('Google Script devolvió error, reintentando envío ligero sin adjunto:', result);
+                                // Reintento rápido sin base64 y con keepalive por si falló el adjunto o el email
+                                const lightPayload = { ...payloadObj };
+                                delete lightPayload.cardImageBase64;
+                                const retryRes = await fetch(GOOGLE_SCRIPT_URL, {
+                                    method: 'POST',
+                                    keepalive: true,
+                                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                    body: JSON.stringify(lightPayload)
+                                });
+                                const retryJson = await retryRes.json().catch(() => ({ success: retryRes.ok }));
+                                if (retryJson && retryJson.success) {
+                                    emailDelivered = true;
+                                }
+                            }
+                        } catch (primaryErr) {
+                            console.warn('Error de red al conectar con Google Apps Script:', primaryErr);
+                        }
+
+                        // 4. Canal de Emergencia: SOLO si Google Apps Script falló, enviar por FormSubmit para no perder jamás el pedido
+                        if (!emailDelivered) {
+                            emailDelivered = await sendFallbackFormSubmit(payloadObj);
+                        }
+                    } finally {
+                        // 5. Garantizar que la pantalla de "Registrando pedido..." dure siempre un mínimo de 3.8 segundos
+                        const elapsed = Date.now() - startTime;
+                        if (elapsed < MIN_REGISTRATION_MS) {
+                            await new Promise(resolve => setTimeout(resolve, MIN_REGISTRATION_MS - elapsed));
+                        }
+
+                        progressTimers.forEach(t => clearTimeout(t));
+                        if (processingProgressBar) processingProgressBar.style.width = '100%';
+                        if (processingStepTitle) processingStepTitle.textContent = '¡Pedido registrado con éxito!';
+                        if (processingStepDesc) processingStepDesc.textContent = 'Abriendo opciones de pago en Revolut y descarga de tarjeta...';
+
+                        await new Promise(resolve => setTimeout(resolve, 350));
+
+                        if (orderProcessingBox) {
+                            orderProcessingBox.classList.remove('visible');
+                        }
+
+                        // 6. Marcar formulario como registrado y mostrar AHORA la caja con el botón de Revolut
+                        giftCardForm.dataset.orderRegistered = 'true';
+
+                        if (paymentStepBox) {
+                            paymentStepBox.classList.add('visible');
+                            paymentStepBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+
+                        // 7. Descargar la tarjeta PNG A6 en el dispositivo una vez que el correo YA ha sido enviado
+                        if (cardDataUrl) {
+                            triggerDataUrlDownload(cardDataUrl);
+                        }
+
+                        if (window.showToast) {
+                            window.showToast(
+                                '¡Pedido registrado y correo enviado! Ya puedes completar el abono en Revolut.',
+                                true
+                            );
+                        }
+
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalText;
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

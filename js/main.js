@@ -158,45 +158,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // 7. Sistema de Dark Mode (Persistente con localStorage y compatible con i18n)
-    const initThemeToggle = () => {
-        const themeToggle = document.getElementById('themeToggle');
-        const themeToggleText = document.getElementById('themeToggleText');
-        const savedTheme = localStorage.getItem('theme');
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-        const applyTheme = (theme) => {
-            document.documentElement.setAttribute('data-theme', theme);
-            if (themeToggleText) {
-                if (window.i18n) {
-                    const key = theme === 'dark' ? 'header.modeDark' : 'header.modeLight';
-                    themeToggleText.textContent = window.i18n.get(key);
-                } else {
-                    themeToggleText.textContent = theme === 'dark' ? 'Modo Oscuro' : 'Modo Claro';
-                }
-            }
-        };
-
-        const initialTheme = savedTheme === 'dark' || (!savedTheme && systemPrefersDark) ? 'dark' : 'light';
-        applyTheme(initialTheme);
-
-        if (themeToggle) {
-            themeToggle.addEventListener('click', () => {
-                const currentTheme = document.documentElement.getAttribute('data-theme');
-                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                
-                applyTheme(newTheme);
-                localStorage.setItem('theme', newTheme);
-            });
-        }
-
-        window.addEventListener('languageChanged', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-            applyTheme(currentTheme);
-        });
-    };
-
-    initThemeToggle();
+    // 7. Modo claro fijo
+    document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.removeItem('theme');
 
     // 8. Lógica del Botón Volver Arriba (Scroll to Top)
     const scrollTopBtn = document.getElementById('scrollTopBtn');

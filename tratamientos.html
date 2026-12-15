@@ -43,78 +43,16 @@
     <!-- CABECERA (HEADER MODULAR) -->
     <div id="header-placeholder"></div>
 
-    <!-- SECCIÓN DE SERVICIOS ESTRELLA (ARRIBA DEL TODO) -->
-    <section class="section-padding top-featured-hero">
-        <div class="container">
-            <div class="text-center mb-lg">
-                <span class="hero-subtitle" data-i18n="services.featuredTag">Servicios Estrella</span>
-                <h2 data-i18n="services.featuredTitle" style="font-size: 2.2rem;">Experiencias Destacadas</h2>
-                <p style="max-width: 600px; margin: var(--spacing-xs) auto 0;" data-i18n="services.featuredDesc">Hemos diseñado una selección de nuestros tratamientos más queridos, ideales para regalarte ese mimo que tanto te mereces.</p>
-            </div>
-
-            <div class="services-grid">
-                <!-- Servicio 1: Facial -->
-                <article class="service-card" onclick="const f=document.querySelector('#facial'); if(f){ f.classList.add('open'); f.scrollIntoView({behavior:'smooth', block:'start'}); }" style="cursor: pointer;">
-                    <div class="service-img-wrapper">
-                        <img src="images/facial-ritual-3.jpeg" alt="Ritual Facial Renovador Llum de Lluna">
-                    </div>
-                    <div class="service-content">
-                        <span class="service-tag" data-i18n="services.tagFacial">Facial</span>
-                        <h3 class="service-title" data-i18n="services.facialTitleHome">Ritual Facial Renovador</h3>
-                        <p class="service-description" data-i18n="services.facialDescHome">Cuidado facial profundo de 60 minutos con limpieza, exfoliación, solución desincrustante, extracción, activo concentrado, mascarilla y masaje relajante.</p>
-                        <span class="service-link">
-                            <span data-i18n="services.learnMore">Saber más</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </span>
-                    </div>
-                </article>
-
-                <!-- Servicio 2: Manicura -->
-                <article class="service-card" onclick="const u=document.querySelector('#unas'); if(u){ u.classList.add('open'); u.scrollIntoView({behavior:'smooth', block:'start'}); }" style="cursor: pointer;">
-                    <div class="service-img-wrapper">
-                        <img src="images/manicura-francesa-rosa.jpg" alt="Manicura Semipermanente Llum de Lluna">
-                    </div>
-                    <div class="service-content">
-                        <span class="service-tag" data-i18n="services.tagMani">Manicura</span>
-                        <h3 class="service-title" data-i18n="services.manicuraTitleHome">Manicura Semipermanente</h3>
-                        <p class="service-description" data-i18n="services.manicuraDescHome">Cuidado integral de manos y uñas: manicura natural, esmaltado semipermanente de larga duración y refuerzo de grafeno para uñas impecables.</p>
-                        <span class="service-link">
-                            <span data-i18n="services.learnMore">Saber más</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </span>
-                    </div>
-                </article>
-
-                <!-- Servicio 3: Spa Capilar -->
-                <article class="service-card" onclick="const h=document.querySelector('#hairspa'); if(h){ h.classList.add('open'); h.scrollIntoView({behavior:'smooth', block:'start'}); }" style="cursor: pointer;">
-                    <div class="service-img-wrapper">
-                        <img src="images/ritual-capilar-portada.jpg" alt="Ritual Capilar Spa Capilar Llum de Lluna" style="object-position: center 65%;">
-                    </div>
-                    <div class="service-content">
-                        <span class="service-tag" data-i18n="services.tagHairSpa">Spa Capilar</span>
-                        <h3 class="service-title" data-i18n="services.hairSpaTitleHome">Ritual Capilar</h3>
-                        <p class="service-description" data-i18n="services.hairSpaDescHome">Tratamientos intensivos para purificar, equilibrar, hidratar o reparar el cuero cabelludo y la fibra capilar en un ambiente de serenidad y relax.</p>
-                        <span class="service-link">
-                            <span data-i18n="services.learnMore">Saber más</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </span>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- CABECERA DE LA PÁGINA (A CONTINUACIÓN DE SERVICIOS ESTRELLA) -->
-    <section class="page-header" style="padding: var(--spacing-xl) 0; background-color: var(--color-bg-primary);">
+    <!-- CABECERA DE LA PÁGINA -->
+    <section class="page-header">
         <div class="container">
             <span class="hero-subtitle" data-i18n="treatments.pageTag">Carta de Servicios en L'Eliana</span>
-            <h1 class="hero-title" style="font-size: 2.8rem;" data-i18n="treatments.pageTitle">Tratamientos Estéticos & Tarifas en L'Eliana</h1>
-            <p style="max-width: 650px; margin: var(--spacing-sm) auto 0;" data-i18n="treatments.pageDesc">Ofrecemos soluciones personalizadas y rituales de estética en cabinas de máxima privacidad en L'Eliana. Pulsa sobre cada categoría para desplegar la descripción detallada de tratamientos y precios.</p>
+            <h1 class="hero-title" style="font-size: clamp(1.9rem, 6.5vw, 2.7rem);" data-i18n="treatments.pageTitle">Tratamientos Estéticos & Tarifas en L'Eliana</h1>
         </div>
     </section>
 
     <!-- SECCIÓN DE TRATAMIENTOS INTERACTIVOS -->
-    <section class="section-padding">
+    <section class="section-padding" style="padding-top: var(--spacing-lg);">
         <div class="container" style="max-width: 1260px;">
             <!-- Botones de Filtrado -->
             <div class="filters-container">
@@ -340,7 +278,61 @@
                         </svg>
                     </div>
                     <div class="treatment-list">
-                        <!-- SUBCATEGORÍA 2.1: TRATAMIENTOS CAPILARES -->
+                        <!-- SUBCATEGORÍA 2.1: RITUAL CAPILAR -->
+                        <div class="treatment-subgroup">
+                            <div class="treatment-subheading">
+                                <span data-i18n="treatments.subCapillaryRituals">Ritual capilar</span>
+                                <svg class="treatment-subheading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div class="treatment-sublist">
+                                <div class="treatment-item">
+                                    <div class="treatment-info">
+                                        <span class="treatment-name" data-i18n="t.hairRitual.name">Ritual Capilar</span>
+                                        <span class="treatment-desc" data-i18n="t.hairRitual.desc">Ritual capilar intensivo personalizado de 1h 10 min, adaptado en cabina a las necesidades de tu cuero cabelludo y cabello (purificante y equilibrante o de hidratación y nutrición profunda). Incluye un profundo masaje relajante craneal, cervical y en trapecios para liberar tensiones acumuladas y desconectar por completo. *(Los últimos 20 minutos están destinados a un secado básico del cabello)*.</span>
+                                        <div class="treatment-care-box">
+                                            <div class="treatment-care-item">
+                                                <span class="treatment-care-label">📌 Pre-tratamiento:</span>
+                                                <span data-i18n="t.hairRitual.pre">No aplicar aceites ni mascarillas pesadas en el cuero cabelludo antes de la cita y acudir con el cabello suavemente desenredado.</span>
+                                            </div>
+                                            <div class="treatment-care-item">
+                                                <span class="treatment-care-label">✨ Post-tratamiento:</span>
+                                                <span data-i18n="t.hairRitual.post">Utilizar un champú adecuado a tu tipo de cabello, evitar el agua muy caliente y limitar el uso de planchas o secadores a alta temperatura.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="treatment-price-duration">
+                                        <span class="treatment-duration">1h 10 min</span>
+                                        <span class="treatment-price">60€</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUBCATEGORÍA 2.2: COMBINACIÓN CON FACIALES -->
+                        <div class="treatment-subgroup">
+                            <div class="treatment-subheading">
+                                <span data-i18n="treatments.subCapillaryFacialCombo">Combinación con faciales</span>
+                                <svg class="treatment-subheading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div class="treatment-sublist">
+                                <div class="treatment-item">
+                                    <div class="treatment-info">
+                                        <span class="treatment-name" data-i18n="t.facialHairCombo.name">Ritual Facial + Spa Capilar</span>
+                                        <span class="treatment-desc" data-i18n="t.facialHairCombo.desc">Experiencia integral de 2h 25 min que combina nuestro cuidado facial profundo personalizado con el ritual de spa capilar, incluyendo un profundo masaje relajante facial, craneal, cervical, en pecho, trapecios y brazos para una desconexión total. *(Los últimos 20 minutos están destinados a un secado básico del cabello)*.</span>
+                                    </div>
+                                    <div class="treatment-price-duration">
+                                        <span class="treatment-duration">2h 25 min</span>
+                                        <span class="treatment-price">110€</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUBCATEGORÍA 2.3: TRATAMIENTOS CAPILARES (PRÓXIMAMENTE) -->
                         <div class="treatment-subgroup">
                             <div class="treatment-subheading">
                                 <span><span data-i18n="treatments.subCapillaryTreatments">Tratamientos capilares</span> <span class="badge-coming-soon" data-i18n="treatments.comingSoon">Próximamente</span></span>
@@ -424,60 +416,6 @@
                                     </div>
                                     <div class="treatment-price-duration">
                                         <span class="treatment-price" style="font-size: 0.85rem;" data-i18n="treatments.comingSoon">Próximamente</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- SUBCATEGORÍA 2.2: RITUAL CAPILAR -->
-                        <div class="treatment-subgroup">
-                            <div class="treatment-subheading">
-                                <span data-i18n="treatments.subCapillaryRituals">Ritual capilar</span>
-                                <svg class="treatment-subheading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </div>
-                            <div class="treatment-sublist">
-                                <div class="treatment-item">
-                                    <div class="treatment-info">
-                                        <span class="treatment-name" data-i18n="t.hairRitual.name">Ritual Capilar</span>
-                                        <span class="treatment-desc" data-i18n="t.hairRitual.desc">Ritual capilar intensivo personalizado de 1h 10 min, adaptado en cabina a las necesidades de tu cuero cabelludo y cabello (purificante y equilibrante o de hidratación y nutrición profunda). Incluye un profundo masaje relajante craneal, cervical y en trapecios para liberar tensiones acumuladas y desconectar por completo. *(Los últimos 20 minutos están destinados a un secado básico del cabello)*.</span>
-                                        <div class="treatment-care-box">
-                                            <div class="treatment-care-item">
-                                                <span class="treatment-care-label">📌 Pre-tratamiento:</span>
-                                                <span data-i18n="t.hairRitual.pre">No aplicar aceites ni mascarillas pesadas en el cuero cabelludo antes de la cita y acudir con el cabello suavemente desenredado.</span>
-                                            </div>
-                                            <div class="treatment-care-item">
-                                                <span class="treatment-care-label">✨ Post-tratamiento:</span>
-                                                <span data-i18n="t.hairRitual.post">Utilizar un champú adecuado a tu tipo de cabello, evitar el agua muy caliente y limitar el uso de planchas o secadores a alta temperatura.</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="treatment-price-duration">
-                                        <span class="treatment-duration">1h 10 min</span>
-                                        <span class="treatment-price">60€</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- SUBCATEGORÍA 2.3: COMBINACIÓN CON FACIALES -->
-                        <div class="treatment-subgroup">
-                            <div class="treatment-subheading">
-                                <span data-i18n="treatments.subCapillaryFacialCombo">Combinación con faciales</span>
-                                <svg class="treatment-subheading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </div>
-                            <div class="treatment-sublist">
-                                <div class="treatment-item">
-                                    <div class="treatment-info">
-                                        <span class="treatment-name" data-i18n="t.facialHairCombo.name">Ritual Facial + Spa Capilar</span>
-                                        <span class="treatment-desc" data-i18n="t.facialHairCombo.desc">Experiencia integral de 2h 25 min que combina nuestro cuidado facial profundo personalizado con el ritual de spa capilar, incluyendo un profundo masaje relajante facial, craneal, cervical, en pecho, trapecios y brazos para una desconexión total. *(Los últimos 20 minutos están destinados a un secado básico del cabello)*.</span>
-                                    </div>
-                                    <div class="treatment-price-duration">
-                                        <span class="treatment-duration">2h 25 min</span>
-                                        <span class="treatment-price">110€</span>
                                     </div>
                                 </div>
                             </div>
@@ -1364,7 +1302,7 @@
             <div class="text-center" style="margin-top: var(--spacing-xl); background-color: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); border: 1px dashed rgba(197, 168, 128, 0.2);">
                 <h4 style="font-family: var(--font-subtitle); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); font-weight: 600; margin-bottom: var(--spacing-xs);" data-i18n="treatments.noteTitle">¿Tienes dudas sobre algún tratamiento?</h4>
                 <p style="font-size: 0.9rem; margin-bottom: var(--spacing-md);" data-i18n="treatments.noteDesc">Si tienes cualquier duda acerca de un tratamiento o necesitas orientación para elegir el más adecuado, puedes contactar con nosotros sin compromiso.</p>
-                <a href="index.html#contacto" class="btn btn-primary" data-i18n="treatments.noteBtn">Contactar con Nosotros</a>
+                <a href="https://wa.me/34604870785?text=Hola%2C%20tengo%20una%20duda%20sobre%20un%20tratamiento%20en%20Llum%20de%20Lluna." target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="treatments.noteBtn">Contactar con Nosotros</a>
             </div>
 
         </div>
@@ -1376,6 +1314,6 @@
     <!-- Scripts JS -->
     <script src="js/i18n.js?v=2.2"></script>
     <script src="js/main.js?v=2.2"></script>
-    <script src="js/tratamientos.js?v=1.3"></script>
+    <script src="js/tratamientos.js?v=1.5"></script>
 </body>
 </html>

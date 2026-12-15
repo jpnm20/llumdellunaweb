@@ -121,7 +121,7 @@ button, .btn {
 }
 
 .section-padding {
-    padding: var(--spacing-xxl) 0;
+    padding: 3.5rem 0;
 }
 
 /* Grilla Sobre Nosotros */
@@ -142,7 +142,7 @@ button, .btn {
 .mb-sm { margin-bottom: var(--spacing-sm); }
 .mb-md { margin-bottom: var(--spacing-md); }
 .mb-lg { margin-bottom: var(--spacing-lg); }
-.mb-xl { margin-bottom: var(--spacing-xl); }
+.mb-xl { margin-bottom: 2.25rem; }
 
 .flex { display: flex; }
 .grid { display: grid; }
@@ -154,7 +154,7 @@ button, .btn {
     }
 
     .section-padding {
-        padding: 3rem 0;
+        padding: 2.25rem 0;
     }
 
     .about-grid {
@@ -163,7 +163,7 @@ button, .btn {
     }
 
     .mb-xl {
-        margin-bottom: var(--spacing-lg);
+        margin-bottom: 1.5rem;
     }
 
     p.lead {

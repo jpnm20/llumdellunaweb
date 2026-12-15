@@ -14,7 +14,13 @@
   </url>
   <url>
     <loc>https://llumdellunaestetica.es/tarjeta-regalo.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://llumdellunaestetica.es/packs-regalo.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
