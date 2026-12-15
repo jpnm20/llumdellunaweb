@@ -11,6 +11,9 @@ const translations = {
         "nav.appointment": "Cita",
         "nav.contact": "Contacto & Reservas",
         "nav.instagramPosts": "Posts Instagram",
+        "header.mode": "Modo",
+        "header.modeDark": "Modo Oscuro",
+        "header.modeLight": "Modo Claro",
 
         // Gift Card Page & Home Banner
         "giftcard.homeBannerTag": "🎁 Regala Bienestar en L'Eliana",
@@ -560,6 +563,9 @@ const translations = {
         "nav.appointment": "Cita",
         "nav.contact": "Contacte i Reserves",
         "nav.instagramPosts": "Publicacions Instagram",
+        "header.mode": "Mode",
+        "header.modeDark": "Mode Fosc",
+        "header.modeLight": "Mode Clar",
 
         // Gift Card Page & Home Banner
         "giftcard.homeBannerTag": "🎁 Regala Benestar a L'Eliana",
@@ -1094,6 +1100,9 @@ const translations = {
         "nav.appointment": "Book Now",
         "nav.contact": "Contact & Bookings",
         "nav.instagramPosts": "Instagram Posts",
+        "header.mode": "Theme",
+        "header.modeDark": "Dark Mode",
+        "header.modeLight": "Light Mode",
 
         // Gift Card Page & Home Banner
         "giftcard.homeBannerTag": "🎁 Gift Wellness in L'Eliana",

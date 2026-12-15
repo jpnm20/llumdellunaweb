@@ -1518,5 +1518,58 @@
     opacity: 0.4;
 }
 
+/* Ajustes de Tema Oscuro para Componentes */
+[data-theme="dark"] .treatment-group.open .treatment-group-header {
+    background-color: rgba(139, 153, 134, 0.2);
+}
+
+[data-theme="dark"] .treatment-subgroup {
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: var(--color-bg-secondary);
+}
+
+[data-theme="dark"] .treatment-subheading {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .treatment-subgroup.open .treatment-subheading {
+    background-color: rgba(139, 153, 134, 0.2);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .treatments-accordion-container.single-category-filtered .treatment-subgroup {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border-card);
+}
+
+[data-theme="dark"] .treatments-accordion-container.single-category-filtered .treatment-subheading {
+    background-color: rgba(201, 179, 185, 0.2);
+}
+
+[data-theme="dark"] .treatments-accordion-container.single-category-filtered .treatment-subgroup.open .treatment-subheading {
+    background-color: rgba(139, 153, 134, 0.2);
+    border-bottom-color: rgba(139, 153, 134, 0.4);
+}
+
+[data-theme="dark"] .treatment-care-box {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-left-color: rgba(139, 153, 134, 0.7);
+}
+
+[data-theme="dark"] .treatment-care-label {
+    color: #B6BCAC;
+}
+
+[data-theme="dark"] .badge-coming-soon {
+    background-color: rgba(201, 179, 185, 0.2);
+    color: #E3DCD1;
+}
+
+[data-theme="dark"] .btn-notify-wa {
+    background-color: rgba(37, 211, 102, 0.15);
+    color: #4ade80;
+    border-color: rgba(37, 211, 102, 0.35);
+}
+
 
 

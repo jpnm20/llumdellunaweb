@@ -55,6 +55,12 @@
     transition: var(--transition-smooth);
 }
 
+[data-theme="dark"] .hero-banner-text-img,
+[data-theme="dark"] .logo-img,
+[data-theme="dark"] .hero-big-logo {
+    filter: drop-shadow(0px 3px 10px rgba(219, 200, 173, 0.4)) brightness(1.05);
+}
+
 .hero-circle-display {
     position: relative;
     width: 480px;
@@ -829,8 +835,56 @@
 }
 
 /* -------------------------------------------------------------
-   NUEVAS FEATURES PROFESIONALES: WHATSAPP Y SCROLL TOP
+   NUEVAS FEATURES PROFESIONALES: DARK MODE, WHATSAPP Y SCROLL TOP
 ---------------------------------------------------------------- */
+
+/* Botón Dark Mode Toggle */
+.theme-toggle-btn {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 6px 14px;
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    flex-shrink: 0;
+    font-family: var(--font-subtitle);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.theme-toggle-label {
+    display: inline-block;
+}
+
+.star-icon {
+    display: block;
+}
+
+.moon-icon {
+    display: none;
+}
+
+[data-theme="dark"] .star-icon {
+    display: none !important;
+}
+
+[data-theme="dark"] .moon-icon {
+    display: block !important;
+}
 
 /* Botón Flotante de WhatsApp */
 .whatsapp-float {
