@@ -50,6 +50,7 @@
             min-width: 0;
             max-width: 100%;
             box-sizing: border-box;
+            scroll-margin-top: calc(var(--header-height) + 1rem);
         }
 
         .giftcard-fieldset {
@@ -1180,6 +1181,123 @@
         [data-theme="dark"] .field-error-msg {
             color: #ff8080;
         }
+
+        /* Asistente Progresivo en 3 Pasos */
+        .giftcard-grid[data-wizard-active="1"],
+        .giftcard-grid[data-wizard-active="2"] {
+            grid-template-columns: minmax(0, 720px);
+            justify-content: center;
+        }
+
+        .giftcard-grid[data-wizard-active="1"] .giftcard-preview-column,
+        .giftcard-grid[data-wizard-active="2"] .giftcard-preview-column {
+            display: none;
+        }
+
+        .giftcard-grid.is-shared-view {
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        }
+
+        .giftcard-grid.is-shared-view .giftcard-preview-column {
+            display: flex !important;
+        }
+
+        @media (max-width: 1080px) {
+            .giftcard-grid.is-shared-view {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .wizard-progress {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-border-card);
+        }
+
+        .wizard-progress-step {
+            text-align: center;
+            padding: 0.45rem 0.5rem;
+            border-radius: var(--border-radius-full);
+            font-family: var(--font-subtitle);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border-card);
+            transition: var(--transition-fast);
+        }
+
+        .wizard-progress-step.is-active {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: #FFFFFF;
+        }
+
+        .wizard-progress-step.is-done {
+            background-color: rgba(139, 153, 134, 0.14);
+            border-color: rgba(139, 153, 134, 0.45);
+            color: var(--color-primary);
+        }
+
+        .wizard-step-pane {
+            display: none;
+        }
+
+        .wizard-step-pane.is-active {
+            display: block;
+        }
+
+        .wizard-step-pane .giftcard-fieldset {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .wizard-nav-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: var(--spacing-md);
+        }
+
+        .wizard-next-btn {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .wizard-nav-row .wizard-next-btn,
+        .wizard-nav-row #giftSubmitBtn {
+            flex: 1;
+            width: auto;
+        }
+
+        .wizard-back-btn {
+            padding: 0.85rem 1.15rem;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 560px) {
+            .wizard-progress-step {
+                font-size: 0.65rem;
+                padding: 0.4rem 0.25rem;
+            }
+            .wizard-nav-row {
+                flex-direction: column-reverse;
+            }
+            .wizard-nav-row .wizard-back-btn,
+            .wizard-nav-row .wizard-next-btn,
+            .wizard-nav-row #giftSubmitBtn {
+                width: 100%;
+            }
+        }
     </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -1233,9 +1351,14 @@
                 </div>
             </div>
 
-            <div class="giftcard-grid">
+            <div class="giftcard-grid" id="giftcardMainGrid" data-wizard-active="1">
                 <!-- COLUMNA IZQUIERDA: FORMULARIO DE PERSONALIZACIÓN Y PEDIDO -->
                 <div class="giftcard-form-card" id="giftFormContainer">
+                    <div class="wizard-progress" id="wizardProgress" aria-label="Progreso del pedido">
+                        <div class="wizard-progress-step is-active" data-progress-step="1" data-i18n="wizard.step1">1. Regalo</div>
+                        <div class="wizard-progress-step" data-progress-step="2" data-i18n="wizard.step2">2. Destinatario</div>
+                        <div class="wizard-progress-step" data-progress-step="3" data-i18n="wizard.step3">3. Pago y Tarjeta</div>
+                    </div>
                     <form id="giftCardForm" action="https://script.google.com/macros/s/AKfycbzC7OArsdpy4HWeDYGdaUo7llw0CEZZzwYPmmUEJqJSfVKZ-RaPnHHrqYHtoGU-Njxt/exec" method="POST">
                         <input type="hidden" name="_subject" id="hiddenSubject" value="🎁 Nueva Tarjeta Regalo - Llum de Lluna">
                         <input type="hidden" name="_cc" id="hiddenCc" value="">
@@ -1252,6 +1375,7 @@
                         <input type="hidden" name="Enlace_Tarjeta_Regalo" id="hiddenCardUrl" value="">
 
                         <!-- PASO 1: ¿QUÉ QUIERES REGALAR? -->
+                        <div class="wizard-step-pane is-active" data-wizard-step="1">
                         <fieldset class="giftcard-fieldset">
                             <legend class="giftcard-legend">
                                 <span class="legend-step-badge">1</span>
@@ -1356,8 +1480,13 @@
                                 <span id="amountError" class="field-error-msg" data-i18n="giftcard.amountError">Introduce un importe válido en euros.</span>
                             </div>
                         </fieldset>
+                        <div class="wizard-nav-row">
+                            <button type="button" class="btn btn-primary wizard-next-btn" id="wizardNext1Btn" data-i18n="wizard.nextStep1">Personalizar tarjeta →</button>
+                        </div>
+                        </div>
 
                         <!-- PASO 2: PERSONALIZACIÓN Y DESTINATARIO -->
+                        <div class="wizard-step-pane" data-wizard-step="2">
                         <fieldset class="giftcard-fieldset">
                             <legend class="giftcard-legend">
                                 <span class="legend-step-badge">2</span>
@@ -1399,8 +1528,14 @@
                                 <span id="dedicationHelp" class="field-hint" data-i18n="giftcard.dedicationHint">Aparecerá centrada en cursiva dentro de la tarjeta (máx. 130 caracteres).</span>
                             </div>
                         </fieldset>
+                        <div class="wizard-nav-row">
+                            <button type="button" class="btn btn-outline wizard-back-btn" id="wizardBack2Btn" data-i18n="wizard.backBtn">← Anterior</button>
+                            <button type="button" class="btn btn-primary wizard-next-btn" id="wizardNext2Btn" data-i18n="wizard.nextStep2">Siguiente: Tus datos →</button>
+                        </div>
+                        </div>
 
                         <!-- PASO 3: DATOS DEL COMPRADOR (SOLO PARA REGISTRO INTERNO Y CORREO) -->
+                        <div class="wizard-step-pane" data-wizard-step="3">
                         <fieldset class="giftcard-fieldset">
                             <legend class="giftcard-legend">
                                 <span class="legend-step-badge">3</span>
@@ -1446,9 +1581,13 @@
                             </div>
                         </div>
 
-                        <button type="submit" id="giftSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 0.9rem; font-weight: 700;">
-                            <span data-i18n="giftcard.submitBtn">Confirmar Pedido, Recibir por Correo y Pasar al Pago</span>
-                        </button>
+                        <div class="wizard-nav-row">
+                            <button type="button" class="btn btn-outline wizard-back-btn" id="wizardBack3Btn" data-i18n="wizard.backBtn">← Anterior</button>
+                            <button type="submit" id="giftSubmitBtn" class="btn btn-primary" style="padding: 1rem; font-size: 0.9rem; font-weight: 700;">
+                                <span data-i18n="giftcard.submitBtn">Confirmar Pedido, Recibir por Correo y Pasar al Pago</span>
+                            </button>
+                        </div>
+                        </div>
                     </form>
 
                     <!-- CAJA DE PROCESAMIENTO (SE MUESTRA DURANTE 3.5 - 4 SEGUNDOS MIENTRAS SE REGISTRA Y ENVÍA EL CORREO) -->
@@ -1639,6 +1778,69 @@
                 UserInvalidFallback.init(giftCardForm);
             }
 
+            // 2.1 Control del Asistente en 3 Pasos
+            const giftcardMainGrid = document.getElementById('giftcardMainGrid');
+            const giftFormContainer = document.getElementById('giftFormContainer');
+            const wizardPanes = document.querySelectorAll('.wizard-step-pane');
+            const wizardProgressSteps = document.querySelectorAll('.wizard-progress-step');
+            const wizardNext1Btn = document.getElementById('wizardNext1Btn');
+            const wizardBack2Btn = document.getElementById('wizardBack2Btn');
+            const wizardNext2Btn = document.getElementById('wizardNext2Btn');
+            const wizardBack3Btn = document.getElementById('wizardBack3Btn');
+            let currentWizardStep = 1;
+
+            const validateWizardPane = (stepNum) => {
+                const pane = document.querySelector(`.wizard-step-pane[data-wizard-step="${stepNum}"]`);
+                if (!pane) return true;
+                const controls = [...pane.querySelectorAll('input, select, textarea')].filter(el => !el.disabled);
+                for (const ctrl of controls) {
+                    if (!ctrl.checkValidity()) {
+                        ctrl.reportValidity();
+                        return false;
+                    }
+                }
+                return true;
+            };
+
+            const goToWizardStep = (stepNum, shouldScroll = true) => {
+                currentWizardStep = stepNum;
+                if (giftcardMainGrid) {
+                    giftcardMainGrid.setAttribute('data-wizard-active', String(stepNum));
+                }
+                wizardPanes.forEach(pane => {
+                    pane.classList.toggle('is-active', pane.getAttribute('data-wizard-step') === String(stepNum));
+                });
+                wizardProgressSteps.forEach(stepEl => {
+                    const s = parseInt(stepEl.getAttribute('data-progress-step') || '1', 10);
+                    stepEl.classList.toggle('is-active', s === stepNum);
+                    stepEl.classList.toggle('is-done', s < stepNum);
+                });
+                if (stepNum === 3) {
+                    updateLiveGiftCard();
+                    requestAnimationFrame(fitVoucherToScreen);
+                }
+                if (shouldScroll && giftFormContainer) {
+                    giftFormContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+
+            if (wizardNext1Btn) {
+                wizardNext1Btn.addEventListener('click', () => {
+                    if (validateWizardPane(1)) goToWizardStep(2);
+                });
+            }
+            if (wizardBack2Btn) {
+                wizardBack2Btn.addEventListener('click', () => goToWizardStep(1));
+            }
+            if (wizardNext2Btn) {
+                wizardNext2Btn.addEventListener('click', () => {
+                    if (validateWizardPane(2)) goToWizardStep(3);
+                });
+            }
+            if (wizardBack3Btn) {
+                wizardBack3Btn.addEventListener('click', () => goToWizardStep(2));
+            }
+
             // Elementos del DOM
             const modeTreatment = document.getElementById('modeTreatment');
             const modeAmount = document.getElementById('modeAmount');
@@ -1742,6 +1944,7 @@
             if (isSharedView) {
                 const sharedBanner = document.getElementById('sharedViewBanner');
                 if (sharedBanner) sharedBanner.classList.add('visible');
+                if (giftcardMainGrid) giftcardMainGrid.classList.add('is-shared-view');
 
                 const pTo = urlParams.get('para') || '—';
                 const pFrom = urlParams.get('de') || '—';

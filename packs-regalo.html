@@ -50,6 +50,7 @@
             min-width: 0;
             max-width: 100%;
             box-sizing: border-box;
+            scroll-margin-top: calc(var(--header-height) + 1rem);
         }
 
         .giftcard-fieldset {
@@ -1206,28 +1207,34 @@
             color: #ff8080;
         }
 
-        /* Pie de tarjeta de pack (badge cesta + botón más información) */
+        /* Pie de tarjeta de pack (badge cesta + botones 50/50) */
         .pack-card-footer {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            margin-top: 4px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 6px;
+            width: 100%;
         }
 
         .pack-card-footer .pack-basket-badge {
             margin-top: 0;
         }
 
-        .pack-info-btn {
-            padding: 4px 10px;
+        .pack-card-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            width: 100%;
+        }
+
+        .pack-info-btn,
+        .pack-select-step-btn {
+            width: 100%;
+            padding: 0.48rem 0.6rem;
             border-radius: var(--border-radius-full);
-            border: 1px solid var(--color-primary);
-            background-color: var(--color-primary);
-            color: #FFFFFF;
             font-family: var(--font-subtitle);
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 0.03em;
             cursor: pointer;
@@ -1237,9 +1244,39 @@
             gap: 4px;
             white-space: nowrap;
             transition: var(--transition-fast);
+            box-sizing: border-box;
+        }
+
+        .pack-info-btn {
+            border: 1px solid var(--color-primary);
+            background-color: var(--color-primary);
+            color: #FFFFFF;
         }
 
         .pack-info-btn:hover {
+            background-color: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .pack-info-btn.is-secondary {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 1px solid rgba(139, 153, 134, 0.55);
+        }
+
+        .pack-info-btn.is-secondary:hover {
+            background-color: rgba(139, 153, 134, 0.12);
+            border-color: var(--color-primary);
+        }
+
+        .pack-select-step-btn {
+            border: 1px solid var(--color-primary);
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+        }
+
+        .pack-select-step-btn:hover {
             background-color: var(--color-primary-hover);
             border-color: var(--color-primary-hover);
             transform: translateY(-1px);
@@ -1280,18 +1317,27 @@
         }
 
         .pack-info-dialog-close {
-            width: 32px;
-            height: 32px;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            min-height: 36px;
+            padding: 0;
             border-radius: 50%;
-            border: 1px solid var(--color-border-card);
-            background: var(--color-bg-secondary);
+            border: none;
+            background: rgba(139, 153, 134, 0.12);
             color: var(--color-text-dark);
-            font-size: 0.95rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: var(--transition-fast);
+        }
+
+        .pack-info-dialog-close:hover {
+            background: rgba(139, 153, 134, 0.25);
+            color: var(--color-primary);
+            transform: rotate(90deg);
         }
 
         .pack-info-dialog-body {
@@ -1314,10 +1360,114 @@
 
         .pack-basket-photo-box img {
             width: 100%;
-            max-height: 260px;
-            object-fit: cover;
+            max-height: 300px;
+            object-fit: contain;
             border-radius: var(--border-radius-sm);
+            background-color: var(--color-bg-secondary);
             display: block;
+        }
+
+        .pack-detail-panel {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pack-detail-panel.active {
+            display: flex;
+        }
+
+        .pack-single-carousel-wrap {
+            max-width: 390px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .pack-basket-clean-slide {
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-dark);
+            padding: 24px 44px 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .pack-basket-clean-sub {
+            font-family: var(--font-subtitle);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+
+        .pack-basket-clean-title {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.15;
+            color: var(--color-text-dark);
+            margin: 0;
+        }
+
+        .pack-basket-bullets {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+        }
+
+        .pack-basket-bullets li {
+            font-size: 0.82rem;
+            line-height: 1.3;
+            color: var(--color-text-dark);
+            white-space: nowrap;
+        }
+
+        .pack-relax-services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            .pack-relax-services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pack-relax-service-box {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-card);
+            border-radius: var(--border-radius-md);
+            padding: 0.9rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pack-relax-service-box h4 {
+            font-family: var(--font-heading);
+            font-size: 1.12rem;
+            margin: 0;
+            color: var(--color-primary);
+        }
+
+        .pack-relax-service-box p {
+            margin: 0;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: var(--color-text-muted);
         }
 
         .pack-steps-grid {
@@ -1373,6 +1523,123 @@
             justify-content: flex-end;
             gap: 10px;
         }
+
+        /* Asistente Progresivo en 3 Pasos */
+        .giftcard-grid[data-wizard-active="1"],
+        .giftcard-grid[data-wizard-active="2"] {
+            grid-template-columns: minmax(0, 720px);
+            justify-content: center;
+        }
+
+        .giftcard-grid[data-wizard-active="1"] .giftcard-preview-column,
+        .giftcard-grid[data-wizard-active="2"] .giftcard-preview-column {
+            display: none;
+        }
+
+        .giftcard-grid.is-shared-view {
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        }
+
+        .giftcard-grid.is-shared-view .giftcard-preview-column {
+            display: flex !important;
+        }
+
+        @media (max-width: 1080px) {
+            .giftcard-grid.is-shared-view {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .wizard-progress {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-border-card);
+        }
+
+        .wizard-progress-step {
+            text-align: center;
+            padding: 0.45rem 0.5rem;
+            border-radius: var(--border-radius-full);
+            font-family: var(--font-subtitle);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border-card);
+            transition: var(--transition-fast);
+        }
+
+        .wizard-progress-step.is-active {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: #FFFFFF;
+        }
+
+        .wizard-progress-step.is-done {
+            background-color: rgba(139, 153, 134, 0.14);
+            border-color: rgba(139, 153, 134, 0.45);
+            color: var(--color-primary);
+        }
+
+        .wizard-step-pane {
+            display: none;
+        }
+
+        .wizard-step-pane.is-active {
+            display: block;
+        }
+
+        .wizard-step-pane .giftcard-fieldset {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .wizard-nav-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: var(--spacing-md);
+        }
+
+        .wizard-next-btn {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .wizard-nav-row .wizard-next-btn,
+        .wizard-nav-row #giftSubmitBtn {
+            flex: 1;
+            width: auto;
+        }
+
+        .wizard-back-btn {
+            padding: 0.85rem 1.15rem;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 560px) {
+            .wizard-progress-step {
+                font-size: 0.65rem;
+                padding: 0.4rem 0.25rem;
+            }
+            .wizard-nav-row {
+                flex-direction: column-reverse;
+            }
+            .wizard-nav-row .wizard-back-btn,
+            .wizard-nav-row .wizard-next-btn,
+            .wizard-nav-row #giftSubmitBtn {
+                width: 100%;
+            }
+        }
     </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -1426,9 +1693,14 @@
                 </div>
             </div>
 
-            <div class="giftcard-grid">
+            <div class="giftcard-grid" id="giftcardMainGrid" data-wizard-active="1">
                 <!-- COLUMNA IZQUIERDA: FORMULARIO DE PERSONALIZACIÓN Y PEDIDO -->
                 <div class="giftcard-form-card" id="giftFormContainer">
+                    <div class="wizard-progress" id="wizardProgress" aria-label="Progreso del pedido">
+                        <div class="wizard-progress-step is-active" data-progress-step="1" data-i18n="wizard.step1">1. Regalo</div>
+                        <div class="wizard-progress-step" data-progress-step="2" data-i18n="wizard.step2">2. Destinatario</div>
+                        <div class="wizard-progress-step" data-progress-step="3" data-i18n="wizard.step3">3. Pago y Tarjeta</div>
+                    </div>
                     <form id="giftCardForm" action="https://script.google.com/macros/s/AKfycbzC7OArsdpy4HWeDYGdaUo7llw0CEZZzwYPmmUEJqJSfVKZ-RaPnHHrqYHtoGU-Njxt/exec" method="POST">
                         <input type="hidden" name="_subject" id="hiddenSubject" value="🎁 Nuevo Pack Regalo - Llum de Lluna">
                         <input type="hidden" name="_cc" id="hiddenCc" value="">
@@ -1445,6 +1717,7 @@
                         <input type="hidden" name="Enlace_Tarjeta_Regalo" id="hiddenCardUrl" value="">
 
                         <!-- PASO 1: ELIGE TU PACK REGALO -->
+                        <div class="wizard-step-pane is-active" data-wizard-step="1">
                         <fieldset class="giftcard-fieldset">
                             <legend class="giftcard-legend">
                                 <span class="legend-step-badge">1</span>
@@ -1465,9 +1738,14 @@
                                             <span class="pack-option-desc" data-i18n="giftcard.pack1Desc">Incluye ritual facial + ritual capilar + cesta de productos relacionados con ambos servicios.</span>
                                             <div class="pack-card-footer">
                                                 <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
-                                                <button type="button" class="pack-info-btn" data-pack-info="facial_capilar">
-                                                    <span data-i18n="packs.viewDetailsBtn">Más información</span>
-                                                </button>
+                                                <div class="pack-card-actions">
+                                                    <button type="button" class="pack-info-btn is-secondary" data-pack-info="facial_capilar">
+                                                        <span data-i18n="packs.viewDetailsBtn">Más información</span>
+                                                    </button>
+                                                    <button type="button" class="pack-select-step-btn" data-pack-select="facial_capilar">
+                                                        <span data-i18n="packs.selectCardBtn">Seleccionar →</span>
+                                                    </button>
+                                                </div>
                                             </div>
                                         </label>
                                     </div>
@@ -1480,7 +1758,17 @@
                                                 <span class="pack-price-badge">80€</span>
                                             </div>
                                             <span class="pack-option-desc" data-i18n="giftcard.pack2Desc">Incluye masaje de cuerpo completo + masaje cráneo facial + cesta de productos.</span>
-                                            <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                            <div class="pack-card-footer">
+                                                <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                                <div class="pack-card-actions">
+                                                    <button type="button" class="pack-info-btn is-secondary" data-pack-info="relajacion">
+                                                        <span data-i18n="packs.viewDetailsBtn">Más información</span>
+                                                    </button>
+                                                    <button type="button" class="pack-select-step-btn" data-pack-select="relajacion">
+                                                        <span data-i18n="packs.selectCardBtn">Seleccionar →</span>
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </label>
                                     </div>
 
@@ -1492,7 +1780,17 @@
                                                 <span class="pack-price-badge" id="packUnasBadge">52€ / 65€</span>
                                             </div>
                                             <span class="pack-option-desc" data-i18n="giftcard.pack3Desc">Incluye manicura + pedicura + cesta de cuidado (crema hidratante y cuidado, sin productos de esmaltado).</span>
-                                            <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                            <div class="pack-card-footer">
+                                                <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                                <div class="pack-card-actions">
+                                                    <button type="button" class="pack-info-btn is-secondary" data-pack-info="unas">
+                                                        <span data-i18n="packs.viewDetailsBtn">Más información</span>
+                                                    </button>
+                                                    <button type="button" class="pack-select-step-btn" data-pack-select="unas">
+                                                        <span data-i18n="packs.selectCardBtn">Seleccionar →</span>
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </label>
                                     </div>
 
@@ -1527,6 +1825,7 @@
                                             </label>
                                         </div>
                                     </div>
+                                    <button type="button" class="btn btn-primary wizard-next-btn" id="packUnasContinueBtn" style="margin-top: 4px;" data-i18n="wizard.nextStep1">Personalizar tarjeta →</button>
                                 </div>
 
                                 <!-- Caja de Consulta Directa para Pack Personalizado (Pack 4) -->
@@ -1548,8 +1847,13 @@
                                 <span id="packHelp" class="field-hint" data-i18n="giftcard.treatmentHint">El precio solo lo ves tú para el pago; en la tarjeta regalo solo figurará el nombre de la experiencia.</span>
                             </div>
                         </fieldset>
+                        <div class="wizard-nav-row" id="wizardStep1Nav">
+                            <button type="button" class="btn btn-primary wizard-next-btn" id="wizardNext1Btn" data-i18n="wizard.nextStep1">Personalizar tarjeta →</button>
+                        </div>
+                        </div>
 
                         <!-- PASO 2: PERSONALIZACIÓN Y DESTINATARIO -->
+                        <div class="wizard-step-pane" data-wizard-step="2">
                         <fieldset class="giftcard-fieldset">
                             <legend class="giftcard-legend">
                                 <span class="legend-step-badge">2</span>
@@ -1591,8 +1895,14 @@
                                 <span id="dedicationHelp" class="field-hint" data-i18n="giftcard.dedicationHint">Aparecerá centrada en cursiva dentro de la tarjeta (máx. 130 caracteres).</span>
                             </div>
                         </fieldset>
+                        <div class="wizard-nav-row">
+                            <button type="button" class="btn btn-outline wizard-back-btn" id="wizardBack2Btn" data-i18n="wizard.backBtn">← Anterior</button>
+                            <button type="button" class="btn btn-primary wizard-next-btn" id="wizardNext2Btn" data-i18n="wizard.nextStep2">Siguiente: Tus datos →</button>
+                        </div>
+                        </div>
 
                         <!-- PASO 3: DATOS DEL COMPRADOR (SOLO PARA REGISTRO INTERNO Y CORREO) -->
+                        <div class="wizard-step-pane" data-wizard-step="3">
                         <fieldset class="giftcard-fieldset">
                             <legend class="giftcard-legend">
                                 <span class="legend-step-badge">3</span>
@@ -1638,9 +1948,13 @@
                             </div>
                         </div>
 
-                        <button type="submit" id="giftSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 0.9rem; font-weight: 700;">
-                            <span data-i18n="giftcard.submitBtn">Confirmar Pedido, Recibir por Correo y Pasar al Pago</span>
-                        </button>
+                        <div class="wizard-nav-row">
+                            <button type="button" class="btn btn-outline wizard-back-btn" id="wizardBack3Btn" data-i18n="wizard.backBtn">← Anterior</button>
+                            <button type="submit" id="giftSubmitBtn" class="btn btn-primary" style="padding: 1rem; font-size: 0.9rem; font-weight: 700;">
+                                <span data-i18n="giftcard.submitBtn">Confirmar Pedido, Recibir por Correo y Pasar al Pago</span>
+                            </button>
+                        </div>
+                        </div>
                     </form>
 
                     <!-- CAJA DE PROCESAMIENTO (SE MUESTRA DURANTE 3.5 - 4 SEGUNDOS MIENTRAS SE REGISTRA Y ENVÍA EL CORREO) -->
@@ -1831,6 +2145,96 @@
                 UserInvalidFallback.init(giftCardForm);
             }
 
+            // 2.1 Control del Asistente en 3 Pasos
+            const giftcardMainGrid = document.getElementById('giftcardMainGrid');
+            const giftFormContainer = document.getElementById('giftFormContainer');
+            const wizardProgress = document.getElementById('wizardProgress');
+            const wizardPanes = document.querySelectorAll('.wizard-step-pane');
+            const wizardProgressSteps = document.querySelectorAll('.wizard-progress-step');
+            const wizardStep1Nav = document.getElementById('wizardStep1Nav');
+            const wizardNext1Btn = document.getElementById('wizardNext1Btn');
+            const wizardBack2Btn = document.getElementById('wizardBack2Btn');
+            const wizardNext2Btn = document.getElementById('wizardNext2Btn');
+            const wizardBack3Btn = document.getElementById('wizardBack3Btn');
+
+            const validateWizardPane = (stepNum) => {
+                const pane = document.querySelector(`.wizard-step-pane[data-wizard-step="${stepNum}"]`);
+                if (!pane) return true;
+                const controls = [...pane.querySelectorAll('input, select, textarea')].filter(el => !el.disabled);
+                for (const ctrl of controls) {
+                    if (!ctrl.checkValidity()) {
+                        ctrl.reportValidity();
+                        return false;
+                    }
+                }
+                return true;
+            };
+
+            const goToWizardStep = (stepNum, shouldScroll = true) => {
+                if (giftcardMainGrid) {
+                    giftcardMainGrid.setAttribute('data-wizard-active', String(stepNum));
+                }
+                wizardPanes.forEach(pane => {
+                    pane.classList.toggle('is-active', pane.getAttribute('data-wizard-step') === String(stepNum));
+                });
+                wizardProgressSteps.forEach(stepEl => {
+                    const s = parseInt(stepEl.getAttribute('data-progress-step') || '1', 10);
+                    stepEl.classList.toggle('is-active', s === stepNum);
+                    stepEl.classList.toggle('is-done', s < stepNum);
+                });
+                if (stepNum === 3) {
+                    updateLiveGiftCard();
+                    requestAnimationFrame(fitVoucherToScreen);
+                }
+                if (shouldScroll && giftFormContainer) {
+                    giftFormContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+
+            if (wizardNext1Btn) {
+                wizardNext1Btn.addEventListener('click', () => {
+                    if (validateWizardPane(1)) goToWizardStep(2);
+                });
+            }
+            const packUnasContinueBtn = document.getElementById('packUnasContinueBtn');
+            if (packUnasContinueBtn) {
+                packUnasContinueBtn.addEventListener('click', () => {
+                    if (validateWizardPane(1)) goToWizardStep(2);
+                });
+            }
+            document.querySelectorAll('[data-pack-select]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const packVal = btn.getAttribute('data-pack-select');
+                    const radio = document.querySelector(`input[name="giftPack"][value="${packVal}"]`);
+                    if (radio) {
+                        radio.checked = true;
+                        giftCardForm.dataset.userEdited = 'true';
+                        updateLiveGiftCard();
+                    }
+                    if (packVal === 'unas') {
+                        const subBox = document.getElementById('packUnasSuboptionBox');
+                        if (subBox) {
+                            subBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                    } else if (validateWizardPane(1)) {
+                        goToWizardStep(2);
+                    }
+                });
+            });
+            if (wizardBack2Btn) {
+                wizardBack2Btn.addEventListener('click', () => goToWizardStep(1));
+            }
+            if (wizardNext2Btn) {
+                wizardNext2Btn.addEventListener('click', () => {
+                    if (validateWizardPane(2)) goToWizardStep(3);
+                });
+            }
+            if (wizardBack3Btn) {
+                wizardBack3Btn.addEventListener('click', () => goToWizardStep(2));
+            }
+
             // Elementos del DOM
             const packSelectorGroup = document.getElementById('packSelectorGroup');
             const packRadios = document.querySelectorAll('input[name="giftPack"]');
@@ -1893,6 +2297,12 @@
                         ctrl.disabled = !isVisible;
                     });
                 });
+                if (wizardStep1Nav) {
+                    wizardStep1Nav.style.display = isVisible ? 'flex' : 'none';
+                }
+                if (wizardProgress) {
+                    wizardProgress.style.display = isVisible ? 'grid' : 'none';
+                }
                 if (previewDownloadBtnEl && previewDownloadBtnEl.parentElement) {
                     previewDownloadBtnEl.parentElement.style.display = isVisible ? 'flex' : 'none';
                 }
@@ -1931,6 +2341,7 @@
             if (isSharedView) {
                 const sharedBanner = document.getElementById('sharedViewBanner');
                 if (sharedBanner) sharedBanner.classList.add('visible');
+                if (giftcardMainGrid) giftcardMainGrid.classList.add('is-shared-view');
 
                 const pTo = urlParams.get('para') || '—';
                 const pFrom = urlParams.get('de') || '—';
@@ -2351,12 +2762,52 @@
             const packInfoDialog = document.getElementById('packInfoDialog');
             const packInfoCloseBtn = document.getElementById('packInfoCloseBtn');
             const packInfoSelectBtn = document.getElementById('packInfoSelectBtn');
+            const packInfoDialogTitle = document.getElementById('packInfoDialogTitle');
+            const packInfoDialogPrice = document.getElementById('packInfoDialogPrice');
+            const packDetailPanels = document.querySelectorAll('.pack-detail-panel');
+
+            const PACK_DIALOG_META = {
+                facial_capilar: {
+                    title: '✨ Pack Ritual Facial + Capilar',
+                    price: '140€',
+                    radioId: 'packFacialCapilar',
+                    panelId: 'packDetailFacialCapilar'
+                },
+                relajacion: {
+                    title: '🌿 Pack Relajación',
+                    price: '80€',
+                    radioId: 'packRelajacion',
+                    panelId: 'packDetailRelajacion'
+                },
+                unas: {
+                    title: '💅 Pack Uñas & Cuidado',
+                    price: '52€ / 65€',
+                    radioId: 'packUnas',
+                    panelId: 'packDetailUnas'
+                }
+            };
+            let activeDialogPackKey = 'facial_capilar';
 
             document.querySelectorAll('[data-pack-info]').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
+                    const packKey = btn.getAttribute('data-pack-info') || 'facial_capilar';
+                    const meta = PACK_DIALOG_META[packKey] || PACK_DIALOG_META.facial_capilar;
+                    activeDialogPackKey = packKey;
+
+                    if (packInfoDialogTitle) packInfoDialogTitle.textContent = meta.title;
+                    if (packInfoDialogPrice) packInfoDialogPrice.textContent = meta.price;
+
+                    packDetailPanels.forEach(panel => {
+                        panel.classList.toggle('active', panel.id === meta.panelId);
+                    });
+
                     if (packInfoDialog) {
+                        packInfoDialog.querySelectorAll('video').forEach(video => {
+                            video.pause();
+                            try { video.currentTime = 0; } catch (_) {}
+                        });
                         packInfoDialog.showModal();
                     }
                 });
@@ -2368,13 +2819,22 @@
                 }
                 if (packInfoSelectBtn) {
                     packInfoSelectBtn.addEventListener('click', () => {
-                        const targetRadio = document.getElementById('packFacialCapilar');
+                        const meta = PACK_DIALOG_META[activeDialogPackKey] || PACK_DIALOG_META.facial_capilar;
+                        const targetRadio = document.getElementById(meta.radioId);
                         if (targetRadio) {
                             targetRadio.checked = true;
                             giftCardForm.dataset.userEdited = 'true';
                             updateLiveGiftCard();
                         }
                         packInfoDialog.close();
+                        if (activeDialogPackKey === 'unas') {
+                            const subBox = document.getElementById('packUnasSuboptionBox');
+                            if (subBox) {
+                                subBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                            }
+                        } else if (validateWizardPane(1)) {
+                            goToWizardStep(2);
+                        }
                     });
                 }
                 packInfoDialog.addEventListener('click', (e) => {
@@ -2393,24 +2853,49 @@
     </script>
     <script src="js/featured-carousels.js?v=1.0" defer></script>
 
-    <!-- POP-UP INFORMATIVO DEL PACK RITUAL FACIAL + CAPILAR -->
+    <!-- POP-UP INFORMATIVO DE LOS PACKS REGALO -->
     <dialog id="packInfoDialog" class="pack-info-dialog" closedby="any" aria-labelledby="packInfoDialogTitle">
         <div class="pack-info-dialog-inner">
             <div class="pack-info-dialog-header">
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                    <h3 id="packInfoDialogTitle" style="margin: 0; font-size: 1.3rem;" data-i18n="giftcard.pack1Title">✨ Pack Ritual Facial + Capilar</h3>
-                    <span class="pack-price-badge">140€</span>
+                    <h3 id="packInfoDialogTitle" style="margin: 0; font-size: 1.3rem;">✨ Pack Ritual Facial + Capilar</h3>
+                    <span class="pack-price-badge" id="packInfoDialogPrice">140€</span>
                 </div>
-                <button type="button" class="pack-info-dialog-close" id="packInfoCloseBtn" aria-label="Cerrar">✕</button>
+                <button type="button" class="pack-info-dialog-close" id="packInfoCloseBtn" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
             <div class="pack-info-dialog-body">
-                <div class="pack-basket-photo-box">
-                    <strong style="font-size: 0.9rem; color: var(--color-text-dark);">🧺 Cesta de Productos Regalo</strong>
-                    <p style="margin: 0; font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.45;">Incluye una cuidada selección de productos de estética facial y capilar preparados en cesta para regalar junto con ambos rituales en cabina.</p>
-                    <!-- Espacio listo para añadir la foto real de la cesta: <img src="images/cesta-facial-capilar.jpg" alt="Cesta de productos Pack Ritual Facial + Capilar"> -->
-                </div>
+                <!-- PANEL 1: PACK RITUAL FACIAL + CAPILAR -->
+                <div id="packDetailFacialCapilar" class="pack-detail-panel active">
+                    <div class="pack-steps-col pack-single-carousel-wrap">
+                        <h4>🧺 Cesta de Productos Regalo</h4>
+                        <div class="service-img-wrapper is-carousel" data-carousel="cesta-rituales">
+                            <div class="featured-carousel-track">
+                                <div class="featured-slide active"><img src="instagram-posts/images/cestas-navidad/cesta-pack-rituales.jpg" alt="Cesta de productos Pack Ritual Facial + Capilar"></div>
+                                <div class="featured-slide">
+                                    <div class="pack-basket-clean-slide">
+                                        <span class="pack-basket-clean-sub">Productos Naturnua</span>
+                                        <h4 class="pack-basket-clean-title">Contenido de la cesta</h4>
+                                        <ul class="pack-basket-bullets">
+                                            <li>• Velo Hyaluronic Refresh (35 ml)</li>
+                                            <li>• Tónico Facial Intensivo (150 ml)</li>
+                                            <li>• Reestructur Facial (50 ml)</li>
+                                            <li>• Cleansing Mousse (150 ml)</li>
+                                            <li><strong>🎁 Un detalle de la casa</strong></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="carousel-nav-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                            <button type="button" class="carousel-nav-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                            <span class="carousel-counter-pill">1 / 2</span>
+                        </div>
+                    </div>
 
-                <div class="pack-steps-grid">
+                    <div class="pack-steps-grid">
                     <div class="pack-steps-col">
                         <h4>✨ Paso a paso: Ritual Facial</h4>
                         <div class="service-img-wrapper is-carousel" data-carousel="pack-facial">
@@ -2496,6 +2981,126 @@
                             <button type="button" class="carousel-nav-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
                             <button type="button" class="carousel-nav-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
                             <span class="carousel-counter-pill">1 / 9</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- PANEL 2: PACK RELAJACIÓN -->
+                <div id="packDetailRelajacion" class="pack-detail-panel">
+                    <div class="pack-steps-col pack-single-carousel-wrap">
+                        <h4>🧺 Cesta de Productos Regalo</h4>
+                        <div class="service-img-wrapper is-carousel" data-carousel="cesta-relajacion">
+                            <div class="featured-carousel-track">
+                                <div class="featured-slide active"><img src="instagram-posts/images/cestas-navidad/cesta-pack-relajacion.jpg" alt="Cesta de productos Pack Relajación"></div>
+                                <div class="featured-slide">
+                                    <div class="pack-basket-clean-slide">
+                                        <span class="pack-basket-clean-sub">Productos Naturnua</span>
+                                        <h4 class="pack-basket-clean-title">Contenido de la cesta</h4>
+                                        <ul class="pack-basket-bullets">
+                                            <li>• Loción Corporal de Oro (200 ml)</li>
+                                            <li>• Aloe Vera y Rosa Mosqueta (200 ml)</li>
+                                            <li>• Crema de Manos (75 ml)</li>
+                                            <li><strong>🎁 Un detalle de la casa</strong></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="carousel-nav-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                            <button type="button" class="carousel-nav-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                            <span class="carousel-counter-pill">1 / 2</span>
+                        </div>
+                    </div>
+
+                    <div class="pack-relax-services-grid">
+                        <div class="pack-relax-service-box">
+                            <h4>🕊️ Masaje Relajante (Cuerpo Completo · 55 min)</h4>
+                            <p>Ritual holístico de masaje manual en todo el cuerpo con aceites esenciales nutritivos y aromaterapia, diseñado para desconectar por completo, calmar el sistema nervioso y revitalizar la musculatura.</p>
+                        </div>
+                        <div class="pack-relax-service-box">
+                            <h4>💆‍♀️ Masaje Cráneo Facial (30 min)</h4>
+                            <p>Masaje manual descontracturante y relajante enfocado en la zona cráneo facial para liberar tensiones acumuladas, aliviar la carga mental y relajar la musculatura del rostro y cabeza.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: PACK UÑAS & CUIDADO -->
+                <div id="packDetailUnas" class="pack-detail-panel">
+                    <div class="pack-steps-grid">
+                        <div class="pack-steps-col">
+                            <h4>🧺 Cesta de Cuidado Regalo</h4>
+                            <div class="service-img-wrapper is-carousel" data-carousel="cesta-unas">
+                                <div class="featured-carousel-track">
+                                    <div class="featured-slide active"><img src="instagram-posts/images/cestas-navidad/cesta-pack-unas.jpg" alt="Cesta de productos Pack Uñas y Cuidado"></div>
+                                    <div class="featured-slide">
+                                        <div class="pack-basket-clean-slide">
+                                            <span class="pack-basket-clean-sub">Productos Naturnua</span>
+                                            <h4 class="pack-basket-clean-title">Contenido de la cesta</h4>
+                                            <ul class="pack-basket-bullets">
+                                                <li>• Gel Frío Piernas Cansadas (200 ml)</li>
+                                                <li>• Griet Talón Reparador (75 ml)</li>
+                                                <li>• Crema de Manos (75 ml)</li>
+                                                <li><strong>🎁 Un detalle de la casa</strong></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="carousel-nav-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                                <button type="button" class="carousel-nav-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                                <span class="carousel-counter-pill">1 / 2</span>
+                            </div>
+                        </div>
+
+                        <div class="pack-steps-col">
+                        <h4>💅 Consejos &amp; Cuidados: Manicura &amp; Pedicura</h4>
+                        <div class="service-img-wrapper is-carousel" data-carousel="pack-unas">
+                            <div class="featured-carousel-track">
+                                <div class="featured-slide active"><img src="images/manicura-francesa-rosa.jpg" alt="Manicura Semipermanente y Refuerzo Llum de Lluna"></div>
+                                <div class="featured-slide">
+                                    <div class="featured-info-slide">
+                                        <span class="featured-info-badge">Protección</span>
+                                        <h4 class="featured-info-title">Protege tu Uña Natural</h4>
+                                        <div class="featured-info-list">
+                                            <div class="featured-info-box"><strong>No arranques el esmalte:</strong> Tirar del semipermanente o morder las pieles arranca capas de queratina y debilita tu uña.</div>
+                                            <div class="featured-info-box"><strong>No las uses como herramientas:</strong> Evita abrir envases o rascar superficies para prevenir fisuras.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-info-slide">
+                                        <span class="featured-info-badge">Manicura</span>
+                                        <h4 class="featured-info-title">Alarga su Duración</h4>
+                                        <div class="featured-info-list">
+                                            <div class="featured-info-box"><strong>Aceite de cutículas a diario:</strong> Nutre la matriz de la uña, aporta elasticidad y evita padrastros.</div>
+                                            <div class="featured-info-box"><strong>Guantes en tareas domésticas:</strong> Protege el brillo y la adherencia frente a químicos y agua muy caliente.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-info-slide">
+                                        <span class="featured-info-badge">Pedicura</span>
+                                        <h4 class="featured-info-title">Mantenimiento en tus Pies</h4>
+                                        <div class="featured-info-list">
+                                            <div class="featured-info-box"><strong>Hidratación nocturna:</strong> Aplica crema en talones y planta del pie para mantener la piel elástica.</div>
+                                            <div class="featured-info-box"><strong>Secado minucioso:</strong> Seca bien entre los dedos y evita punteras estrechas que presionen la uña.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-info-slide">
+                                        <span class="featured-info-badge">Frecuencia</span>
+                                        <h4 class="featured-info-title">¿Cada Cuánto Renovarlas?</h4>
+                                        <div class="featured-info-list">
+                                            <div class="featured-info-box"><strong>Manicura (~4 semanas):</strong> Renovarla a tiempo evita enganchones y roturas por el crecimiento.</div>
+                                            <div class="featured-info-box"><strong>Pedicura (~6 semanas):</strong> Mantiene a raya las durezas y protege tus uñas todo el año.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="carousel-nav-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                            <button type="button" class="carousel-nav-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                            <span class="carousel-counter-pill">1 / 5</span>
+                        </div>
                         </div>
                     </div>
                 </div>
