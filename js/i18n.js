@@ -152,8 +152,8 @@ const translations = {
         "hero.lead": "Tu santuario de estética y bienestar en L'Eliana concebido para tu <strong>máxima privacidad, confort y desconexión absoluta</strong>. Disfruta de una atención 100% exclusiva en cabinas individuales a puerta cerrada, combinando alta cosmética con técnicas de masaje únicas.",
         "hero.btnTreatments": "Ver Tratamientos",
         "hero.btnBook": "Reservar Cita",
-        "hero.btnGiftCard": "🎁 Tarjeta Regalo",
-        "hero.btnGiftPacks": "🧺 Packs Regalo",
+        "hero.btnGiftCard": "Tarjeta Regalo",
+        "hero.btnGiftPacks": "Packs Regalo",
 
         // Privacy Section (Home)
         "privacy.tag": "Tu Privacidad Es Nuestra Prioridad",
@@ -713,8 +713,8 @@ const translations = {
         "hero.lead": "El teu santuari d'estètica i benestar a L'Eliana concebut per a la teua <strong>màxima privacitat, confort i desconnexió absoluta</strong>. Gaudeix d'una atenció 100% exclusiva en cabines individuals a porta tancada, combinant alta cosmètica amb tècniques de massatge úniques.",
         "hero.btnTreatments": "Veure Tractaments",
         "hero.btnBook": "Reservar Cita",
-        "hero.btnGiftCard": "🎁 Targeta Regal",
-        "hero.btnGiftPacks": "🧺 Packs Regal",
+        "hero.btnGiftCard": "Targeta Regal",
+        "hero.btnGiftPacks": "Packs Regal",
 
         // Privacy Section (Home)
         "privacy.tag": "La Teua Privacitat És La Nostra Prioritat",
@@ -1259,8 +1259,8 @@ const translations = {
         "hero.lead": "Your sanctuary of beauty and wellness in L'Eliana designed for your <strong>maximum privacy, comfort, and ultimate relaxation</strong>. Enjoy 100% exclusive care in private individual treatment rooms, combining high-end cosmetics with signature massage techniques.",
         "hero.btnTreatments": "Explore Treatments",
         "hero.btnBook": "Book an Appointment",
-        "hero.btnGiftCard": "🎁 Gift Card",
-        "hero.btnGiftPacks": "🧺 Gift Packs",
+        "hero.btnGiftCard": "Gift Card",
+        "hero.btnGiftPacks": "Gift Packs",
 
         // Privacy Section (Home)
         "privacy.tag": "Your Privacy Is Our Priority",
