@@ -136,7 +136,7 @@
             background-color: var(--color-bg-primary);
             cursor: pointer;
             transition: var(--transition-fast);
-            height: 100%;
+            flex: 1;
             box-sizing: border-box;
         }
 
@@ -304,6 +304,8 @@
         .pack-option-card {
             position: relative;
             min-width: 0;
+            display: flex;
+            flex-direction: column;
         }
 
         .pack-option-card input[type="radio"] {
@@ -324,7 +326,7 @@
             background-color: var(--color-bg-primary);
             cursor: pointer;
             transition: var(--transition-fast);
-            height: 100%;
+            flex: 1;
             box-sizing: border-box;
         }
 
@@ -716,7 +718,7 @@
             background-color: #C9B3B9;
             padding: 16px;
             box-sizing: border-box;
-            color: #FFFFFF;
+            color: #2C2825;
             font-family: 'Montserrat', sans-serif;
             border-radius: 14px;
             position: absolute;
@@ -728,10 +730,10 @@
         .gift-voucher-inner {
             width: 100%;
             height: 100%;
-            border: 2px solid #E3DCD1;
+            border: 2px solid #8B9986;
             border-radius: 10px;
             padding: 16px 20px;
-            background: linear-gradient(135deg, #C9B3B9 0%, #B89FA6 100%);
+            background: linear-gradient(135deg, #FAF7F2 0%, #F4EFE8 100%);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -743,7 +745,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(227, 220, 209, 0.48);
+            border-bottom: 1px solid rgba(139, 153, 134, 0.35);
             padding-bottom: 10px;
             height: 54px;
             flex-shrink: 0;
@@ -765,7 +767,7 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.55rem;
             font-weight: 700;
-            color: #FFFFFF;
+            color: #2C2825;
             line-height: 1;
         }
 
@@ -773,14 +775,14 @@
             font-size: 0.6rem;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: #E3DCD1;
+            color: #556352;
             margin-top: 3px;
         }
 
         .gv-pill {
-            background: rgba(227, 220, 209, 0.28);
-            border: 1px solid #E3DCD1;
-            color: #FFFFFF;
+            background: rgba(201, 179, 185, 0.28);
+            border: 1px solid #C9B3B9;
+            color: #2C2825;
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 0.64rem;
@@ -792,8 +794,8 @@
 
         /* Cuerpo central simétrico y compensado (Altura fija para que nunca baile) */
         .gv-body {
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(227, 220, 209, 0.38);
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(201, 179, 185, 0.55);
             border-radius: 9px;
             padding: 12px 15px;
             margin: auto 0;
@@ -820,7 +822,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
-            border-bottom: 1px dashed rgba(227, 220, 209, 0.35);
+            border-bottom: 1px dashed rgba(139, 153, 134, 0.32);
             padding-bottom: 8px;
         }
 
@@ -836,7 +838,7 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #E3DCD1;
+            color: #556352;
             line-height: 1.2;
         }
 
@@ -844,7 +846,7 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.12rem;
             font-weight: 600;
-            color: #FFFFFF;
+            color: #2C2825;
             line-height: 1.25;
             white-space: nowrap;
         }
@@ -854,7 +856,7 @@
             display: flex;
             flex-direction: column;
             gap: 3px;
-            border-bottom: 1px dashed rgba(227, 220, 209, 0.35);
+            border-bottom: 1px dashed rgba(139, 153, 134, 0.32);
             padding-bottom: 8px;
         }
 
@@ -862,7 +864,7 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.14rem;
             font-weight: 700;
-            color: #FFFFFF;
+            color: #2C2825;
             line-height: 1.22;
             white-space: normal;
             overflow-wrap: break-word;
@@ -890,7 +892,7 @@
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
             font-size: 0.96rem;
-            color: #FAF7F2;
+            color: #4A4541;
             line-height: 1.3;
             word-break: break-word;
         }
@@ -900,7 +902,7 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
-            border-top: 1px solid rgba(227, 220, 209, 0.42);
+            border-top: 1px solid rgba(139, 153, 134, 0.35);
             padding-top: 8px;
             flex-shrink: 0;
         }
@@ -910,18 +912,18 @@
             justify-content: space-between;
             align-items: center;
             font-size: 0.68rem;
-            color: #E3DCD1;
+            color: #4A4541;
         }
 
         .gv-footer-top strong {
-            color: #FFFFFF;
+            color: #2C2825;
             font-weight: 600;
         }
 
         .gv-disclaimer {
             font-size: 0.56rem;
             font-style: italic;
-            color: rgba(255, 255, 255, 0.86);
+            color: #6B645E;
             line-height: 1.25;
             text-align: center;
         }
@@ -1203,6 +1205,174 @@
         [data-theme="dark"] .field-error-msg {
             color: #ff8080;
         }
+
+        /* Pie de tarjeta de pack (badge cesta + botón más información) */
+        .pack-card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .pack-card-footer .pack-basket-badge {
+            margin-top: 0;
+        }
+
+        .pack-info-btn {
+            padding: 4px 10px;
+            border-radius: var(--border-radius-full);
+            border: 1px solid var(--color-primary);
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            font-family: var(--font-subtitle);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            transition: var(--transition-fast);
+        }
+
+        .pack-info-btn:hover {
+            background-color: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .pack-info-dialog {
+            border: 1.5px solid var(--color-border-card);
+            border-radius: var(--border-radius-lg);
+            padding: 0;
+            background: var(--color-bg-secondary);
+            color: var(--color-text-dark);
+            width: min(94vw, 860px);
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin: auto;
+        }
+
+        .pack-info-dialog::backdrop {
+            background: rgba(20, 18, 19, 0.68);
+            backdrop-filter: blur(4px);
+        }
+
+        .pack-info-dialog-inner {
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+        }
+
+        .pack-info-dialog-header {
+            padding: 1rem 1.25rem;
+            background: var(--color-bg-tertiary);
+            border-bottom: 1px solid var(--color-border-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .pack-info-dialog-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--color-border-card);
+            background: var(--color-bg-secondary);
+            color: var(--color-text-dark);
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pack-info-dialog-body {
+            padding: 1.15rem 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pack-basket-photo-box {
+            background: var(--color-bg-primary);
+            border: 1px dashed rgba(139, 153, 134, 0.45);
+            border-radius: var(--border-radius-md);
+            padding: 0.9rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pack-basket-photo-box img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            display: block;
+        }
+
+        .pack-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .pack-steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pack-steps-col {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-card);
+            border-radius: var(--border-radius-md);
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .pack-steps-col h4 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            margin: 0;
+            color: var(--color-primary);
+            text-align: center;
+        }
+
+        .pack-steps-col .service-img-wrapper.is-carousel {
+            border-radius: var(--border-radius-sm);
+        }
+
+        .pack-steps-list {
+            margin: 0;
+            padding-left: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            color: var(--color-text-muted);
+        }
+
+        .pack-info-dialog-footer {
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--color-border-card);
+            background: var(--color-bg-tertiary);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
     </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -1293,7 +1463,12 @@
                                                 <span class="pack-price-badge">140€</span>
                                             </div>
                                             <span class="pack-option-desc" data-i18n="giftcard.pack1Desc">Incluye ritual facial + ritual capilar + cesta de productos relacionados con ambos servicios.</span>
-                                            <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                            <div class="pack-card-footer">
+                                                <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
+                                                <button type="button" class="pack-info-btn" data-pack-info="facial_capilar">
+                                                    <span data-i18n="packs.viewDetailsBtn">Más información</span>
+                                                </button>
+                                            </div>
                                         </label>
                                     </div>
 
@@ -1304,7 +1479,7 @@
                                                 <span class="pack-option-title" data-i18n="giftcard.pack2Title">🌿 Pack Relajación</span>
                                                 <span class="pack-price-badge">80€</span>
                                             </div>
-                                            <span class="pack-option-desc" data-i18n="giftcard.pack2Desc">Incluye masaje de cuerpo completo + masaje facial + cesta de productos.</span>
+                                            <span class="pack-option-desc" data-i18n="giftcard.pack2Desc">Incluye masaje de cuerpo completo + masaje cráneo facial + cesta de productos.</span>
                                             <span class="pack-basket-badge" data-i18n="packs.basketBadge">🧺 Incluye cesta de productos</span>
                                         </label>
                                     </div>
@@ -1522,7 +1697,7 @@
                                 <!-- Cabecera de la Tarjeta -->
                                 <div class="gv-top">
                                     <div class="gv-brand">
-                                        <img src="images/logo IG 1.png" alt="Llum de Lluna">
+                                        <img src="images/logo verde.png" alt="Llum de Lluna">
                                         <div>
                                             <div class="gv-brand-name">Llum de Lluna</div>
                                             <div class="gv-brand-sub">Estética &amp; Bienestar</div>
@@ -1802,7 +1977,7 @@
                     priceToPay = 140;
                     if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
                 } else if (packId === 'relajacion') {
-                    giftDisplayOnCard = 'Pack Relajación: Masaje Corporal + Facial + Cesta de Productos';
+                    giftDisplayOnCard = 'Pack Relajación: Masaje Corporal + Masaje Cráneo Facial + Cesta de Productos';
                     priceToPay = 80;
                     if (packUnasBadge) packUnasBadge.textContent = '52€ / 65€';
                 } else if (packId === 'unas') {
@@ -2171,7 +2346,164 @@
                     }
                 });
             }
+
+            // 5. Modal informativo "¿Qué incluye este pack?"
+            const packInfoDialog = document.getElementById('packInfoDialog');
+            const packInfoCloseBtn = document.getElementById('packInfoCloseBtn');
+            const packInfoSelectBtn = document.getElementById('packInfoSelectBtn');
+
+            document.querySelectorAll('[data-pack-info]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (packInfoDialog) {
+                        packInfoDialog.showModal();
+                    }
+                });
+            });
+
+            if (packInfoDialog) {
+                if (packInfoCloseBtn) {
+                    packInfoCloseBtn.addEventListener('click', () => packInfoDialog.close());
+                }
+                if (packInfoSelectBtn) {
+                    packInfoSelectBtn.addEventListener('click', () => {
+                        const targetRadio = document.getElementById('packFacialCapilar');
+                        if (targetRadio) {
+                            targetRadio.checked = true;
+                            giftCardForm.dataset.userEdited = 'true';
+                            updateLiveGiftCard();
+                        }
+                        packInfoDialog.close();
+                    });
+                }
+                packInfoDialog.addEventListener('click', (e) => {
+                    if (e.target === packInfoDialog) {
+                        packInfoDialog.close();
+                    }
+                });
+                packInfoDialog.addEventListener('close', () => {
+                    packInfoDialog.querySelectorAll('video').forEach(video => {
+                        video.pause();
+                        try { video.currentTime = 0; } catch (_) {}
+                    });
+                });
+            }
         });
     </script>
+    <script src="js/featured-carousels.js?v=1.0" defer></script>
+
+    <!-- POP-UP INFORMATIVO DEL PACK RITUAL FACIAL + CAPILAR -->
+    <dialog id="packInfoDialog" class="pack-info-dialog" closedby="any" aria-labelledby="packInfoDialogTitle">
+        <div class="pack-info-dialog-inner">
+            <div class="pack-info-dialog-header">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <h3 id="packInfoDialogTitle" style="margin: 0; font-size: 1.3rem;" data-i18n="giftcard.pack1Title">✨ Pack Ritual Facial + Capilar</h3>
+                    <span class="pack-price-badge">140€</span>
+                </div>
+                <button type="button" class="pack-info-dialog-close" id="packInfoCloseBtn" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="pack-info-dialog-body">
+                <div class="pack-basket-photo-box">
+                    <strong style="font-size: 0.9rem; color: var(--color-text-dark);">🧺 Cesta de Productos Regalo</strong>
+                    <p style="margin: 0; font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.45;">Incluye una cuidada selección de productos de estética facial y capilar preparados en cesta para regalar junto con ambos rituales en cabina.</p>
+                    <!-- Espacio listo para añadir la foto real de la cesta: <img src="images/cesta-facial-capilar.jpg" alt="Cesta de productos Pack Ritual Facial + Capilar"> -->
+                </div>
+
+                <div class="pack-steps-grid">
+                    <div class="pack-steps-col">
+                        <h4>✨ Paso a paso: Ritual Facial</h4>
+                        <div class="service-img-wrapper is-carousel" data-carousel="pack-facial">
+                            <div class="featured-carousel-track">
+                                <div class="featured-slide active"><img src="images/facial-ritual-3.jpeg" alt="Ritual Facial Renovador Llum de Lluna"></div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Turbante &amp; Leche Limpiadora</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-facial/paso-01.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Exfoliante &amp; Limpieza Profunda</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-facial/paso-02.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Tónico Reequilibrante</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-facial/paso-03.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Principio Activo &amp; Radiofrecuencia</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-facial/paso-04.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Crema Hidratante &amp; Masaje Facial</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-facial/paso-05.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Mascarilla Geloide</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-facial/paso-06.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Masaje Corporal &amp; Capilar</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-facial/paso-07.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Retirado, Factor Solar &amp; Bálsamo</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-facial/paso-08.mp4"></video></div>
+                                </div>
+                            </div>
+                            <button type="button" class="carousel-nav-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                            <button type="button" class="carousel-nav-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                            <span class="carousel-counter-pill">1 / 9</span>
+                        </div>
+                    </div>
+
+                    <div class="pack-steps-col">
+                        <h4>💆‍♀️ Paso a paso: Ritual Capilar</h4>
+                        <div class="service-img-wrapper is-carousel" data-carousel="pack-capilar">
+                            <div class="featured-carousel-track">
+                                <div class="featured-slide active"><img src="images/ritual-capilar-portada.jpg" alt="Ritual Capilar Spa Capilar Llum de Lluna" style="object-position: center 65%;"></div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Oleoterapia &amp; Masaje en Seco</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-capilar/paso-01.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Hidroterapia con Aro de Agua</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-capilar/paso-02.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Lavado Terapéutico &amp; Masaje</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-capilar/paso-03.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Aclarado con Aro de Agua</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-capilar/paso-04.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Aplicación de Arcilla Capilar</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-capilar/paso-05.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Vapor &amp; Aclarado con Aro</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-capilar/paso-06.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Aclarado de Arcilla &amp; Masaje</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-capilar/paso-07.mp4"></video></div>
+                                </div>
+                                <div class="featured-slide">
+                                    <div class="featured-video-header"><img src="images/logo IG 1.png" alt="Llum de Lluna"><span class="featured-video-title">Mascarilla Nutritiva &amp; Cepillado</span></div>
+                                    <div class="featured-video-wrap"><video loop muted playsinline preload="none" data-src="instagram-posts/videos/paso-a-paso-ritual-capilar/paso-08.mp4"></video></div>
+                                </div>
+                            </div>
+                            <button type="button" class="carousel-nav-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                            <button type="button" class="carousel-nav-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                            <span class="carousel-counter-pill">1 / 9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pack-info-dialog-footer">
+                <button type="button" class="btn btn-primary" id="packInfoSelectBtn" style="padding: 0.6rem 1.2rem; font-size: 0.78rem;" data-i18n="packs.selectPackBtn">Elegir este Pack</button>
+            </div>
+        </div>
+    </dialog>
 </body>
 </html>
