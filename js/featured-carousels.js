@@ -61,22 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Soporte táctil (swipe) en móvil
-        let touchStartX = 0;
-        container.addEventListener('touchstart', (e) => {
-            if (e.touches && e.touches.length === 1) {
-                touchStartX = e.touches[0].clientX;
-            }
-        }, { passive: true });
-
-        container.addEventListener('touchend', (e) => {
-            if (!e.changedTouches || e.changedTouches.length !== 1) return;
-            const deltaX = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(deltaX) > 40) {
-                setActiveSlide(container, getCurrentIndex() + (deltaX < 0 ? 1 : -1));
-            }
-        }, { passive: true });
-
         // Pausar/reproducir vídeo al tocar sobre él
         container.querySelectorAll('video').forEach(video => {
             video.addEventListener('click', () => {
