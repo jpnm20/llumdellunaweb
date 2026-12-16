@@ -1428,10 +1428,21 @@
         }
 
         .pack-basket-bullets li {
-            font-size: 0.82rem;
+            font-size: clamp(0.72rem, 3.1vw, 0.82rem);
             line-height: 1.3;
             color: var(--color-text-dark);
-            white-space: nowrap;
+            white-space: normal;
+        }
+
+        @media (max-width: 600px) {
+            .pack-basket-clean-slide {
+                padding: 20px 36px 34px;
+            }
+            .pack-info-btn,
+            .pack-select-step-btn {
+                font-size: 0.66rem;
+                padding: 0.45rem 0.35rem;
+            }
         }
 
         .pack-relax-services-grid {
@@ -1560,6 +1571,10 @@
         }
 
         .wizard-progress-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.15;
             text-align: center;
             padding: 0.45rem 0.5rem;
             border-radius: var(--border-radius-full);
@@ -2857,9 +2872,9 @@
     <dialog id="packInfoDialog" class="pack-info-dialog" closedby="any" aria-labelledby="packInfoDialogTitle">
         <div class="pack-info-dialog-inner">
             <div class="pack-info-dialog-header">
-                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                    <h3 id="packInfoDialogTitle" style="margin: 0; font-size: 1.3rem;">✨ Pack Ritual Facial + Capilar</h3>
-                    <span class="pack-price-badge" id="packInfoDialogPrice">140€</span>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0; flex: 1;">
+                    <h3 id="packInfoDialogTitle" style="margin: 0; font-size: clamp(0.98rem, 4vw, 1.3rem); line-height: 1.2;">✨ Pack Ritual Facial + Capilar</h3>
+                    <span class="pack-price-badge" id="packInfoDialogPrice" style="flex-shrink: 0;">140€</span>
                 </div>
                 <button type="button" class="pack-info-dialog-close" id="packInfoCloseBtn" aria-label="Cerrar">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

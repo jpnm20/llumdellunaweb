@@ -100,29 +100,27 @@
 .featured-video-header {
     background-color: #C9B3B9;
     color: #FFFFFF;
-    padding: 10px 14px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
 }
 
 .featured-video-header img {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     object-fit: contain;
     flex-shrink: 0;
 }
 
 .featured-video-title {
     font-family: var(--font-heading);
-    font-size: 1.15rem;
+    font-size: clamp(0.88rem, 2vw, 1.02rem);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.18;
     color: #FFFFFF;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
 }
 
 .featured-video-wrap {
@@ -1075,6 +1073,21 @@
 }
 
 @media (max-width: 600px) {
+    .featured-info-slide {
+        padding: 16px 46px 34px;
+        gap: 8px;
+    }
+
+    .featured-info-title {
+        font-size: 1.25rem;
+    }
+
+    .featured-info-box {
+        padding: 9px 11px;
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
     .badge-coming-soon {
         margin-left: 0;
         font-size: 0.65rem;
