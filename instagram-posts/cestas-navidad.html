@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicación IG: Cestas Regalo de Navidad (6 Diapositivas) | Llum de Lluna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --color-bg-malva: #C9B3B9;
+            --color-bg-malva-dark: #B59CA3;
+            --color-bg-malva-light: #DFCFD3;
+            --color-salvia: #8B9986;
+            --color-salvia-dark: #74836F;
+            --color-beige: #E3DCD1;
+            --color-cream: #FAF7F2;
+            --color-text-white: #FFFFFF;
+            --color-text-soft: rgba(255, 255, 255, 0.92);
+            --font-title: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: #1E1C1A;
+            color: var(--color-text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px 60px;
+        }
+
+        .top-nav {
+            width: 100%;
+            max-width: 1060px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .back-link {
+            color: var(--color-beige);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: #FFFFFF; }
+
+        .badge-header {
+            background: rgba(201, 179, 185, 0.2);
+            border: 1px solid rgba(201, 179, 185, 0.45);
+            color: var(--color-beige);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .workspace-grid {
+            width: 100%;
+            max-width: 1060px;
+            display: grid;
+            grid-template-columns: 480px 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .workspace-grid { grid-template-columns: 1fr; justify-items: center; }
+        }
+
+        .carousel-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* LIENZO 4:5 (480x600 -> exporta a 1080x1350 a escala 2.25x) */
+        .slide-viewport {
+            width: 480px;
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+            background-color: var(--color-bg-malva);
+        }
+
+        @media (max-width: 520px) {
+            .slide-viewport { transform: scale(0.76); transform-origin: top center; margin-bottom: -140px; }
+        }
+
+        .slide-card {
+            position: absolute;
+            inset: 0;
+            width: 480px;
+            height: 600px;
+            background-color: var(--color-bg-malva);
+            display: flex;
+            flex-direction: column;
+            padding: 28px 30px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+            overflow: hidden;
+        }
+
+        .slide-card.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        /* PORTADA */
+        .slide-cover { padding: 0; }
+
+        .cover-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .cover-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                rgba(20, 14, 16, 0.72) 0%,
+                rgba(20, 14, 16, 0.14) 44%,
+                rgba(20, 14, 16, 0.74) 100%);
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            padding: 36px 30px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover-title {
+            font-family: var(--font-title);
+            font-size: 2.55rem;
+            font-weight: 700;
+            line-height: 1.06;
+            color: #FFFFFF;
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+        }
+
+        .cover-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cover-pill {
+            display: inline-block;
+            background: rgba(139, 153, 134, 0.92);
+            color: #FFFFFF;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+        }
+
+        .cover-swipe {
+            font-size: 0.74rem;
+            color: var(--color-beige);
+            letter-spacing: 0.08em;
+        }
+
+        /* CABECERA ESTÁNDAR DE DIAPOSITIVAS */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-shrink: 0;
+        }
+
+        .slide-logo {
+            height: 40px;
+            width: auto;
+            filter: none;
+        }
+
+        .slide-badge {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #FFFFFF;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* DIAPOSITIVAS DE PACK (FOTO + SERVICIOS + PRODUCTOS) */
+        .pack-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: auto 0;
+            gap: 12px;
+        }
+
+        .pack-title-row {
+            text-align: center;
+        }
+
+        .pack-title {
+            font-family: var(--font-title);
+            font-size: 2.05rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.08;
+        }
+
+        .pack-photo-box {
+            width: 278px;
+            height: 318px;
+            margin: 0 auto;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            background: #EAE1D5;
+        }
+
+        .pack-photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
+        }
+
+        .pack-details-card {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            border-radius: 14px;
+            padding: 13px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pack-services-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-beige);
+            font-weight: 700;
+        }
+
+        .pack-services-list {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            line-height: 1.38;
+        }
+
+        .pack-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .pack-products-list {
+            font-size: 0.76rem;
+            color: var(--color-cream);
+            line-height: 1.42;
+        }
+
+        /* DIAPOSITIVA 5: CÓMO COMPRAR */
+        .how-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin: auto 0;
+            gap: 14px;
+        }
+
+        .how-title {
+            font-family: var(--font-title);
+            font-size: 2.05rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-align: center;
+            line-height: 1.08;
+            margin-bottom: 4px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .step-num {
+            flex: 0 0 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--color-salvia);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-content h3 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 0.78rem;
+            line-height: 1.42;
+            color: var(--color-cream);
+        }
+
+        /* DIAPOSITIVA 6: CIERRE */
+        .closing-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin: auto 0;
+            gap: 16px;
+        }
+
+        .closing-kicker {
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-beige);
+            font-weight: 700;
+        }
+
+        .closing-title {
+            font-family: var(--font-title);
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.08;
+            color: #FFFFFF;
+        }
+
+        .promo-offer-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 16px;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .promo-badge-tag {
+            background: var(--color-beige);
+            color: #2B2627;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .promo-main-text {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.2;
+        }
+
+        .promo-sub-text {
+            font-size: 0.82rem;
+            color: var(--color-cream);
+            line-height: 1.45;
+        }
+
+        .location-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--color-salvia);
+            color: #FFFFFF;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .closing-wishes {
+            font-family: var(--font-title);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--color-beige);
+        }
+
+        /* CONTROLES DEL CARRUSEL */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: var(--color-bg-malva);
+            border-color: var(--color-bg-malva);
+        }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .dots-container {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .dot.active {
+            background: var(--color-bg-malva);
+            transform: scale(1.2);
+        }
+
+        /* PANEL DERECHO DE ACCIONES Y COPY */
+        .actions-panel {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .panel-title {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            color: var(--color-beige);
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 10px;
+            border: none;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.15s, opacity 0.2s;
+        }
+        .btn-action:hover { transform: translateY(-1px); }
+        .btn-download { background: var(--color-bg-malva); color: #1E1C1A; }
+        .btn-download-all { background: var(--color-salvia); color: #FFFFFF; }
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .caption-box {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.9);
+            white-space: pre-wrap;
+            max-height: 390px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="index.html" class="back-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Volver al Índice de Publicaciones
+        </a>
+        <span class="badge-header">Carrusel IG 4:5 · 1080 × 1350 px</span>
+    </div>
+
+    <div class="workspace-grid">
+        <!-- VISOR DEL CARRUSEL -->
+        <div class="carousel-column">
+            <div class="slide-viewport" id="slideViewport">
+
+                <!-- SLIDE 1: PORTADA LAS 3 CESTAS -->
+                <div class="slide-card slide-cover active" id="slide-1">
+                    <img src="images/cestas-navidad/portada-3-cestas.jpg?v=2" alt="Las 3 Cestas Regalo de Navidad Llum de Lluna" class="cover-bg-img">
+                    <div class="cover-gradient"></div>
+                    <div class="cover-content">
+                        <h1 class="cover-title">El regalo ideal para estas Navidades</h1>
+                        <div class="cover-bottom">
+                            <span class="cover-pill">Tarjetas Regalo + Cesta Naturnua</span>
+                            <span class="cover-swipe">Desliza para descubrir los packs →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: PACK RITUALES -->
+                <div class="slide-card" id="slide-2">
+                    <div class="slide-header">
+                        <img src="../images/logo IG 1.png" alt="Llum de Lluna" class="slide-logo">
+                        <span class="slide-badge">Pack 1 · Rituales</span>
+                    </div>
+                    <div class="pack-body">
+                        <div class="pack-title-row">
+                            <h2 class="pack-title">Pack Rituales</h2>
+                        </div>
+                        <div class="pack-photo-box">
+                            <img src="images/cestas-navidad/cesta-pack-rituales.jpg" alt="Cesta Pack Rituales Naturnua" class="pack-photo-img">
+                        </div>
+                        <div class="pack-details-card">
+                            <span class="pack-services-title">Servicios en cabina + Cesta Facial</span>
+                            <div class="pack-services-list">
+                                • Ritual Facial Renovador &nbsp;• Ritual Capilar
+                            </div>
+                            <div class="pack-divider"></div>
+                            <div class="pack-products-list">
+                                <strong>Incluye cesta Naturnua:</strong> Velo Hyaluronic Refresh, Tónico Facial Intensivo, Sérum Reestructur y Cleansing Mousse.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: PACK CUIDADO DE UÑAS -->
+                <div class="slide-card" id="slide-3">
+                    <div class="slide-header">
+                        <img src="../images/logo IG 1.png" alt="Llum de Lluna" class="slide-logo">
+                        <span class="slide-badge">Pack 2 · Manos &amp; Pies</span>
+                    </div>
+                    <div class="pack-body">
+                        <div class="pack-title-row">
+                            <h2 class="pack-title">Pack Cuidado de Uñas</h2>
+                        </div>
+                        <div class="pack-photo-box">
+                            <img src="images/cestas-navidad/cesta-pack-unas.jpg" alt="Cesta Pack Cuidado de Uñas Naturnua" class="pack-photo-img">
+                        </div>
+                        <div class="pack-details-card">
+                            <span class="pack-services-title">Servicios en cabina + Cesta Manos &amp; Pies</span>
+                            <div class="pack-services-list">
+                                • Manicura &nbsp;• Pedicura Spa
+                            </div>
+                            <div class="pack-divider"></div>
+                            <div class="pack-products-list">
+                                <strong>Incluye cesta Naturnua:</strong> Gel Frío Piernas, Crema Griet Talón y Crema de Manos.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: PACK RELAJACIÓN -->
+                <div class="slide-card" id="slide-4">
+                    <div class="slide-header">
+                        <img src="../images/logo IG 1.png" alt="Llum de Lluna" class="slide-logo">
+                        <span class="slide-badge">Pack 3 · Bienestar</span>
+                    </div>
+                    <div class="pack-body">
+                        <div class="pack-title-row">
+                            <h2 class="pack-title">Pack Relajación</h2>
+                        </div>
+                        <div class="pack-photo-box">
+                            <img src="images/cestas-navidad/cesta-pack-relajacion.jpg" alt="Cesta Pack Relajación Naturnua" class="pack-photo-img">
+                        </div>
+                        <div class="pack-details-card">
+                            <span class="pack-services-title">Servicios en cabina + Cesta Corporal</span>
+                            <div class="pack-services-list">
+                                • Masaje Relajante Corporal &nbsp;• Masaje Craneofacial
+                            </div>
+                            <div class="pack-divider"></div>
+                            <div class="pack-products-list">
+                                <strong>Incluye cesta Naturnua:</strong> Loción Corporal de Oro 24 kt, Aloe Vera y Rosa Mosqueta y Crema de Manos.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: PACK PERSONALIZABLE (SOLO INFORMACIÓN) -->
+                <div class="slide-card" id="slide-5">
+                    <div class="slide-header">
+                        <img src="../images/logo IG 1.png" alt="Llum de Lluna" class="slide-logo">
+                        <span class="slide-badge">Pack 4 · A tu medida</span>
+                    </div>
+                    <div class="how-body">
+                        <h2 class="how-title">Pack Personalizable</h2>
+
+                        <div class="step-card">
+                            <div class="step-num">✨</div>
+                            <div class="step-content">
+                                <h3>Elige los tratamientos</h3>
+                                <p>Combina tus rituales favoritos en cabina (facial, spa capilar, masajes, manicura o pedicura spa) según lo que quieras regalar.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-num">🌿</div>
+                            <div class="step-content">
+                                <h3>Cesta Naturnua a medida</h3>
+                                <p>Seleccionamos los productos de cuidado facial, corporal o de manos y pies adaptados al tipo de piel y gustos de la persona.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-num">🎁</div>
+                            <div class="step-content">
+                                <h3>Presentación lista para Navidad</h3>
+                                <p>Te la preparamos envuelta con lazo y acompañada de su Tarjeta Regalo personalizada.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: CÓMO COMPRAR TU CESTA REGALO -->
+                <div class="slide-card" id="slide-6">
+                    <div class="slide-header">
+                        <img src="../images/logo IG 1.png" alt="Llum de Lluna" class="slide-logo">
+                        <span class="slide-badge">Fácil y Rápido</span>
+                    </div>
+                    <div class="how-body">
+                        <h2 class="how-title">¿Cómo conseguir tu Cesta Regalo?</h2>
+
+                        <div class="step-card">
+                            <div class="step-num">1</div>
+                            <div class="step-content">
+                                <h3>Elige tu cesta</h3>
+                                <p>Ve a nuestra web <strong>llumdellunaestetica.es</strong> (sección <strong>Tarjetas Regalo</strong>) o escríbenos por <strong>WhatsApp (604 87 07 85)</strong> seleccionando la que te gustaría.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-num">2</div>
+                            <div class="step-content">
+                                <h3>Realiza el pago</h3>
+                                <p>Completa el pago de tu cesta y te enviaremos al instante una <strong>copia digital a tu email de comprador</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-num">3</div>
+                            <div class="step-content">
+                                <h3>Recógela y regálala</h3>
+                                <p>Pasa a recogerla por nuestro centro cuando esté lista y regálasela a la persona que quieres… <strong>¡o a ti!</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7: CIERRE & RESERVA -->
+                <div class="slide-card" id="slide-7">
+                    <div class="slide-header">
+                        <img src="../images/logo IG 1.png" alt="Llum de Lluna" class="slide-logo">
+                        <span class="slide-badge">Navidad 2026</span>
+                    </div>
+                    <div class="closing-body">
+                        <span class="closing-kicker">Llum de Lluna · Belleza &amp; Bienestar</span>
+                        <h2 class="closing-title">Regálalo o pide que te lo regalen</h2>
+
+                        <div class="promo-offer-card">
+                            <span class="promo-badge-tag">Cestas + Tarjeta Regalo</span>
+                            <p class="promo-main-text">Reserva tu Pack Navideño</p>
+                            <p class="promo-sub-text">
+                                🌐 <strong>www.llumdellunaestetica.es</strong><br>
+                                📲 WhatsApp: <strong>604 87 07 85</strong>
+                            </p>
+                        </div>
+
+                        <span class="location-pill">📍 C/ General Pastor 19 · L'Eliana, Valencia</span>
+                        <p class="closing-wishes">¡El equipo de Llum de Lluna te desea unas felices fiestas!</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="carousel-controls">
+                <button class="nav-btn" id="btnPrev" onclick="changeSlide(-1)" aria-label="Anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="dots-container" id="dotsContainer">
+                    <span class="dot active" onclick="goToSlide(0)"></span>
+                    <span class="dot" onclick="goToSlide(1)"></span>
+                    <span class="dot" onclick="goToSlide(2)"></span>
+                    <span class="dot" onclick="goToSlide(3)"></span>
+                    <span class="dot" onclick="goToSlide(4)"></span>
+                    <span class="dot" onclick="goToSlide(5)"></span>
+                    <span class="dot" onclick="goToSlide(6)"></span>
+                </div>
+                <button class="nav-btn" id="btnNext" onclick="changeSlide(1)" aria-label="Siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- PANEL DE EXPORTACIÓN Y COPY TRILINGÜE -->
+        <div class="actions-panel">
+            <h2 class="panel-title">Exportar y Copy de Instagram</h2>
+
+            <button class="btn-action btn-download" id="btnDownloadSlide" onclick="downloadCurrentSlide()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descargar Diapositiva Actual (PNG HD)
+            </button>
+
+            <button class="btn-action btn-download-all" id="btnDownloadAll" onclick="downloadAllSlides()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Descargar Carrusel Completo (7 Imágenes PNG HD)
+            </button>
+
+            <button class="btn-action btn-copy" id="btnCopyCaption" onclick="copyCaption()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar Texto de Publicación
+            </button>
+
+            <div class="caption-box" id="captionText">✨ EL REGALO IDEAL PARA ESTAS NAVIDADES EN LLUM DE LLUNA ✨
+
+Ahora nuestras Tarjetas Regalo incluyen una cesta exclusiva de productos Naturnua para seguir cuidándote en casa. Desliza para descubrir los 4 Packs Navideños:
+
+🌿 PACK RITUALES
+• Ritual Facial Renovador + Ritual Capilar
+• Cesta facial Naturnua: Velo Hyaluronic Refresh, Tónico Facial Intensivo, Sérum Reestructur y Cleansing Mousse.
+
+💅 PACK CUIDADO DE UÑAS
+• Manicura + Pedicura Spa
+• Cesta manos y pies Naturnua: Gel Frío Piernas, Crema Griet Talón y Crema de Manos.
+
+🕯️ PACK RELAJACIÓN
+• Masaje Relajante Corporal + Masaje Relajante Craneofacial
+• Cesta corporal Naturnua: Loción Corporal de Oro 24 kt, Aloe Vera y Rosa Mosqueta y Crema de Manos.
+
+🎁 PACK PERSONALIZABLE
+• Elige tus tratamientos favoritos en cabina + cesta a medida con los productos Naturnua que prefieras.
+
+📲 ¿Cómo conseguirla?
+1️⃣ Ve a www.llumdellunaestetica.es (sección Tarjetas Regalo) o escríbenos por WhatsApp al 604 87 07 85 seleccionando la cesta que te gustaría.
+2️⃣ Realiza el pago y te enviaremos una copia digital a tu email de comprador.
+3️⃣ Pasa a recogerla por nuestro centro cuando esté lista y regálasela a la persona que quieres… ¡o a ti! 🎄✨
+📍 C/ General Pastor 19, L'Eliana (Valencia)
+
+---
+✨ EL REGAL IDEAL PER A AQUESTS NADALS A LLUM DE LLUNA ✨
+
+Ara les nostres Targetes Regal inclouen una cistella exclusiva de productes Naturnua per a continuar cuidant-te a casa:
+
+🌿 PACK RITUALS · Ritual Facial Renovador + Ritual Capil·lar + Cistella facial Naturnua.
+💅 PACK CURA D'UNGLES · Manicura + Pedicura Spa + Cistella de mans i peus Naturnua.
+🕯️ PACK RELAXACIÓ · Massatge Relaxant Corporal + Massatge Craniofacial + Cistella corporal Naturnua.
+🎁 PACK PERSONALITZABLE · Tria els teus tractaments favorits i una cistella a mida Naturnua.
+
+📲 Com aconseguir-la?
+1️⃣ Entra a www.llumdellunaestetica.es (apartat Targetes Regal) o escriu-nos per WhatsApp al 604 87 07 85.
+2️⃣ Fes el pagament i t'enviarem una còpia digital al teu email de comprador.
+3️⃣ Passa a recollir-la quan estiga llesta i regala-la a qui estimes… o a tu! 🎄
+
+---
+✨ THE PERFECT CHRISTMAS GIFT AT LLUM DE LLUNA ✨
+
+Our Gift Cards now include an exclusive Naturnua skincare & wellness basket:
+
+🌿 RITUALS PACK · Renewal Facial Ritual + Hair Spa Ritual + Facial Care Basket.
+💅 NAIL CARE PACK · Manicure + Spa Pedicure + Hand & Foot Care Basket.
+🕯️ RELAXATION PACK · Full Body Relaxing Massage + Craniofacial Massage + Body Care Basket.
+🎁 CUSTOMIZABLE PACK · Pick your favorite treatments + custom Naturnua basket.
+
+📲 How to order:
+1️⃣ Visit www.llumdellunaestetica.es (Gift Cards) or WhatsApp +34 604 87 07 85.
+2️⃣ Complete payment and receive your digital copy via email.
+3️⃣ Pick it up when ready and gift it to someone special — or yourself! 🎄
+
+#LlumDeLluna #NavidadLEliana #CestasRegalo #TarjetaRegalo #EsteticaLEliana #Naturnua #SpaCapilar #RitualFacial #RegalaBienestar #LEliana</div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-card');
+        const dots = document.querySelectorAll('.dot');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => slide.classList.toggle('active', index === currentSlide));
+            dots.forEach((dot, index) => dot.classList.toggle('active', index === currentSlide));
+            btnPrev.disabled = currentSlide === 0;
+            btnNext.disabled = currentSlide === slides.length - 1;
+        }
+
+        function changeSlide(dir) {
+            currentSlide = Math.max(0, Math.min(slides.length - 1, currentSlide + dir));
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        function copyCaption() {
+            const caption = document.getElementById('captionText').innerText;
+            navigator.clipboard.writeText(caption).then(() => {
+                const btn = document.getElementById('btnCopyCaption');
+                const original = btn.innerHTML;
+                btn.innerHTML = '✓ ¡Copiado al portapapeles!';
+                setTimeout(() => { btn.innerHTML = original; }, 2200);
+            });
+        }
+
+        async function exportSlide(slideEl, slideNum) {
+            const canvas = await html2canvas(slideEl, {
+                width: 480,
+                height: 600,
+                scale: 2.25,
+                useCORS: true,
+                allowTaint: false,
+                backgroundColor: '#C9B3B9',
+                onclone: (clonedDoc) => {
+                    const cloned = clonedDoc.getElementById(slideEl.id);
+                    if (cloned) {
+                        cloned.style.opacity = '1';
+                        cloned.style.visibility = 'visible';
+                    }
+                }
+            });
+            const link = document.createElement('a');
+            link.download = `Llum-de-Lluna-Cestas-Navidad-Slide-${slideNum}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        async function downloadCurrentSlide() {
+            const btn = document.getElementById('btnDownloadSlide');
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.textContent = '⏳ Exportando 1080 × 1350...';
+            try {
+                await exportSlide(slides[currentSlide], currentSlide + 1);
+                btn.textContent = `✓ ¡Diapositiva ${currentSlide + 1} Guardada!`;
+            } finally {
+                setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 2200);
+            }
+        }
+
+        async function downloadAllSlides() {
+            const btn = document.getElementById('btnDownloadAll');
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            for (let i = 0; i < slides.length; i++) {
+                goToSlide(i);
+                btn.textContent = `⏳ Exportando ${i + 1} de ${slides.length}...`;
+                await new Promise(r => setTimeout(r, 450));
+                await exportSlide(slides[i], i + 1);
+                await new Promise(r => setTimeout(r, 350));
+            }
+            btn.textContent = `✓ ¡Las ${slides.length} Diapositivas Guardadas!`;
+            setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 2500);
+        }
+    </script>
+</body>
+</html>
